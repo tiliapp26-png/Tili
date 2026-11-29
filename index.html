@@ -104,6 +104,30 @@ h3{margin:0;font-size:18px;font-weight:500}
 
 .panel textarea{min-height:90px;resize:vertical}
 
+.rating-container{margin-bottom:16px;text-align:center}
+
+.stars-large{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+
+.star-btn{background:none;border:none;font-size:40px;color:var(--line);cursor:pointer;padding:0;line-height:1;transition:color .2s}
+
+.star-btn:hover,.star-btn.active{color:var(--accent)}
+
+.rating-text{font-size:16px;font-weight:500;color:var(--accent);min-height:24px}
+
+#ratingForm textarea,#ratingForm input{width:100%;margin-bottom:10px}
+
+.ratings-display{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+
+.rating-item{background:var(--bg);border-left:3px solid var(--accent);padding:12px;margin-bottom:12px;border-radius:4px}
+
+.rating-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+
+.rating-stars{color:var(--accent);font-size:14px}
+
+.rating-name{font-weight:500;color:var(--ink)}
+
+.rating-comment{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5}
+
 </style>
 
 </head>
@@ -129,6 +153,49 @@ h3{margin:0;font-size:18px;font-weight:500}
   <div class="grid" id="grid"></div>
 
   <section class="panel" aria-labelledby="fbt">
+  <section class="panel" aria-labelledby="rating">
+
+    <h2 id="rating">דרגו את האתר</h2>
+
+    <p>כמה מרוצים אתם מחווית השימוש באתר טילי?</p>
+
+    <form id="ratingForm">
+
+      <div class="rating-container">
+
+        <div class="stars-large">
+
+          <button type="button" class="star-btn" data-rating="1" aria-label="דירוג 1 כוכב">★</button>
+
+          <button type="button" class="star-btn" data-rating="2" aria-label="דירוג 2 כוכבים">★</button>
+
+          <button type="button" class="star-btn" data-rating="3" aria-label="דירוג 3 כוכבים">★</button>
+
+          <button type="button" class="star-btn" data-rating="4" aria-label="דירוג 4 כוכבים">★</button>
+
+          <button type="button" class="star-btn" data-rating="5" aria-label="דירוג 5 כוכבים">★</button>
+
+        </div>
+
+        <div id="ratingText" class="rating-text"></div>
+
+      </div>
+
+      <textarea id="ratingComment" placeholder="ספרו לנו על חווית השימוש שלכם (אופציונלי)"></textarea>
+
+      <input type="text" id="ratingName" placeholder="שמכם (אופציונלי)">
+
+      <button class="btn primary" type="submit">שלחו דירוג</button>
+
+      <div class="note" id="ratingNote" role="status"></div>
+
+    </form>
+
+    <div id="ratingsDisplay" class="ratings-display"></div>
+
+  </section>
+
+  <section class="panel" aria-labelledby="fbt">
 
     <h2 id="fbt">משוב על האתר</h2>
 
@@ -147,7 +214,6 @@ h3{margin:0;font-size:18px;font-weight:500}
     </form>
 
   </section>
-
 </main>
 
 <script>
@@ -182,11 +248,11 @@ var PLACES=[
 
 {id:12,c:"off",n:"מסלול גבעות לדוגמה",city:"רחובות",d:"מסלול קל ומשפחתי בין שדות.",a:true,cap:"הדרך בין השדות"}];
 
-var st={tab:"rest",favs:{},rates:{},notes:{}};
+var st={tab:"rest",favs:{},rates:{},notes:{},siteRatings:[]};
 
-try{var s=JSON.parse(localStorage.getItem("tili")||"{}");st.favs=s.favs||{};st.rates=s.rates||{}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem("tili")||"{}");st.favs=s.favs||{};st.rates=s.rates||{};st.siteRatings=s.siteRatings||[]}catch(e){}
 
-function save(){try{localStorage.setItem("tili",JSON.stringify({favs:st.favs,rate:st.rates}))}catch(e){}}
+function save(){try{localStorage.setItem("tili",JSON.stringify({favs:st.favs,rate:st.rates,siteRatings:st.siteRatings}))}catch(e){}}
 
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
 
@@ -247,6 +313,72 @@ document.getElementById("grid").addEventListener("click",function(e){
 document.getElementById("city").onchange=render;document.getElementById("acc").onchange=render;
 
 document.getElementById("fb").onsubmit=function(e){e.preventDefault();document.getElementById("fbnote").textContent="תודה, ההודעה התקבלה.";document.getElementById("fbtext").value=""};
+
+var selectedRating=0;
+
+document.querySelectorAll(".star-btn").forEach(function(btn){
+
+ btn.onclick=function(){selectedRating=+this.dataset.rating;updateRatingDisplay()}
+
+});
+
+function updateRatingDisplay(){
+
+ document.querySelectorAll(".star-btn").forEach(function(btn,i){
+
+  if(i+1<=selectedRating)btn.classList.add("active");
+
+  else btn.classList.remove("active")
+
+ });
+
+ var txt=["","נורא 😞","מאכזב 😕","בסדר ✓","טוב 😊","מעולה! 🎉"];
+
+ document.getElementById("ratingText").textContent=txt[selectedRating]
+
+}
+
+document.getElementById("ratingForm").onsubmit=function(e){
+
+ e.preventDefault();
+
+ if(!selectedRating){document.getElementById("ratingNote").textContent="בחרו דירוג כדי להמשיך";return}
+
+ var rating={rating:selectedRating,name:document.getElementById("ratingName").value||"אורח",comment:document.getElementById("ratingComment").value,date:new Date().toLocaleDateString("he-IL")};
+
+ st.siteRatings.push(rating);save();displayRatings();
+
+ document.getElementById("ratingForm").reset();selectedRating=0;updateRatingDisplay();
+
+ document.getElementById("ratingNote").textContent="תודה! הדירוג שלכם נשמר."
+
+};
+
+function displayRatings(){
+
+ var display=document.getElementById("ratingsDisplay");
+
+ if(!st.siteRatings.length){display.innerHTML="<div class='empty'>אין דירוגים עדיין. היו הראשונים!</div>";return}
+
+ var avg=(st.siteRatings.reduce(function(a,r){return a+r.rating},0)/st.siteRatings.length).toFixed(1);
+
+ var html='<div style="text-align:center;margin-bottom:16px"><strong>ממוצע דירוגים: '+avg+' ⭐</strong></div>';
+
+ st.siteRatings.slice().reverse().forEach(function(r){
+
+  html+='<div class="rating-item"><div class="rating-header"><span class="rating-name">'+esc(r.name)+'</span><span class="rating-stars">'+Array(r.rating+1).join("★")+'</span></div>';
+
+  if(r.comment)html+='<div class="rating-comment">'+esc(r.comment)+'</div>';
+
+  html+='<div style="font-size:12px;color:var(--muted);margin-top:6px">'+r.date+'</div></div>'
+
+ });
+
+ display.innerHTML=html
+
+}
+
+displayRatings();
 
 tabs();render();
 
