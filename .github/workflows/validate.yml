@@ -1,0 +1,41 @@
+name: Validate HTML & Accessibility
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Validate HTML
+        run: |
+          curl -s https://validator.w3.org/nu/ \
+            -F "doc=@index.html" \
+            -F "output=json" | jq '.' > validation-report.json
+          
+      - name: Check HTML validation
+        run: |
+          if grep -q "error" validation-report.json; then
+            echo "❌ HTML validation failed"
+            cat validation-report.json
+            exit 1
+          else
+            echo "✅ HTML is valid"
+          fi
+      
+      - name: Check for WCAG compliance markers
+        run: |
+          if grep -q "aria-label" index.html; then
+            echo "✅ ARIA labels found"
+          else
+            echo "⚠️  Consider adding more ARIA labels"
+          fi
+          
+          if grep -q "role=" index.html; then
+            echo "✅ ARIA roles found"
+          fi
+          
+          if grep -q "dir=\"rtl\"" index.html; then
+            echo "✅ RTL direction set for Hebrew"
+          fi

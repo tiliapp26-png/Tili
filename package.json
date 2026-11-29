@@ -1,0 +1,33 @@
+{
+  "name": "tiliapp",
+  "version": "1.0.0",
+  "description": "אפליקציה לתכנון טיולים, מסעדות כשרות ואטרקציות - Planning trips, kosher restaurants and attractions",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "טילי",
+    "טיולים",
+    "מסעדות",
+    "אטרקציות",
+    "משפחה",
+    "israel",
+    "hebrew",
+    "accessible",
+    "wcag"
+  ],
+  "author": "Tiliapp Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tiliapp26-png/Tili.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tiliapp26-png/Tili/issues"
+  },
+  "homepage": "https://github.com/tiliapp26-png/Tili",
+  "dependencies": {},
+  "devDependencies": {}
+}
