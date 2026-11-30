@@ -38,6 +38,4 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -f dist/
-          git commit -m "chore: deploy dist files" || true
-          git push origin $(git rev-parse --abbrev-ref HEAD):gh-pages -f
+          git subtree push --prefix dist origin gh-pages --force
