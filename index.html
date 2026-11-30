@@ -8,5 +8,10 @@
 <body>
 <div id="root"></div>
 <script type="module" src="/src/main.tsx"></script>
+<script>
+  window.addEventListener('error', function(event) {
+    console.error('Error:', event.error);
+  });
+</script>
 </body>
 </html>
