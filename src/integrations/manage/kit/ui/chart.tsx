@@ -1,4 +1,3 @@
-"use client"
 
 // The kit's copy of the site's shadcn chart, typed for recharts 3.
 

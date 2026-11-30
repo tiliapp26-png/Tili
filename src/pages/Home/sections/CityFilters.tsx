@@ -1,4 +1,3 @@
-"use client";
 
 import React, { useState } from "react";
 import { MapPin, Accessibility, Check } from "lucide-react";

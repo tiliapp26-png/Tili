@@ -1,4 +1,3 @@
-"use client"
 
 import { t } from "../../i18n";
 import * as React from "react"

@@ -1,4 +1,3 @@
-"use client";
 
 import React, { useEffect, useState, useRef } from "react";
 import { Star, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
