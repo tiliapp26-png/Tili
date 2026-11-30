@@ -1,80 +1,68 @@
 import React from "react";
-import { Search } from "lucide-react";
-import { Link } from "@/components/common/Link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-
-declare const WVC: { homeUrl: string } | undefined;
-declare const wvcClient: { isShop?: () => boolean } | undefined;
 
 export default function NotFound() {
-  const homeUrl = typeof WVC !== "undefined" && WVC.homeUrl ? WVC.homeUrl : "/";
-  const isShopSite =
-    typeof wvcClient !== "undefined" &&
-    typeof wvcClient.isShop === "function" &&
-    wvcClient.isShop();
-
   return (
-    <section
-      id="not-found-template-section"
-      data-nav="light"
-      className="relative flex min-h-[70vh] items-center justify-center bg-background px-4 py-20 text-foreground md:py-28"
-      dir="rtl"
-    >
-      <div className="mx-auto w-full max-w-2xl text-center">
-        <span className="mb-3 inline-block font-sans text-sm font-semibold tracking-wide text-primary">
-          שגיאה 404
-        </span>
+    <section style={{ 
+      padding: "80px 20px", 
+      textAlign: "center", 
+      direction: "rtl",
+      minHeight: "400px",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "center"
+    }}>
+      <div style={{ fontSize: "72px", marginBottom: "20px" }}>😕</div>
+      <h1 style={{ fontSize: "48px", margin: "0 0 10px 0", color: "#333" }}>404 - דף לא נמצא</h1>
+      <p style={{ fontSize: "18px", color: "#666", marginBottom: "30px" }}>
+        דעתנו עליך! העמוד שחיפשת לא קיים או הועברה מקום.
+      </p>
 
-        <h1 className="mb-4 font-sans text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-          העמוד שחיפשת לא נמצא
-        </h1>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "15px", marginTop: "40px" }}>
+        <a 
+          href="/Tili"
+          style={{
+            padding: "15px 30px",
+            backgroundColor: "#007bff",
+            color: "white",
+            borderRadius: "4px",
+            textDecoration: "none",
+            fontSize: "16px",
+            fontWeight: "bold"
+          }}
+        >
+          ← חזור לעמוד הבית
+        </a>
+        <a 
+          href="/Tili/search"
+          style={{
+            padding: "15px 30px",
+            backgroundColor: "#28a745",
+            color: "white",
+            borderRadius: "4px",
+            textDecoration: "none",
+            fontSize: "16px",
+            fontWeight: "bold"
+          }}
+        >
+          🔍 חיפוש
+        </a>
+      </div>
 
-        <p className="mx-auto mb-10 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-          נראה שהמסלול או המקום שניסית להגיע אליו אינו קיים או שעבר למיקום חדש.
-          אפשר לחפש יעד חדש באתר או לחזור לדף הבית.
-        </p>
-
-        <div className="mx-auto mb-10 max-w-md rounded-lg border border-border bg-card p-6 shadow-xs sm:p-8">
-          <form
-            method="get"
-            action={homeUrl}
-            className="flex flex-col gap-3 sm:flex-row"
-            role="search"
-          >
-            {isShopSite && (
-              <input type="hidden" name="post_type" value="product" />
-            )}
-
-            <div className="relative flex-1">
-              <label htmlFor="search-input-404" className="sr-only">
-                חיפוש באתר
-              </label>
-              <Input
-                id="search-input-404"
-                type="search"
-                name="s"
-                placeholder="חיפוש מסלול, מסעדה או אטרקציה..."
-                className="h-11 w-full bg-background pr-4 pl-4 text-foreground placeholder:text-muted-foreground"
-                required
-              />
-            </div>
-
-            <Button
-              type="submit"
-              className="inline-flex h-11 items-center justify-center gap-2 px-6"
-            >
-              <Search className="size-4" aria-hidden="true" />
-              <span>חיפוש</span>
-            </Button>
-          </form>
-        </div>
-
-        <div>
-          <Button asChild variant="outline" className="h-11 px-6">
-            <Link to="/">חזרה לדף הבית</Link>
-          </Button>
-        </div>
+      <div style={{
+        marginTop: "60px",
+        padding: "30px",
+        backgroundColor: "#f0f8ff",
+        borderRadius: "8px",
+        border: "1px solid #0066cc",
+        maxWidth: "600px"
+      }}>
+        <h3 style={{ color: "#0066cc", marginTop: 0 }}>💡 הצעות שימושיות:</h3>
+        <ul style={{ textAlign: "right", display: "inline-block" }}>
+          <li>✓ בדוק את הקישור בשוב</li>
+          <li>✓ בחזור לעמוד הבית</li>
+          <li>✓ חפש את מה שחיפשת</li>
+        </ul>
       </div>
     </section>
   );
