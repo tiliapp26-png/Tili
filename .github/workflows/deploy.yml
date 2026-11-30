@@ -35,8 +35,9 @@ jobs:
       
       - name: Deploy to GitHub Pages
         if: success()
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          cname: ""
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -f dist/
+          git commit -m "chore: deploy dist files" || true
+          git push origin $(git rev-parse --abbrev-ref HEAD):gh-pages -f
