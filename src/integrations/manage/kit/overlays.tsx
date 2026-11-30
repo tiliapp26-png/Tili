@@ -1,229 +1,200 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+/**
+ * Overlays of the admin kit: a modal, a side drawer (full screen on a phone), a
+ * confirm dialog for destructive actions and a popover. Built on the kit's copies
+ * of the site's shadcn dialog, sheet, alert-dialog and popover: focus is trapped
+ * and returned, Escape closes, the content is labelled.
+ */
+import { t } from "../i18n";
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "./controls";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "./ui/alert-dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
+import { Popover as PopoverRoot, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "./ui/sheet";
+
+export interface ModalProps {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  title: ReactNode;
+  description?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  /** A wider modal (forms with two columns, previews). */
+  wide?: boolean;
+  /** Its form has unsaved changes: closing with ×, Escape or a click outside asks first (UX rule DR2). */
+  dirty?: boolean;
+}
+
+/**
+ * Asks before a panel with unsaved changes closes. Closing by ×, Escape or a
+ * click outside goes through `change`; the panel's own Cancel button is the
+ * person's explicit choice and closes at once.
+ */
+function useDiscardGuard(dirty: boolean | undefined, onOpenChange: (o: boolean) => void) {
+  const [asking, setAsking] = useState(false);
+  const change = (o: boolean) => {
+    if (!o && dirty) {
+      setAsking(true);
+      return;
+    }
+    onOpenChange(o);
+  };
+  const ask = (
+    <ConfirmDialog
+      open={asking}
+      onOpenChange={setAsking}
+      title={t("Discard your changes?")}
+      description={t("What you changed here is not saved yet.")}
+      confirmLabel={t("Discard changes")}
+      cancelLabel={t("Keep editing")}
+      onConfirm={() => {
+        setAsking(false);
+        onOpenChange(false);
+      }}
+    />
+  );
+  return { change, ask };
+}
+
+/** A centred dialog with a title, a scrolling body and a footer of actions; from the bottom of the screen on a phone. */
+export function Modal({ open, onOpenChange, title, description, children, footer, wide, dirty }: ModalProps) {
+  const guard = useDiscardGuard(dirty, onOpenChange);
+  return (
+    <>
+    {guard.ask}
+    <Dialog open={open} onOpenChange={guard.change}>
+      <DialogContent className={cn("flex max-h-[92vh] flex-col gap-0 p-0", wide ? "sm:max-w-3xl" : "sm:max-w-lg")}>
+        <div className="border-b border-border px-5 py-4 pr-12">
+          <DialogTitle className="text-base">{title}</DialogTitle>
+          {description ? (
+            <DialogDescription className="mt-0.5">{description}</DialogDescription>
+          ) : (
+            <DialogDescription className="sr-only">{t("Dialog")}</DialogDescription>
+          )}
+        </div>
+        <div className="@container flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        {footer ? <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-5 py-3">{footer}</div> : null}
+      </DialogContent>
+    </Dialog>
+    </>
+  );
+}
+
+export interface DrawerProps {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  title: ReactNode;
+  description?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  /** Its form has unsaved changes: closing with ×, Escape or a click outside asks first (UX rule DR2). */
+  dirty?: boolean;
+}
+
+/** A side panel on wide screens, full screen on a phone: for editors opened from a list. */
+export function Drawer({ open, onOpenChange, title, description, children, footer, dirty }: DrawerProps) {
+  const guard = useDiscardGuard(dirty, onOpenChange);
+  return (
+    <>
+    {guard.ask}
+    <Sheet open={open} onOpenChange={guard.change}>
+      <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-xl">
+        <div className="border-b border-border px-5 py-4 pr-12">
+          <SheetTitle className="text-base">{title}</SheetTitle>
+          {description ? (
+            <SheetDescription className="mt-0.5">{description}</SheetDescription>
+          ) : (
+            <SheetDescription className="sr-only">{t("Panel")}</SheetDescription>
+          )}
+        </div>
+        <div className="@container flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        {footer ? <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-5 py-3">{footer}</div> : null}
+      </SheetContent>
+    </Sheet>
+    </>
+  );
+}
+
+export interface ConfirmDialogProps {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  title: ReactNode;
+  description?: ReactNode;
+  /** The specifics: a clash list, an erasure preview. */
+  body?: ReactNode;
+  /** What the button does, naming it ("Delete 3 bookings"), never a bare "Confirm" (UX rule PU1). */
+  confirmLabel?: string;
+  cancelLabel?: string;
+  destructive?: boolean;
+  busy?: boolean;
+  onConfirm: () => void;
+  confirmDisabled?: boolean;
+}
+
+/** Confirms a destructive action in a dialog that names exactly what happens. */
+export function ConfirmDialog({
+  open,
+  onOpenChange,
+  title,
+  description,
+  body,
+  confirmLabel,
+  cancelLabel,
+  destructive = true,
+  busy,
+  onConfirm,
+  confirmDisabled,
+}: ConfirmDialogProps) {
+  return (
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent className="max-w-md gap-0 p-5">
+        <AlertDialogTitle className="text-base">{title}</AlertDialogTitle>
+        {description ? (
+          <AlertDialogDescription className="mt-1">{description}</AlertDialogDescription>
+        ) : (
+          <AlertDialogDescription className="sr-only">{t("Confirm")}</AlertDialogDescription>
+        )}
+        {body ? <div className="mt-3 text-sm">{body}</div> : null}
+        {/* Full-width buttons on a phone, the action on top; side by side on wider screens (UX rule PU1). */}
+        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <AlertDialogCancel disabled={busy} className="w-full sm:w-auto">
+            {cancelLabel ?? t("Keep it")}
+          </AlertDialogCancel>
+          <Button className="w-full sm:w-auto" variant={destructive ? "destructive" : "primary"} busy={busy} disabled={confirmDisabled} onClick={onConfirm}>
+            {confirmLabel ?? t("Confirm")}
+          </Button>
+        </div>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+export interface PopoverProps {
+  trigger: ReactNode;
+  children: ReactNode;
+  open?: boolean;
+  onOpenChange?: (o: boolean) => void;
+  align?: "start" | "center" | "end";
+  className?: string;
+}
+
+/** A small panel opened from a button: filters, an add menu, an export choice. */
+export function Popover({ trigger, children, open, onOpenChange, align = "end", className }: PopoverProps) {
+  return (
+    <PopoverRoot open={open} onOpenChange={onOpenChange}>
+      <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+      <PopoverContent align={align} sideOffset={6} className={cn("w-[calc(100vw-1.5rem)] max-w-sm", className)}>
+        {children}
+      </PopoverContent>
+    </PopoverRoot>
+  );
+}
+

@@ -1,229 +1,276 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+
+import { cn } from "@/lib/utils";
+import type { EcommerceProduct, EcommerceProductVariation, EcommerceVariationAttributeSelection } from "./types";
+import {
+	fetchProductVariations,
+	findMatchingVariation,
+	getAttributeSelectionKey,
+	getDefaultAttributeSelection,
+	getVariationAttributeKeys,
+	isAttributeSelectionComplete,
+	isVariableProduct,
+} from "./ecommerceProductUtils";
+import { AddToCartButton } from "./AddToCartButton";
+import { ProductPrice } from "./ProductPrice";
+import { suppressVariableParentPrice } from "./variableProductPriceGate";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Loader } from "lucide-react";
+
+export interface ProductVariationSelectorProps {
+	product: EcommerceProduct;
+	selection: EcommerceVariationAttributeSelection;
+	onChange: (selection: EcommerceVariationAttributeSelection) => void;
+	className?: string;
+}
+
+export const ProductVariationSelector: React.FC<ProductVariationSelectorProps> = ({
+	product,
+	selection,
+	onChange,
+	className,
+}) => {
+	const attributes = getVariationAttributeKeys(product);
+	if (!isVariableProduct(product) || attributes.length === 0) {
+		return null;
+	}
+
+	const handleChange = (attrKey: string, value: string) => {
+		onChange({ ...selection, [attrKey]: value });
+	};
+
+	return (
+		<div className={cn("space-y-4", className)}>
+			{attributes.map((attr) => {
+				const key = getAttributeSelectionKey(attr);
+				const selected = selection[key] ?? "";
+				return (
+					<div key={key} className="space-y-2">
+						<Label htmlFor={`variation-${product.id}-${key}`}>{attr.name}</Label>
+						<Select value={selected || undefined} onValueChange={(val) => handleChange(key, val)}>
+							<SelectTrigger id={`variation-${product.id}-${key}`} className="w-full">
+								<SelectValue placeholder={`Select ${attr.name}`} />
+							</SelectTrigger>
+							<SelectContent>
+								{attr.terms.map((term) => (
+									<SelectItem key={`${key}-${term.slug}`} value={term.slug}>
+										{term.name}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+					</div>
+				);
+			})}
+		</div>
+	);
+};
+
+export type VariableProductResolutionState =
+	| "idle"
+	| "loading"
+	| "ready"
+	| "out_of_stock"
+	| "no_match"
+	| "error";
+
+export interface VariableProductAddToCartProps extends React.HTMLAttributes<HTMLDivElement> {
+	product: EcommerceProduct;
+	showQuantity?: boolean;
+	buttonClassName?: string;
+	text?: React.ReactNode;
+	variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+	size?: "default" | "sm" | "lg" | "icon";
+	/**
+	 * Fired whenever the resolved variation changes: the matched variation when a
+	 * complete, in-stock selection resolves, or null when the selection is
+	 * incomplete/unavailable. Use it to swap the product gallery to the selected
+	 * variation's image, e.g. onVariationResolved={(v) => setActiveImage(v?.featured_image_url ?? null)}.
+	 */
+	onVariationResolved?: (variation: EcommerceProduct | null) => void;
+}
+
+export const VariableProductAddToCart: React.FC<VariableProductAddToCartProps> = ({
+	product,
+	showQuantity = true,
+	buttonClassName,
+	text = "Add to Cart",
+	variant = "default",
+	size = "default",
+	className,
+	onVariationResolved,
+	...props
+}) => {
+	const [selection, setSelection] = useState<EcommerceVariationAttributeSelection>(() =>
+		getDefaultAttributeSelection(product)
+	);
+	const [resolutionState, setResolutionState] = useState<VariableProductResolutionState>("idle");
+	const [resolvedVariationId, setResolvedVariationId] = useState<number | string | null>(null);
+	const [resolvedVariation, setResolvedVariation] = useState<EcommerceProduct | null>(null);
+	const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+	// Emit the resolved variation (or null) whenever it changes, using the latest
+	// callback without re-firing on unrelated re-renders.
+	const onVariationResolvedRef = useRef(onVariationResolved);
+	useEffect(() => {
+		onVariationResolvedRef.current = onVariationResolved;
+	}, [onVariationResolved]);
+	useEffect(() => {
+		onVariationResolvedRef.current?.(resolvedVariation);
+	}, [resolvedVariation]);
+
+	const isVariable = isVariableProduct(product);
+
+	// Hide sibling ProductPrice range for this variable product; only the selected
+	// variation price (rendered below) should be visible on the product page.
+	useLayoutEffect(() => {
+		if (!isVariable) return;
+		return suppressVariableParentPrice(product.id);
+	}, [isVariable, product.id]);
+
+	// Re-apply Store API default terms when the product or its attributes change.
+	const attributesKey = useMemo(
+		() => JSON.stringify(product.attributes ?? []),
+		[product.attributes]
+	);
+	useEffect(() => {
+		setSelection(getDefaultAttributeSelection(product));
+		// product is read for defaults; identity churn is gated by id + attributesKey.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [product.id, attributesKey]);
+
+	const selectionComplete = useMemo(
+		() => isAttributeSelectionComplete(product, selection),
+		[product, selection]
+	);
+
+	// Serialize the selection so the resolve effect keys on stable primitives
+	// (product id + selection content) instead of fresh object identities. This
+	// prevents the effect from re-running on unrelated re-renders and cancelling
+	// its own in-flight resolution before it can commit.
+	const selectionKey = useMemo(() => JSON.stringify(selection), [selection]);
+	const productId = product.id;
+
+	// Monotonic request id: only the most recently started resolution is allowed
+	// to commit, which makes the result robust to out-of-order async completions.
+	const requestIdRef = useRef(0);
+
+	useEffect(() => {
+		const requestId = ++requestIdRef.current;
+		const isStale = () => requestId !== requestIdRef.current;
+
+		const resolve = async () => {
+			if (!isAttributeSelectionComplete(product, selection)) {
+				setResolutionState("idle");
+				setResolvedVariationId(null);
+				setResolvedVariation(null);
+				setErrorMessage(null);
+				return;
+			}
+
+			setResolutionState("loading");
+			setErrorMessage(null);
+
+			try {
+				const variations = await fetchProductVariations(product);
+				if (isStale()) return;
+				const match = findMatchingVariation(variations, product, selection);
+				if (isStale()) return;
+
+				if (!match) {
+					setResolutionState("no_match");
+					setResolvedVariationId(null);
+					setResolvedVariation(null);
+					return;
+				}
+
+				const inStock = match.is_in_stock !== false && match.stock_status !== "outofstock";
+				setResolvedVariationId(match.id);
+				setResolvedVariation(match);
+				setResolutionState(inStock ? "ready" : "out_of_stock");
+			} catch (err: any) {
+				if (isStale()) return;
+				setResolutionState("error");
+				setResolvedVariationId(null);
+				setResolvedVariation(null);
+				setErrorMessage(err?.message ?? "Failed to load variation.");
+			}
+		};
+
+		resolve();
+		// product/selection are read via stable proxies (productId, selectionKey).
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [productId, selectionKey]);
+
+	if (!isVariableProduct(product)) {
+		return (
+			<AddToCartButton
+				product={product}
+				productId={product.id}
+				showQuantity={showQuantity}
+				buttonClassName={buttonClassName}
+				text={text}
+				variant={variant}
+				size={size}
+				className={className}
+				{...props}
+			/>
+		);
+	}
+
+	return (
+		<div className={cn("space-y-4", className)} {...props}>
+			<ProductVariationSelector product={product} selection={selection} onChange={setSelection} />
+
+			{resolvedVariation && (
+				<ProductPrice
+					product={resolvedVariation}
+					as="p"
+					className="text-lg font-semibold"
+				/>
+			)}
+
+			{resolutionState === "loading" && (
+				<p data-i18n-id="tbee4b" className="flex items-center gap-2 text-sm text-muted-foreground">
+					<Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+					Checking availability…
+				</p>
+			)}
+
+			{resolutionState === "no_match" && selectionComplete && (
+				<p data-i18n-id="t12249" className="text-sm text-muted-foreground">
+					This combination is not available. Please choose different options.
+				</p>
+			)}
+
+			{resolutionState === "out_of_stock" && (
+				<p data-i18n-id="t7e33f" className="text-sm text-destructive">This variation is out of stock.</p>
+			)}
+
+			{resolutionState === "error" && errorMessage && (
+				<p className="text-sm text-destructive">{errorMessage}</p>
+			)}
+
+			{resolutionState === "ready" && resolvedVariationId != null && (
+				<AddToCartButton
+					productId={product.id}
+					variationId={resolvedVariationId}
+					showQuantity={showQuantity}
+					buttonClassName={buttonClassName}
+					text={text}
+					variant={variant}
+					size={size}
+					className="w-full"
+				/>
+			)}
+		</div>
+	);
+};
+

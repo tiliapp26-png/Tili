@@ -1,229 +1,90 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+import React from "react";
+
+import { cn } from "@/lib/utils";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+
+import { useEcommerceProducts } from "./WordPressEcommerceProductsContext";
+
+/** Sort option value for ProductSortDropdown */
+export type ProductSortOption =
+    | "featured"
+    | "new_arrivals"
+    | "price_asc"
+    | "price_desc"
+    | "top_sellers";
+
+const SORT_OPTIONS: { i18nId?: string; value: ProductSortOption; label: string; orderby: string; order: "asc" | "desc" }[] = [
+    { i18nId: "t3c59d", value: "featured", label: "Featured", orderby: "menu_order", order: "asc" },
+    { i18nId: "t2d6f3", value: "new_arrivals", label: "New arrivals", orderby: "date", order: "desc" },
+    { i18nId: "t6f47a", value: "price_asc", label: "Price low to high", orderby: "price", order: "asc" },
+    { i18nId: "tbd849", value: "price_desc", label: "Price high to low", orderby: "price", order: "desc" },
+    { i18nId: "tca2b1", value: "top_sellers", label: "Top sellers", orderby: "popularity", order: "desc" },
+];
+
+function getSortOptionFromQuery(orderby: string | undefined, order: string | undefined): ProductSortOption {
+    const o = (order ?? "asc").toLowerCase();
+    const ob = (orderby ?? "menu_order").toLowerCase();
+    const found = SORT_OPTIONS.find(
+        (opt) => opt.orderby.toLowerCase() === ob && opt.order === o
+    );
+    return found?.value ?? "featured";
+}
+
+export interface ProductSortDropdownProps extends React.HTMLAttributes<HTMLDivElement> {
+    /** Optional label (e.g. "Sort by") shown before the dropdown */
+    label?: React.ReactNode;
+    /** Placeholder when value is not yet resolved */
+    placeholder?: string;
+}
+
+/**
+ * Optional sub-component: dropdown to sort products. Calls setSorting(orderby, order),
+ * which updates orderby/order and resets to page 1, then triggers refetch.
+ * Intended to be placed above the product list, right-aligned (e.g. in a flex container with justify-end).
+ */
+export const ProductSortDropdown: React.FC<ProductSortDropdownProps> = ({
+    label,
+    placeholder = "Sort by",
+    className,
+    ...divProps
+}) => {
+    const { query, setSorting } = useEcommerceProducts();
+    const orderby = query?.orderby as string | undefined;
+    const order = query?.order as string | undefined;
+    const value = getSortOptionFromQuery(orderby, order);
+
+    const handleValueChange = (newValue: ProductSortOption) => {
+        const option = SORT_OPTIONS.find((o) => o.value === newValue);
+        if (!option) return;
+        setSorting(option.orderby, option.order);
+    };
+
+    return (
+        <div
+            className={cn("flex items-center justify-end gap-2", className)}
+            data-wvc-dynamic="ProductSortDropdown"
+            {...divProps}
+        >
+            {label != null && <span className="text-sm text-muted-foreground">{label}</span>}
+            <Select value={value} onValueChange={(v) => handleValueChange(v as ProductSortOption)}>
+                <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder={placeholder} />
+                </SelectTrigger>
+                <SelectContent>
+                    {SORT_OPTIONS.map((opt) => (
+                        <SelectItem key={opt.value} value={opt.value}>
+                            {opt.label}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        </div>
+    );
+};
+

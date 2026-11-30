@@ -1,229 +1,137 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+/**
+ * Address and visibility hooks of the admin kit. Every page lives at a real
+ * address under /admin; filters, sort, page and picks live in the query string,
+ * which survives reloads and can be shared. Links between pages are react-router
+ * `<Link to="/admin/...">`, drawn only when `useCanOpen()` allows the page.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useManage } from "../context";
+
+/** Query-string values; empty ones are dropped. */
+export type Params = Record<string, string | number | undefined | null>;
+
+/** Adds a query string to an address: `withQuery("/admin/bookings", { status: "today" })`. Empty values are dropped. */
+export function withQuery(to: string, params?: Params): string {
+  const search = new URLSearchParams();
+  if (params) {
+    for (const [k, v] of Object.entries(params)) {
+      if (v === undefined || v === null || v === "") continue;
+      search.set(k, String(v));
+    }
+  }
+  const q = search.toString();
+  return to + (q ? "?" + q : "");
+}
+
+/** Patches the query string, keeping the address: `setSearch({ page: 2 })`. Empty values remove a key. */
+export function useSetSearch(): (patch: Params, replace?: boolean) => void {
+  const [, setParams] = useSearchParams();
+  return useCallback(
+    (patch: Params, replace = true) =>
+      setParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+          for (const [k, v] of Object.entries(patch)) {
+            if (v === undefined || v === null || v === "") next.delete(k);
+            else next.set(k, String(v));
+          }
+          return next;
+        },
+        { replace },
+      ),
+    [setParams],
+  );
+}
+
+/** Moves to a dashboard address after an action: `go("/admin/bookings/12")`, `go("/admin/clients", { new: 1 })`. */
+export function useGo(): (to: string, params?: Params, opts?: { replace?: boolean }) => void {
+  const navigate = useNavigate();
+  return useCallback(
+    (to: string, params?: Params, opts: { replace?: boolean } = {}) => navigate(withQuery(to, params), opts),
+    [navigate],
+  );
+}
+
+/** Reads one query parameter as a string, with a default. */
+export function param(search: URLSearchParams, key: string, fallback = ""): string {
+  const v = search.get(key);
+  return v === null || v === "" ? fallback : v;
+}
+
+/** Reads one query parameter as a positive integer, with a default. */
+export function intParam(search: URLSearchParams, key: string, fallback = 0): number {
+  const v = Number(search.get(key));
+  return Number.isFinite(v) && v > 0 ? v : fallback;
+}
+
+/** The current time, updated every minute: for the "now" line of a time grid (UX rule CA1). */
+export function useNow(): Date {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+
+/**
+ * Scrolls a time grid's own box once, when it first has the current time, so
+ * the "now" line is in view (UX rule CA1). `offset` is that line's distance in
+ * px from the box's start (null when today is not shown); `axis` "y" for a day
+ * or week grid, "x" for a timeline.
+ */
+export function useScrollToNow(ref: RefObject<HTMLElement | null>, offset: number | null, axis: "x" | "y" = "y"): void {
+  const done = useRef(false);
+  useEffect(() => {
+    const box = ref.current;
+    if (done.current || !box || offset === null) return;
+    done.current = true;
+    const room = axis === "y" ? box.clientHeight : box.clientWidth;
+    const to = Math.max(0, offset - room / 3);
+    if (axis === "y") box.scrollTop = to;
+    else box.scrollLeft = to;
+  }, [ref, offset, axis]);
+}
+
+/**
+ * The admin area's own width in px (the frame's `main`), for logic that must
+ * switch with it, such as a phone view chosen in code (UX rule L1). Styles use
+ * container variants (`@min-[600px]:`) instead.
+ */
+export function useAdminWidth(): number {
+  const measure = () => {
+    if (typeof document === "undefined") return 1280;
+    return document.querySelector<HTMLElement>('[data-wvc-admin="main"]')?.clientWidth ?? window.innerWidth;
+  };
+  const [width, setWidth] = useState(measure);
+  useEffect(() => {
+    const main = document.querySelector<HTMLElement>('[data-wvc-admin="main"]');
+    if (!main || typeof ResizeObserver === "undefined") {
+      const onResize = () => setWidth(window.innerWidth);
+      window.addEventListener("resize", onResize);
+      return () => window.removeEventListener("resize", onResize);
+    }
+    const observer = new ResizeObserver((entries) => setWidth(Math.round(entries[0].contentRect.width)));
+    observer.observe(main);
+    return () => observer.disconnect();
+  }, []);
+  return width;
+}
+
+/** The kinds of page parts a business can switch off. */
+export type OptionKind = "columns" | "filters" | "fields" | "sections";
+
+/** Whether this person may open a page, by its path pattern (`canOpen("/bookings/:id")`): link only to pages they can open. */
+export function useCanOpen(): (path: string) => boolean {
+  const pages = useManage().pages;
+  return (path) => !pages || pages.includes(path);
+}
+
+/** Whether a part of the page is shown: `shown("columns", "source")` is false when the business switched it off. */
+export function useShown(): (kind: OptionKind, key: string) => boolean {
+  const hidden = new Set(useManage().hidden ?? []);
+  return (kind, key) => !hidden.has(`${kind}:${key}`);
+}
+

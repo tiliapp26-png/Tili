@@ -1,229 +1,227 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+/**
+ * WordPress User Authentication
+ *
+ * Provides register, login, logout, and getCurrentUser operations
+ * by delegating to the globally injected wvcClient functions.
+ * @package WordPress
+ */
+
+declare global {
+    const wvcClient: {
+        register_user: (data: RegisterData) => Promise<RegisterResponse>;
+        login_user: (username: string, password: string, remember?: boolean) => Promise<LoginResponse>;
+        logout_user: () => Promise<void>;
+        get_logged_in_user: () => Promise<CurrentUser>;
+        [key: string]: any;
+    };
+}
+
+// ── Data structures ──────────────────────────────────────────────────────────
+
+/**
+ * Data required to register a new WordPress user.
+ *
+ * Required:
+ * - email    — must be a valid email format
+ * - password — 8–64 chars, must contain uppercase, lowercase, digit, and special character
+ *
+ * Optional:
+ * - first_name — defaults to ""
+ * - last_name  — defaults to ""
+ */
+export interface RegisterData {
+    email: string;
+    password: string;
+    first_name?: string;
+    last_name?: string;
+}
+
+/**
+ * Successful registration response.
+ */
+export interface RegisterResponse {
+    id: number;
+    username: string;
+    name: string;
+    email: string;
+    /** ISO-8601 registration timestamp. */
+    registered_date: string;
+}
+
+/**
+ * Successful login response.
+ */
+export interface LoginResponse {
+    user_display_name: string;
+    user_email: string;
+    user_nicename: string;
+}
+
+/**
+ * Current logged-in user profile returned by get_logged_in_user.
+ */
+export interface CurrentUser {
+    id: number;
+    username: string;
+    email: string;
+    display_name: string;
+    first_name: string;
+    last_name: string;
+    /** WordPress roles assigned to this user (e.g. "subscriber"). */
+    roles: string[];
+    /** Unix timestamp (seconds since epoch) of when the user registered. */
+    registered: number;
+}
+
+/**
+ * Generic error returned when an auth operation fails.
+ */
+export interface WPError {
+    code: string;
+    message: string;
+}
+
+/**
+ * Discriminated-union result type used by every public method.
+ *
+ * Check `result.success` before accessing `result.data`.
+ */
+export type AuthResult<T> =
+    | { success: true; data: T }
+    | { success: false; error: WPError };
+
+// ── WordPressUserAuth class ───────────────────────────────────────────────────
+
+/**
+ * WordPress user authentication client.
+ *
+ * Delegates all operations to the globally injected `wvcClient` functions
+ * so authentication state and tokens are managed server-side.
+ *
+ * @example
+ * ```ts
+ * const auth = new WordPressUserAuth();
+ *
+ * const result = await auth.login("alice", "secret");
+ * if (result.success) {
+ *   console.log(result.data.user_display_name);
+ * }
+ * ```
+ */
+export class WordPressUserAuth {
+    /**
+     * Regex that enforces the WordPress password policy:
+     * 8–64 characters, at least one uppercase letter, one lowercase letter,
+     * one digit, and one special character.
+     *
+     * Exposed as a public static so UI components can reference it directly
+     * (e.g. as an HTML `pattern` attribute or in a validation library).
+     */
+    public static readonly PASSWORD_REGEX =
+        /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,64}$/;
+
+    /**
+     * Validates a password against the WordPress password policy.
+     *
+     * @param password - The password string to validate.
+     * @returns `true` if the password meets all requirements, `false` otherwise.
+     */
+    public validatePassword(password: string): boolean {
+        return WordPressUserAuth.PASSWORD_REGEX.test(password);
+    }
+
+    /**
+     * Register a new WordPress user.
+     *
+     * @param data - Registration payload.
+     * @returns Registration response or an WPError.
+     */
+    public async register(data: RegisterData): Promise<AuthResult<RegisterResponse>> {
+        try {
+            const response = await wvcClient.register_user(data) as any;
+            if (!response.success) {
+                return this.toError(response.error);
+            }
+            return {success: true, data: response.data};
+        } catch (err) {
+            return this.toError(err);
+        }
+    }
+
+    /**
+     * Authenticate a WordPress user.
+     *
+     * @param username - WordPress username or email address.
+     * @param password - Account password.
+     * @param remember - Whether to persist the session. Defaults to false.
+     * @returns Login response or a WPError.
+     */
+    public async login(
+        username: string, // accepts either a WordPress username or an email address
+        password: string,
+        remember: boolean = false
+    ): Promise<AuthResult<LoginResponse>> {
+        try {
+            const response = await wvcClient.login_user(username, password, remember) as any;
+            if (!response.success) {
+                return this.toError(response.error);
+            }
+            return {success: true, data: response.data};
+        } catch (err) {
+            return this.toError(err);
+        }
+    }
+
+    /**
+     * Log out the current user.
+     */
+    public async logout(): Promise<AuthResult<void>> {
+        try {
+            const response = await wvcClient.logout_user() as any;
+            if (!response.success) {
+                return this.toError(response.error);
+            }
+            return {success: true, data: undefined};
+        } catch (err) {
+            return this.toError(err);
+        }
+    }
+
+    /**
+     * Fetch the profile of the currently authenticated user.
+     *
+     * @returns Normalized CurrentUser profile or an WPError.
+     */
+    public async getCurrentUser(): Promise<AuthResult<CurrentUser>> {
+        try {
+            const response = await wvcClient.get_logged_in_user() as any;
+            if (!response.success) {
+                return this.toError(response.error);
+            }
+            return {success: true, data: response.data};
+        } catch (err) {
+            return this.toError(err);
+        }
+    }
+
+    // ── Private helpers ───────────────────────────────────────────────────────
+
+    private toError(err: unknown): AuthResult<never> {
+        if (err && typeof err === "object" && "code" in err && "message" in err) {
+            return {
+                success: false,
+                error: {
+                    code: String((err as any).code),
+                    message: String((err as any).message),
+                },
+            };
+        }
+        return {
+            success: false,
+            error: {
+                code: "error",
+                message: err instanceof Error ? err.message : "An unknown error occurred.",
+            },
+        };
+    }
+}

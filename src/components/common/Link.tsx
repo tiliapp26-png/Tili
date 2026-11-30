@@ -1,229 +1,184 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+import React from 'react';
+import { Link as RouterLink } from 'react-router-dom';
+
+type RouterLinkTo = React.ComponentPropsWithoutRef<typeof RouterLink>['to'];
+
+type ScrollTarget = 'top' | 'bottom';
+
+type LinkProps = Omit<React.ComponentPropsWithoutRef<typeof RouterLink>, 'to'> & {
+  to?: RouterLinkTo;
+  href?: RouterLinkTo;
+  /** If true, opens in a new tab (sets target and rel defaults). */
+  newTab?: boolean;
+  /** When set, clicking smooth-scrolls window to the top or bottom of the page. */
+  scroll?: ScrollTarget;
+};
+
+const isHashHref = (value: unknown): value is string =>
+  typeof value === 'string' && (value.startsWith('#') || value.startsWith('/#')) && value.length > 1;
+
+const scrollToTarget = (target: ScrollTarget) => {
+  if (typeof window === 'undefined') return;
+  window.scrollTo({
+    top: target === 'bottom' ? document.body.scrollHeight : 0,
+    behavior: 'smooth',
+  });
+};
+
+const scrollToAnchor = (hash: string) => {
+  if (typeof document === 'undefined') return;
+  const id = hash.startsWith('/#') ? hash.slice(2) : hash.startsWith('#') ? hash.slice(1) : hash;
+  let element = document.getElementById(id);
+  if (!element) return;
+  const isInSidebar = element.closest('.section-sidebar-injected-wrapper');
+  if (isInSidebar) {
+    const allElements = document.querySelectorAll(`[id="${id}"]`);
+    for (const el of allElements) {
+      if (!el.closest('.section-sidebar-injected-wrapper')) {
+        element = el as HTMLElement;
+        break;
+      }
+    }
+  }
+  const rect = element.getBoundingClientRect();
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  const elementTop = rect.top + scrollTop;
+  const headerOffset = 80;
+  const targetPosition = elementTop - headerOffset;
+  window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+};
+
+// A link inside an open drawer or dialog (a mobile menu) cannot scroll the
+// page while it is open: the overlay locks the page (iOS pins the body with
+// position: fixed), and on closing it restores the old scroll position and
+// returns focus to its trigger, which cancels a scroll already under way. So
+// the link closes it first and scrolls once it is gone.
+const OVERLAY_SELECTOR = '[data-vaul-drawer], [role="dialog"]';
+const OVERLAY_WAIT_MS = 1000;
+
+const scrollAfterOverlay = (overlay: Element, hash: string) => {
+  const started = Date.now();
+  const waitForClose = () => {
+    if (overlay.isConnected && Date.now() - started < OVERLAY_WAIT_MS) {
+      window.requestAnimationFrame(waitForClose);
+      return;
+    }
+    // One more frame: the overlay restores the page's scroll in a frame of
+    // its own after it goes.
+    window.requestAnimationFrame(() => scrollToAnchor(hash));
+  };
+  window.requestAnimationFrame(waitForClose);
+};
+
+const followHash = (
+  e: React.MouseEvent<HTMLAnchorElement>,
+  hash: string,
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>
+) => {
+  const overlay = e.currentTarget.closest(OVERLAY_SELECTOR);
+  if (!overlay) {
+    scrollToAnchor(hash);
+    onClick?.(e);
+    return;
+  }
+  onClick?.(e);
+  scrollAfterOverlay(overlay, hash);
+};
+
+export const Link = React.forwardRef<HTMLElement, LinkProps>(
+  ({ to, href, newTab = false, scroll, target, rel, onClick, children, ...rest }, ref) => {
+    const finalTarget = newTab ? (target ?? '_blank') : target;
+    const finalRel = newTab ? (rel ?? 'noopener noreferrer') : rel;
+
+    // Handle hash routes in 'to' prop
+    if (isHashHref(to)) {
+      const hrefStr = typeof to === 'string' ? to : '';
+      const handleHashClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
+        e.preventDefault();
+        followHash(e, hrefStr, onClick as React.MouseEventHandler<HTMLAnchorElement>);
+      };
+      return (
+        <a
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          href={hrefStr}
+          onClick={handleHashClick}
+          data-link-type='section'
+          data-link-href={hrefStr.startsWith('/#') ? hrefStr.slice(2) : hrefStr.slice(1)}
+          {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+        >
+          {children}
+        </a>
+      );
+    }
+
+    if (to !== undefined && to !== null && to !== '') {
+      return (
+        <RouterLink
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          to={to}
+          target={finalTarget}
+          rel={finalRel}
+          onClick={onClick}
+          data-link-type='route'
+          data-link-href={typeof to === 'string' ? to : undefined}
+          data-link-target={finalTarget}
+          {...rest}
+        >
+          {children}
+        </RouterLink>
+      );
+    }
+
+    if (href !== undefined && href !== null && href !== '') {
+      const hrefStr = typeof href === 'string' ? href : '';
+      const isInPageAnchor = isHashHref(hrefStr);
+      const handleAnchorClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
+        if (isInPageAnchor) {
+          e.preventDefault();
+          followHash(e, hrefStr, onClick as React.MouseEventHandler<HTMLAnchorElement>);
+          return;
+        }
+        onClick?.(e as React.MouseEvent<HTMLAnchorElement>);
+      };
+      return (
+        <a
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          href={hrefStr}
+          target={isInPageAnchor ? undefined : finalTarget}
+          rel={isInPageAnchor ? undefined : finalRel}
+          onClick={handleAnchorClick}
+          data-link-type={isInPageAnchor ? 'section' : 'url'}
+          data-link-href={isInPageAnchor ? hrefStr.slice(1) : hrefStr}
+          data-link-target={isInPageAnchor ? undefined : finalTarget}
+          {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+        >
+          {children}
+        </a>
+      );
+    }
+
+    if (scroll === 'top' || scroll === 'bottom') {
+      const handleScrollClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
+        e.preventDefault();
+        scrollToTarget(scroll);
+        onClick?.(e as React.MouseEvent<HTMLAnchorElement>);
+      };
+      return (
+        <a
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          role='button'
+          onClick={handleScrollClick}
+          data-link-type='scroll'
+          data-link-href={scroll}
+          {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+        >
+          {children}
+        </a>
+      );
+    }
+
+    return <>{children}</>;
+  }
+);
+
+Link.displayName = 'Link';

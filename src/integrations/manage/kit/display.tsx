@@ -1,229 +1,185 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+/**
+ * Display parts of the admin kit: a menu of secondary actions, a hover hint, a
+ * loading placeholder and a person's avatar. Built on the kit's copies of the
+ * site's shadcn dropdown menu, tooltip, skeleton and avatar.
+ */
+import { t } from "../i18n";
+import { ChevronLeft, MoreHorizontal } from "lucide-react";
+import { useState } from "react";
+import type { ReactElement, ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import { cn } from "@/lib/utils";
+import { IconButton } from "./controls";
+import { Avatar as UiAvatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import { Skeleton as UiSkeleton } from "./ui/skeleton";
+import { Tooltip as UiTooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
+
+export interface ActionMenuItem {
+  /** What the item says ("Move", "Cancel booking"). */
+  label: string;
+  /** Runs when the item is chosen. */
+  onSelect?: () => void;
+  /** A dashboard address to open instead ("/admin/bookings/12"); list it only when `useCanOpen()` allows the page. */
+  to?: string;
+  /** A lucide icon drawn before the label. */
+  icon?: ReactNode;
+  /** A destructive action: drawn in the destructive colour, last, after a separator. */
+  destructive?: boolean;
+  disabled?: boolean;
+}
+
+export interface ActionMenuProps {
+  items: ActionMenuItem[];
+  /** The accessible name of the default "..." button ("Actions for booking 12"). */
+  label?: string;
+  /** A trigger of your own instead of the "..." button. */
+  trigger?: ReactElement;
+  align?: "start" | "center" | "end";
+}
+
+/** A row's or a page's secondary actions behind one "..." button; destructive ones last, after a separator. */
+export function ActionMenu({ items, label: given, trigger, align = "end" }: ActionMenuProps) {
+  const label = given ?? t("More actions");
+  const navigate = useNavigate();
+  const plain = items.filter((i) => !i.destructive);
+  const danger = items.filter((i) => i.destructive);
+  const entry = (i: ActionMenuItem) => (
+    <DropdownMenuItem
+      key={i.label}
+      disabled={i.disabled}
+      onSelect={() => (i.to ? navigate(i.to) : i.onSelect?.())}
+      className={cn("gap-2", i.destructive && "text-destructive focus:text-destructive")}
+    >
+      {i.icon}
+      {i.label}
+    </DropdownMenuItem>
+  );
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        {trigger ?? (
+          <IconButton label={label}>
+            <MoreHorizontal className="h-4 w-4" aria-hidden />
+          </IconButton>
+        )}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align={align}>
+        {plain.map(entry)}
+        {plain.length && danger.length ? <DropdownMenuSeparator /> : null}
+        {danger.map(entry)}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export interface TooltipProps {
+  /** The hint: a few words. */
+  content: ReactNode;
+  /** The element it explains (an icon button); it must take a ref. */
+  children: ReactElement;
+  side?: "top" | "right" | "bottom" | "left";
+}
+
+/** A short hint on hover and keyboard focus, for an icon button's meaning; never the only place a fact is shown. */
+export function Tooltip({ content, children, side = "top" }: TooltipProps) {
+  return (
+    <TooltipProvider delayDuration={500}>
+      <UiTooltip delayDuration={500}>
+        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipContent side={side}>{content}</TooltipContent>
+      </UiTooltip>
+    </TooltipProvider>
+  );
+}
+
+export interface StepTrailProps {
+  /** The steps' names, in order. */
+  steps: string[];
+  /** The step shown now, counted from 1. */
+  current: number;
+  /** Goes one step back; shown on a phone beside the short trail. */
+  onBack?: () => void;
+  /** Opens a done step again (counted from 1); absent = done steps are not links. */
+  onStep?: (step: number) => void;
+}
+
+/**
+ * The numbered trail of a job done in steps (UX rule ST1): the whole trail on
+ * wider screens; on a phone one line, "Step 2 of 4 · Details", with Back, that
+ * opens the whole trail when tapped.
+ */
+export function StepTrail({ steps, current, onBack, onStep }: StepTrailProps) {
+  const [all, setAll] = useState(false);
+  const name = steps[current - 1] ?? "";
+  return (
+    <nav aria-label={t("Steps")}>
+      <div className="flex items-center gap-1 @min-[600px]:hidden">
+        {onBack && current > 1 ? (
+          <IconButton label={t("Back")} onClick={onBack}>
+            <ChevronLeft className="h-4 w-4" aria-hidden />
+          </IconButton>
+        ) : null}
+        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="min-h-6 text-left text-sm font-medium">
+          {t("Step {n} of {total} · {name}", { n: current, total: steps.length, name })}
+        </button>
+      </div>
+      <ol className={cn("flex-wrap items-center gap-x-3 gap-y-1 text-sm", all ? "mt-2 flex" : "hidden @min-[600px]:flex")}>
+        {steps.map((step, i) => {
+          const n = i + 1;
+          const label = t("{n}. {label}", { n, label: step });
+          return (
+            <li key={step} aria-current={n === current ? "step" : undefined} className={n === current ? "font-semibold text-foreground" : "text-muted-foreground"}>
+              {onStep && n < current ? (
+                <button type="button" onClick={() => onStep(n)} className="min-h-6 underline-offset-2 hover:text-foreground hover:underline">
+                  {label}
+                </button>
+              ) : (
+                label
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+export interface SkeletonProps {
+  /** Its size and shape, in Tailwind classes ("h-4 w-32", "h-24 w-full"). */
+  className?: string;
+}
+
+/** A grey placeholder in the shape of content that is loading, where a spinner would make the page jump. */
+export function Skeleton({ className }: SkeletonProps) {
+  return <UiSkeleton aria-hidden className={className} />;
+}
+
+export interface AvatarProps {
+  /** The person's name: the initials when there is no picture, and the picture's alt text. */
+  name: string;
+  /** A picture URL a route returned. */
+  src?: string | null;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}
+
+const AVATAR_SIZE = { sm: "h-6 w-6 text-[10px]", md: "h-8 w-8 text-xs", lg: "h-12 w-12 text-base" } as const;
+
+/** A person's picture, or their initials on the theme's muted colour. */
+export function Avatar({ name, src, size = "md", className }: AvatarProps) {
+  const initials =
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]!.toUpperCase())
+      .join("") || "?";
+  return (
+    <UiAvatar className={cn(AVATAR_SIZE[size], className)}>
+      {src ? <AvatarImage src={src} alt={name} /> : null}
+      <AvatarFallback className="bg-muted font-medium text-muted-foreground">{initials}</AvatarFallback>
+    </UiAvatar>
+  );
+}
+

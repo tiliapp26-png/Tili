@@ -1,229 +1,85 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+/**
+ * One way to run a write to a WVC plugin: await the interaction route, toast the
+ * outcome, hand refusals to the caller. WVC plugin writes answer HTTP 200 with
+ * `success: true` or `success: false` (a refusal with `code` and `message`);
+ * a resolved promise is not success. A rejected promise is a transport failure
+ * (`pluginRequest` rejects with `{ code, message, status, data }`).
+ */
+import { t } from "../i18n";
+import { toast } from "sonner";
+
+/** A refused write: the plugin answered `success: false`. */
+export interface Refusal {
+  success: false;
+  code: string;
+  message: string;
+  data?: Record<string, any>;
+}
+
+/** What a WVC plugin write answers. */
+export type Written<T> = ({ success: true } & T) | Refusal;
+
+/** A failed request (401, 403, 404, 429, network), as `pluginRequest` rejects. */
+export interface RequestError {
+  code: string;
+  message: string;
+  status: number;
+  data?: Record<string, unknown>;
+}
+
+/** Reads any rejection as a `RequestError`. */
+export function asRequestError(e: unknown): RequestError {
+  if (e && typeof e === "object" && "code" in e) {
+    const r = e as Partial<RequestError>;
+    return {
+      code: String(r.code ?? "error"),
+      message: String(r.message ?? t("Something went wrong.")),
+      status: Number(r.status ?? 0),
+      data: r.data,
+    };
+  }
+  return { code: "error", message: t("Something went wrong."), status: 0 };
+}
+
+export interface WriteOptions<T> {
+  /** Past-tense toast on success ("Booking moved."). */
+  ok?: string;
+  onOk?: (res: { success: true } & T) => void;
+  /** Return true when the refusal was handled (e.g. a confirm dialog opened). */
+  onRefused?: (res: Refusal) => boolean | void;
+  /** Called on a transport rejection (401/403/404/429/network). */
+  onError?: (err: RequestError) => void;
+}
+
+/** Runs a plugin write: toasts success, hands a refusal to `onRefused` (else toasts it), toasts a failure. */
+export async function write<T>(promise: Promise<Written<T>>, opts: WriteOptions<T> = {}): Promise<Written<T> | null> {
+  let res: Written<T>;
+  try {
+    res = await promise;
+  } catch (e) {
+    const err = asRequestError(e);
+    opts.onError?.(err);
+    toast.error(err.message || t("The request failed."));
+    return null;
+  }
+  if (res && (res as any).success === true) {
+    if (opts.ok) toast.success(opts.ok);
+    opts.onOk?.(res as { success: true } & T);
+    return res;
+  }
+  const refusal = res as Refusal;
+  const handled = opts.onRefused?.(refusal);
+  if (!handled) toast.error(refusal?.message || t("That was refused."));
+  return res;
+}
+
+/** Whether a write was refused. */
+export function isRefusal<T>(res: Written<T> | null): res is Refusal {
+  return !!res && (res as any).success === false;
+}
+
+/** Whether a write succeeded. */
+export function isOk<T>(res: Written<T> | null): res is { success: true } & T {
+  return !!res && (res as any).success === true;
+}
+

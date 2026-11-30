@@ -1,229 +1,170 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+"use client";
+
+import React, { useState } from "react";
+import { MapPin, Accessibility, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+export default function CityFilters() {
+  const [selectedCity, setSelectedCity] = useState<string>("all");
+  const [accessibleOnly, setAccessibleOnly] = useState<boolean>(false);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+
+  const categories = [
+    { id: "kosher-restaurants", label: "מסעדות כשרות" },
+    { id: "kids-attractions", label: "אטרקציות לילדים" },
+    { id: "adult-attractions", label: "אטרקציות למבוגרים" },
+    { id: "nature-trips", label: "טיולים בטבע" },
+  ];
+
+  const handleCategoryClick = (id: string) => {
+    setActiveCategory((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section
+      id="city-and-accessibility-filters"
+      data-nav="light"
+      dir="rtl"
+      className="relative bg-background text-foreground overflow-x-clip pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20"
+    >
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Right Column (RTL Start, cols 1-7): Text, Value Proposition, Interactive Filters */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            {/* Header Device & Headline */}
+            <div className="animate-in fade-in slide-in-from-bottom-2 duration-400 fill-mode-both">
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-[1.1] mb-3">
+                Tili
+              </h1>
+              <p className="text-xl sm:text-2xl text-muted-foreground font-medium max-w-xl leading-relaxed">
+                טיולים, מסעדות ואטרקציות לפי עיר
+              </p>
+            </div>
+
+            {/* Interactive Filter Console */}
+            <div className="mt-8 sm:mt-10 p-5 sm:p-6 bg-card text-card-foreground rounded-lg border border-border shadow-sm animate-in fade-in duration-500 delay-150 fill-mode-both">
+              {/* Top Controls Row: City dropdown & Accessibility toggle */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pb-5 border-b border-border">
+                {/* City Selection Dropdown */}
+                <div className="flex-1">
+                  <label
+                    htmlFor="city-select-trigger"
+                    className="block text-xs font-semibold text-muted-foreground mb-1.5"
+                  >
+                    בחר עיר
+                  </label>
+                  <Select value={selectedCity} onValueChange={setSelectedCity}>
+                    <SelectTrigger
+                      id="city-select-trigger"
+                      className="w-full bg-background border-border text-foreground hover:border-primary/50 focus-visible:ring-ring transition-colors"
+                      aria-label="בחר עיר לסינון"
+                    >
+                      <div className="flex items-center gap-2">
+                        <MapPin
+                          className="size-4 text-primary shrink-0"
+                          aria-hidden="true"
+                        />
+                        <SelectValue placeholder="בחר עיר" />
+                      </div>
+                    </SelectTrigger>
+                    <SelectContent
+                      dir="rtl"
+                      className="bg-popover text-popover-foreground border-border"
+                    >
+                      <SelectItem value="all">כל הערים</SelectItem>
+                      <SelectItem value="shemesh">בית שמש</SelectItem>
+                      <SelectItem value="ashdod">אשדוד</SelectItem>
+                      <SelectItem value="rehovot">רחובות</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Accessibility Toggle */}
+                <div className="sm:self-end">
+                  <span className="hidden sm:block text-xs font-semibold text-transparent select-none mb-1.5">
+                    סינון
+                  </span>
+                  <Button
+                    type="button"
+                    variant={accessibleOnly ? "default" : "outline"}
+                    onClick={() => setAccessibleOnly(!accessibleOnly)}
+                    aria-pressed={accessibleOnly}
+                    className={`w-full sm:w-auto h-9 px-4 gap-2 transition-colors ${
+                      accessibleOnly
+                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                        : "bg-background text-foreground border-border hover:bg-accent"
+                    }`}
+                  >
+                    <Accessibility className="size-4 shrink-0" aria-hidden="true" />
+                    <span className="font-medium">נגיש</span>
+                    {accessibleOnly && (
+                      <Check className="size-3.5 mr-1" aria-hidden="true" />
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Category Choice Pills */}
+              <div className="pt-4">
+                <span className="block text-xs font-semibold text-muted-foreground mb-2.5">
+                  קטגוריות
+                </span>
+                <div
+                  className="flex flex-wrap gap-2"
+                  role="group"
+                  aria-label="סינון לפי קטגוריה"
+                >
+                  {categories.map((cat, i) => {
+                    const isSelected = activeCategory === cat.id;
+                    return (
+                      <Button
+                        key={cat.id}
+                        data-index={i}
+                        type="button"
+                        variant={isSelected ? "default" : "secondary"}
+                        size="sm"
+                        onClick={() => handleCategoryClick(cat.id)}
+                        aria-pressed={isSelected}
+                        className={`transition-all duration-180 rounded-md text-sm ${
+                          isSelected
+                            ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                            : "bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground border border-border/60"
+                        }`}
+                      >
+                        {cat.label}
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Left Column (RTL End, cols 8-12): Documentary warm family hiking photo */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative overflow-hidden rounded-lg border border-border shadow-md aspect-16/9 lg:aspect-4/3 bg-muted">
+              <img
+                src="https://wpvc-images.s3.us-east-1.amazonaws.com/images/1864763/img/edited-20ea9a.png"
+                alt="משפחה דתית בטיול רגלי בשביל בטבע"
+                loading="eager"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-102"
+              />
+              {/* Subtle signature badge */}
+              <div className="absolute bottom-3 right-3 bg-card/90 backdrop-blur-xs text-foreground px-3 py-1.5 rounded-md text-xs font-medium border border-border flex items-center gap-1.5 shadow-2xs">
+                <MapPin className="size-3.5 text-primary" aria-hidden="true" />
+                <span>טיולים וטבע בישראל</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

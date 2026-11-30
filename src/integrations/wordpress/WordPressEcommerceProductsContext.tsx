@@ -1,229 +1,79 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+import React, { createContext, useContext } from "react";
+
+import type { EcommerceProduct } from "./types";
+import type { WP_Query } from "./wp_query";
+
+export type QueryParams = Record<string, any>;
+
+export interface EcommerceProductsContextType {
+    // data
+    posts: EcommerceProduct[];
+    total: number;
+    totalPages: number;
+
+    // status
+    loading: boolean;
+    isRefetching: boolean;
+    error: string | null;
+
+    // current query state (editable from children)
+    wp_query: WP_Query | null;
+    query: QueryParams; // Derived from wp_query.query_vars for backward compatibility
+    embeds: string[];
+    fields: string[];
+
+    /**
+     * Mutation helpers (children can drive queries)
+     *
+     * - setWPQuery: sets or updates the WP_Query object
+     * - setQuery: shallow merge — replaces top-level keys (e.g. orderby, order, paged) only; does not go into
+     *   depth of tax_query, meta_query, or date_query (those are preserved from prev unless you pass them at top level).
+     *   Pass a function to fully replace query_vars.
+     * - setEmbeds: replaces the entire array by default (reset mode). Pass a function to update/merge manually.
+     * - setFields: same as setEmbeds — replace by default, update if you pass a function.
+     */
+    setWPQuery: (next: WP_Query | ((prev: WP_Query | null) => WP_Query)) => void;
+    setQuery: (next: Partial<QueryParams> | ((prev: QueryParams) => QueryParams)) => void;
+    setEmbeds: (next: string[] | ((prev: string[]) => string[])) => void;
+    setFields: (next: string[] | ((prev: string[]) => string[])) => void;
+
+    // pagination helpers
+    hasNext: boolean;
+    hasPrev: boolean;
+    currentPage: number;
+    setPage: (page: number) => void;
+    nextPage: () => void;
+    prevPage: () => void;
+    loadMore: () => Promise<void>;
+
+    // sorting (resets to page 1, preserves tax_query etc.)
+    setSorting: (orderby: string, order: "asc" | "desc") => void;
+
+    // network
+    refetch: () => Promise<void>;
+    fetch: (opts?: {
+        wp_query?: WP_Query | Partial<QueryParams>;
+        embeds?: string[];
+        fields?: string[];
+        append?: boolean;
+        refresh?: boolean; // force isRefresh mode
+    }) => Promise<void>;
+}
+
+const EcommerceProductsContext = createContext<EcommerceProductsContextType | null>(null);
+
+/**
+ * Hook to access ecommerce products context. Must be used within a WordPressEcommerceProductsProvider.
+ * Returns context with a `products` alias for `posts` for consumer convenience.
+ */
+export const useEcommerceProducts = (): EcommerceProductsContextType & { products: EcommerceProduct[] } => {
+    const ctx = useContext(EcommerceProductsContext);
+    if (!ctx) throw new Error("useEcommerceProducts must be used within a WordPressEcommerceProductsProvider");
+    return {
+        ...ctx,
+        products: ctx.posts,
+    };
+};
+
+export { EcommerceProductsContext };
+

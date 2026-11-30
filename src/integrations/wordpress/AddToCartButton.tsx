@@ -1,229 +1,218 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+import React, { useState } from "react";
+
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/components/common/Link";
+import { Loader } from "lucide-react";
+import type { EcommerceProduct } from "./types";
+import { isExternalProduct, isVariableProduct } from "./ecommerceProductUtils";
+
+declare global {
+	const wvcClient: any;
+}
+
+export interface AddToCartButtonProps extends React.HTMLAttributes<HTMLDivElement> {
+	productId: number | string;
+	/** When provided without variationId, variable products show a "Choose variant" link to the product page. */
+	product?: EcommerceProduct;
+	/** When set, this ID is sent to the cart (WooCommerce resolves parent/attributes). */
+	variationId?: number | string;
+	text?: React.ReactNode;
+	loadingText?: React.ReactNode;
+	icon?: React.ReactNode;
+	showQuantity?: boolean;
+	minQuantity?: number;
+	maxQuantity?: number;
+	buttonClassName?: string;
+	quantityClassName?: string;
+	variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+	size?: "default" | "sm" | "lg" | "icon";
+	disabled?: boolean;
+}
+
+export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
+	productId,
+	product,
+	variationId,
+	className,
+	text = "Add to Cart",
+	loadingText = "Adding...",
+	icon,
+	showQuantity = true,
+	minQuantity = 1,
+	maxQuantity = 99,
+	buttonClassName,
+	quantityClassName,
+	variant = "default",
+	size = "default",
+	disabled = false,
+	...props
+}) => {
+	const [quantity, setQuantity] = useState(minQuantity);
+	const [isAdding, setIsAdding] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+	const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+	if (product && isExternalProduct(product)) {
+		const externalUrl = product.product_url;
+		if (!externalUrl) {
+			return null;
+		}
+
+		const externalLabel = product.button_text?.trim() || "Buy product";
+
+		return (
+			<div className={cn("flex flex-col gap-2", className)} {...props}>
+				<div className="flex items-center gap-2">
+					<Button
+						asChild
+						className={cn(
+							"flex-1 gap-2",
+							buttonClassName,
+							disabled && "pointer-events-none opacity-50"
+						)}
+						variant={variant}
+						size={size}
+					>
+						<a
+							href={externalUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							onClick={(e) => e.stopPropagation()}
+						>
+							{icon}
+							{externalLabel}
+						</a>
+					</Button>
+				</div>
+			</div>
+		);
+	}
+
+	if (product && isVariableProduct(product) && variationId == null) {
+		if (!product.link) {
+			return null;
+		}
+
+		return (
+			<div className={cn("flex flex-col gap-2", className)} {...props}>
+				<div className="flex items-center gap-2">
+					<Button
+						asChild
+						className={cn(
+							"flex-1 gap-2",
+							buttonClassName,
+							disabled && "pointer-events-none opacity-50"
+						)}
+						variant={variant}
+						size={size}
+					>
+						<Link data-i18n-id="tad37d" to={product.link} onClick={(e) => e.stopPropagation()}>
+							{icon}
+							Choose variant
+						</Link>
+					</Button>
+				</div>
+			</div>
+		);
+	}
+
+	const decrement = () => setQuantity(Math.max(minQuantity, quantity - 1));
+	const increment = () => setQuantity(Math.min(maxQuantity, quantity + 1));
+
+	const handleAddToCart = async () => {
+		setIsAdding(true);
+		setError(null);
+		setSuccessMessage(null);
+
+		try {
+			if (wvcClient?.cart?.addToCart) {
+				const cartProductId =
+					variationId != null ? Number(variationId) : Number(productId);
+				const response = await wvcClient.cart.addToCart({
+					id: cartProductId,
+					quantity,
+				});
+
+				if (response?.success) {
+					document.dispatchEvent(new Event("wvc_cart_updated"));
+					setSuccessMessage(response.message || "Product added to cart!");
+					setTimeout(() => setSuccessMessage(null), 3000);
+				} else {
+					setError(response?.message || "Failed to add product to cart");
+				}
+			} else {
+				console.error("wvcClient.cart.addToCart is not available");
+				setError("Cart functionality unavailable");
+			}
+		} catch (err: any) {
+			console.error("Add to cart error:", err);
+			setError(err.message || "Failed to add product.");
+		} finally {
+			setIsAdding(false);
+		}
+	};
+
+	return (
+		<div className={cn("flex flex-col gap-2", className)} {...props}>
+			<div className="flex items-center gap-2">
+				{showQuantity && (
+					<div className={cn("flex items-center border rounded-md", quantityClassName)}>
+						<button
+							className="px-3 py-1 hover:bg-gray-100 disabled:opacity-50"
+							onClick={decrement}
+							disabled={isAdding || disabled || quantity <= minQuantity}
+							type="button"
+						>
+							-
+						</button>
+						<span className="px-2 py-1 min-w-[2rem] text-center">{quantity}</span>
+						<button
+							className="px-3 py-1 hover:bg-gray-100 disabled:opacity-50"
+							onClick={increment}
+							disabled={isAdding || disabled || quantity >= maxQuantity}
+							type="button"
+						>
+							+
+						</button>
+					</div>
+				)}
+
+				<Button
+					onClick={handleAddToCart}
+					disabled={isAdding || disabled}
+					className={cn("flex-1 gap-2", buttonClassName)}
+					variant={variant}
+					size={size}
+				>
+					{isAdding ? (
+						<>
+							<Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+							{loadingText}
+						</>
+					) : (
+						<>
+							{icon}
+							{text}
+						</>
+					)}
+				</Button>
+			</div>
+
+			{successMessage && (
+				<p
+					className="text-sm text-green-600 animate-in fade-in slide-in-from-top-1 [&_a]:underline [&_a]:font-medium"
+					dangerouslySetInnerHTML={{ __html: successMessage }}
+				/>
+			)}
+
+			{error && (
+				<p
+					className="text-sm text-red-600 animate-in fade-in slide-in-from-top-1 [&_a]:underline [&_a]:font-medium"
+					dangerouslySetInnerHTML={{ __html: error }}
+				/>
+			)}
+		</div>
+	);
+};
+

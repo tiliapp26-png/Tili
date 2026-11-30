@@ -1,229 +1,51 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+/**
+ * The admin kit: the shared parts every plugin's dashboard pages are built from,
+ * re-exported by `@/integrations/manage`. Additive only: an export is never
+ * removed or changed in meaning; something new is a new export
+ * (tests/test_manage_kit_exports.py pins the list). Templates import UI only
+ * from here, never from the site's `@/components/ui/*`, which each site owns and
+ * may have changed; the kit uses its own copies (`kit/ui/`). The agents' reference,
+ * src/appbuilder/wp/docs/manage_kit.md, is generated from these exports.
+ */
+export { write, isOk, isRefusal, asRequestError } from "./actions";
+export type { Refusal, Written, RequestError, WriteOptions } from "./actions";
+export {
+  Button,
+  IconButton,
+  Input,
+  Textarea,
+  Select,
+  Checkbox,
+  Toggle,
+  Field,
+  SecretInput,
+  CopyValue,
+  Pill,
+  Spinner,
+  ErrorState,
+  EmptyState,
+  Card,
+  Swatch,
+  Kbd,
+  SaveBar,
+} from "./controls";
+export { Chart, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "./charts";
+export type { ChartConfig, ChartProps } from "./charts";
+export { ActionMenu, Tooltip, Skeleton, Avatar, StepTrail } from "./display";
+export type { ActionMenuItem, ActionMenuProps, TooltipProps, SkeletonProps, AvatarProps, StepTrailProps } from "./display";
+export type { ButtonProps, ButtonVariant, ButtonSize, ToggleProps, FieldProps, PillTone, EmptyStateProps, CardProps, IconButtonProps, SaveBarProps } from "./controls";
+export { DataTable, Pagination, Toolbar, SearchInput, Tabs, StatCard, StatRow, UnmeasuredStat, Sparkline } from "./data";
+export type { Column, Sort, DataTableProps, PaginationProps, ToolbarProps, SearchInputProps, TabDef, TabsProps, StatCardProps, StatRowProps, SparklineProps } from "./data";
+export { useFormState, useUnsavedGuard, isEmail, isHM, isDate, TimeInput, DateInput, NumberInput, ColorInput, Repeater } from "./forms";
+export type { Validator, TimeInputProps, DateInputProps, NumberInputProps, RepeaterProps } from "./forms";
+export { withQuery, useSetSearch, useGo, param, intParam, useCanOpen, useShown, useNow, useScrollToNow, useAdminWidth } from "./hooks";
+export type { Params, OptionKind } from "./hooks";
+export { Modal, Drawer, ConfirmDialog, Popover } from "./overlays";
+export type { ModalProps, DrawerProps, ConfirmDialogProps, PopoverProps } from "./overlays";
+export { MultiSelect, PermissionGrid } from "./access";
+export type { MultiSelectOption, MultiSelectProps, PermissionGridRole, PermissionGridGroup, PermissionGridProps } from "./access";
+export { Page } from "./page";
+export type { PageProps } from "./page";
+export { Forbidden, FeatureOff, BootError } from "./states";
+export { ManageToaster } from "./toaster";
+

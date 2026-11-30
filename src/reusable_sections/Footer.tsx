@@ -1,229 +1,114 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+import React from "react";
+import { MapPin } from "lucide-react";
+import { Link } from "@/components/common/Link";
+import { Separator } from "@/components/ui/separator";
+import { MenuProvider, useMenu } from "@/integrations/wordpress/WordPressMenuProvider";
+import { WvcLogo } from "@/integrations/wordpress/WvcLogo";
+
+interface NavItem {
+  id: string;
+  label: string;
+  href?: string;
+  children?: NavItem[];
+}
+
+const fallbackNavItems: NavItem[] = [
+  { id: "places", label: "מקומות", href: "#places" },
+  { id: "rate", label: "דירוג האתר", href: "#rate" },
+  { id: "feedback", label: "משוב", href: "#feedback" },
+];
+
+function FooterNavConsumer() {
+  const { menuItems, loading } = useMenu();
+
+  const itemsToRender: NavItem[] =
+    !loading && menuItems && menuItems.length > 0 ? (menuItems as NavItem[]) : fallbackNavItems;
+
+  const renderRecursive = (items: NavItem[], level = 0): React.ReactNode => (
+    <ul
+      role="list"
+      className={
+        level === 0
+          ? "flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-start"
+          : "mt-1 flex flex-col gap-1 pr-3"
+      }
+    >
+      {items.map((item, index) => {
+        const hasChildren = Boolean(item.children && item.children.length > 0);
+        return (
+          <li key={item.id} data-index={index} className="inline-flex flex-col">
+            <Link
+              to={item.href || "#"}
+              className="text-sm font-medium text-muted-foreground transition-all duration-180 hover:text-foreground hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+            >
+              {item.label}
+            </Link>
+            {hasChildren && renderRecursive(item.children!, level + 1)}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <nav aria-label="ניווט תחתון" className="flex items-center">
+      {renderRecursive(itemsToRender)}
+    </nav>
+  );
+}
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer
+      id="footer"
+      data-nav="light"
+      dir="rtl"
+      className="relative w-full bg-background text-foreground border-t border-border overflow-x-clip"
+    >
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-8 md:py-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          {/* Brand & tagline */}
+          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-right">
+            <div className="flex items-center gap-2">
+              <Link
+                to="/"
+                className="inline-flex items-center rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Tili דף הבית"
+              >
+                <WvcLogo kind="full" className="h-12 w-auto" />
+              </Link>
+              <span className="inline-flex items-center text-primary" aria-hidden="true">
+                <MapPin className="size-4 shrink-0 text-primary" />
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground font-normal">
+              טיולים, מסעדות ואטרקציות לפי עיר
+            </p>
+          </div>
+
+          {/* Section links */}
+          <div className="flex justify-center md:justify-end">
+            <MenuProvider menu_id="17" className="w-full md:w-auto">
+              <FooterNavConsumer />
+            </MenuProvider>
+          </div>
+        </div>
+
+        <Separator className="my-6 bg-border" />
+
+        {/* Legal & copyright */}
+        <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-muted-foreground sm:flex-row sm:text-right">
+          <p>
+            © {currentYear} Tili. כל הזכויות שמורות. מדריך טיולים נגיש למשפחות וזוגות.
+          </p>
+          <div className="flex items-center gap-1.5 text-muted-foreground/80">
+            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+            <span>תוכן ומידע מקומי בישראל</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

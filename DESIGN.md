@@ -1,229 +1,79 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+# Design
+
+<!-- The site's design system, written only by design_system.
+     Full skeleton, in this order: Creative Concept, Color Palette (an HSL
+     value per semantic token), Typography, Layout & Spacing, Components,
+     Decorative Motifs, Imagery & Icons, Motion & Animation. Concrete values
+     are expected here, not pointers - src/index.css is generated from this
+     document. -->
+
+## Theme
+An intimate, practical Israeli outing guide crafted for parents and couples, blending warm tactile card surfaces with structured geographic clarity and quiet documentary storytelling. The interface respects Hebrew-first reading ergonomics, coupling airy chalk surfaces with dark slate contrast and vibrant foliage accents for intuitive trip filtering.
+- **Mode**: light (with alternating dark slate zones for primary search panels and footers).
+
+## Style
+**Progressive Web Design (PWA Style)**
+- Look & Feel: Clean, tactile card surfaces, structured map-pin motifs, crisp modular grids, mobile-first touch ergonomics, and warm natural lighting.
+- Mood: Practical, welcoming, reliable, and family-friendly.
+- Best For: Outing and recreational trip-planning platforms.
+
+## Color Palette
+- **Primary color direction**: foliage turquoise-green, HSL ranges: H: 168° - 176°, S: 65% - 85%, L: 32% - 42%. Single token value: `hsl(172 74% 35%)`.
+- **Secondary color direction**: warm muted slate resting surfaces, HSL ranges: H: 36° - 44°, S: 18% - 28%, L: 88% - 94%. Single token value: `hsl(40 22% 91%)`.
+- **Accent direction**: interaction state surface for active/hover states, HSL ranges: H: 172° - 176°, S: 25% - 35%, L: 88% - 94%. Single token value: `hsl(172 30% 90%)`.
+- **Backgrounds**:
+  - Base ground (soft warm chalk): `hsl(40 24% 97%)`
+  - Layered surfaces (crisp white card): `hsl(0 0% 100%)`
+  - Muted resting surface: `hsl(38 20% 93%)`
+  - Popover resting surface: `hsl(0 0% 100%)`
+  - Dark interaction zone: `hsl(215 25% 15%)`
+- **Text**:
+  - Dark slate ink: `hsl(215 28% 15%)` (guarantees >10:1 contrast on chalk ground and white cards)
+  - Muted slate foreground: `hsl(215 14% 42%)`
+  - Inverted text on dark zones and primary fills: `hsl(0 0% 100%)`
+- **Borders & Input**:
+  - Border: subtle warm chalk-slate hairline `hsl(38 16% 86%)`
+  - Input border token (`--input`): `hsl(38 16% 82%)`
+- **Usage notes**: Avoid low-contrast text on colored fills; reserve `--primary` exclusively for key interactive triggers, active tab states, and map-pin markers; keep interaction zones stark and legible.
+
+## Layout
+- Grid: 12-column desktop grid with 24px gutters on mobile and 32px on desktop; max container width 1240px with 20px side margins on mobile and 40px on desktop. RTL-first alignment throughout.
+- Spacing scale: strict 8px base rhythm (8px, 16px, 24px, 32px, 48px, 64px, 96px).
+- Hierarchy rules: prominent filter bar and region triggers positioned immediately above directory results; persistent bottom action navigation on mobile.
+- Alignment & rhythm: RTL Hebrew layout (right-aligned headings and body, left-aligned categorical actions and numerals); symmetrical multi-column card arrays for regional listings.
+- Responsiveness: touch targets ≥44px for all pills, badges, and controls; responsive split views convert to stacked horizontal card lists on handheld devices.
+
+### Visual components
+- Cards:
+  - borders: 1px solid `hsl(38 16% 86%)`
+  - shadows: 0 1px 3px rgba(30, 41, 59, 0.04), 0 8px 20px rgba(30, 41, 59, 0.06) on elevation
+  - rounded corners: 8px standard radius
+- Buttons and inputs:
+  - borders: buttons 1px solid transparent or 1px solid `hsl(38 16% 86%)`; inputs 1px solid `hsl(38 16% 82%)`
+  - shadows: 0 1px 2px rgba(0, 0, 0, 0.05) on filled triggers
+  - rounded corners: 20px pill radius for buttons and interactive pills; 8px radius for form inputs; 4px radius for categorical badges
+
+## Typography
+- Heading family: Source Serif 4, weights 600 and 700; pairs classic editorial distinction with clear outdoor travel authority.
+- Body family: Heebo (Hebrew-first sans-serif), weights 400, 500, and 600; base size 16px with line-height 1.6 for prolonged readability in RTL.
+- Monospace family: JetBrains Mono, weight 500; used for numerical coordinates, trail distances, and logistical specifications.
+- Type scale:
+  - Display: clamp(2.75rem, 2.2rem + 2.5vw, 4.25rem), weight 700, line-height 1.15, Source Serif 4
+  - H1: clamp(2.25rem, 1.8rem + 2vw, 3.25rem), weight 600, line-height 1.2, Source Serif 4
+  - H2: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem), weight 600, line-height 1.25, Source Serif 4
+  - H3: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem), weight 600, line-height 1.35, Source Serif 4
+  - Body Large: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem), weight 400, line-height 1.6, Heebo
+  - Body: 1rem (16px), weight 400, line-height 1.6, Heebo
+  - Caption / Metadata: 0.8125rem (13px), weight 500, line-height 1.4, Heebo / JetBrains Mono
+
+## Imagery and Iconography
+- Image type: Warm natural daylight documentary photography; natural Mediterranean sun, shaded olive groves, historic limestone archways, flowing water springs, and broad scenic trails.
+- Modesty rules: Modest presentation for the religious public; people, when visible, wear long sleeves, long skirts, head coverings, or kippot; photographed from behind or at a distance; strictly no swimwear, no revealing clothing, and no alcohol or nightlife venues.
+- Treatments: Authentic natural daylight grading, warm linen undertones, sharp natural focus, no artificial heavy grain or desaturation filters.
+- Icon style: Clean linear outline icons using 1.75px stroke; integrated map-pin motifs for location badges and geographical cues.
+
+## Animations
+- Subtle, purposeful micro-interactions tailored for structured utility.
+- Typical durations: 120ms to 200ms for state transitions (hover, active press, focus rings).
+- Scroll reveals: default subtle fade-in-up transition (translate Y 12px to 0, opacity 0 to 1, 350ms duration) easing with cubic-bezier(0.16, 1, 0.3, 1).
+- Respect `prefers-reduced-motion`: disable translation and scaling transforms entirely; retain instantaneous opacity switches.

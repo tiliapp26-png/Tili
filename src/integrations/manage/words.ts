@@ -1,229 +1,112 @@
-section_designs
-home_city-and-accessibility-filters.json
-home_footer.json
-home_header.json
-home_place-listings.json
-home_rate-the-site.json
-home_site-feedback.json
-src
-components
-common
-LanguageSwitcher.tsx
-Link.tsx
-shop
-CartIcon.tsx
-ProductsSearch.tsx
-ui
-accordion.tsx
-alert-dialog.tsx
-alert.tsx
-aspect-ratio.tsx
-avatar.tsx
-badge.tsx
-breadcrumb.tsx
-button.tsx
-calendar.tsx
-card.tsx
-carousel.tsx
-chart.tsx
-checkbox.tsx
-collapsible.tsx
-command.tsx
-context-menu.tsx
-dialog.tsx
-drawer.tsx
-dropdown-menu.tsx
-form.tsx
-hover-card.tsx
-input-otp.tsx
-input.tsx
-label.tsx
-menubar.tsx
-navigation-menu.tsx
-pagination.tsx
-popover.tsx
-progress.tsx
-radio-group.tsx
-range-input.tsx
-resizable.tsx
-scroll-area.tsx
-select.tsx
-separator.tsx
-sheet.tsx
-sidebar.tsx
-skeleton.tsx
-sonner.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-toggle-group.tsx
-toggle.tsx
-tooltip.tsx
-hooks
-use-mobile.ts
-useRevealOnScroll.ts
-integrations
-manage
-kit
-ui
-alert-dialog.tsx
-avatar.tsx
-button.tsx
-chart.tsx
-dialog.tsx
-dropdown-menu.tsx
-input.tsx
-popover.tsx
-sheet.tsx
-skeleton.tsx
-switch.tsx
-table.tsx
-tabs.tsx
-textarea.tsx
-tooltip.tsx
-access.tsx
-actions.ts
-charts.tsx
-controls.tsx
-data.tsx
-display.tsx
-forms.tsx
-hooks.ts
-index.ts
-overlays.tsx
-page.tsx
-states.tsx
-toaster.tsx
-locales
-ar.ts
-bg_BG.ts
-bn_BD.ts
-bs_BA.ts
-ca.ts
-cs_CZ.ts
-cy.ts
-da_DK.ts
-de_DE.ts
-el.ts
-es_ES.ts
-es_MX.ts
-et.ts
-fa_IR.ts
-fi.ts
-fr_FR.ts
-ga.ts
-he_IL.ts
-hi_IN.ts
-hr.ts
-hu_HU.ts
-hy.ts
-id_ID.ts
-it_IT.ts
-ja.ts
-ka_GE.ts
-kk.ts
-ko_KR.ts
-languages.ts
-lt_LT.ts
-lv.ts
-mk_MK.ts
-ms_MY.ts
-nb_NO.ts
-nl_NL.ts
-nn_NO.ts
-pa_IN.ts
-pl_PL.ts
-pt_BR.ts
-pt_PT.ts
-ro_RO.ts
-ru_RU.ts
-sk_SK.ts
-sl_SI.ts
-sr_RS.ts
-sv_SE.ts
-sw.ts
-ta_IN.ts
-th.ts
-tl.ts
-tr_TR.ts
-uk.ts
-ur.ts
-vi.ts
-zh_CN.ts
-zh_TW.ts
-ManageApp.tsx
-MyAccount.tsx
-SignIn.tsx
-client.ts
-context.tsx
-contrast.ts
-i18n.tsx
-index.ts
-router.ts
-shell.tsx
-theme.tsx
-types.ts
-words.ts
-wordpress
-AddToCartButton.tsx
-ProductPrice.tsx
-ProductSortDropdown.tsx
-ProductsFilter.tsx
-VariableProductAddToCart.tsx
-WooCommerceAccountBlock.tsx
-WooCommerceCartBlock.tsx
-WooCommerceCheckoutBlock.tsx
-WordPressBlock.tsx
-WordPressEcommerceProductsContext.tsx
-WordPressEcommerceProductsProvider.tsx
-WordPressEcommerceShopBreadcrumbs.tsx
-WordPressEcommerceTermsProvider.tsx
-WordPressMenuProvider.tsx
-WordPressPostsProvider.tsx
-WordPressUserAuth.ts
-WvcLogo.tsx
-cartUtils.ts
-ecommerceProductUtils.ts
-types.ts
-useWooAccountUrl.ts
-variableProductPriceGate.ts
-woocommerceAccountBlockHtml.ts
-woocommerceCartBlockHtml.ts
-woocommerceCheckoutBlockHtml.ts
-wp_query.ts
-wp_term_query.ts
-lib
-i18n.css
-i18n.ts
-utils.ts
-pages
-Home
-sections
-CityFilters.tsx
-PlaceListings.tsx
-SiteFeedback.tsx
-SiteRating.tsx
-Home.module.css
-Home.tsx
-reusable_sections
-Footer.tsx
-Header.tsx
-templates
-NotFoundTemplate
-sections
-NotFoundTemplate.module.css
-NotFoundTemplate.tsx
-SearchTemplate
-sections
-SearchTemplate.module.css
-SearchTemplate.tsx
-SinglePostTemplate
-sections
-SinglePostTemplate.module.css
-SinglePostTemplate.tsx
-globals.css
-index.css
-main.tsx
-APP.md
-DESIGN.md
+/**
+ * The business's own words in the panel's names. A plugin's page, group and
+ * block titles may name a word ("{Booking.plural}") from the words the plugin
+ * keeps for the business (a salon's "visits", "guests"), so the sidebar, the
+ * tab title and "No access" say what the screens say. The registry carries
+ * each plugin's defaults, shown at once, and the public route its words come
+ * from; a capitalised key starts the word with a capital.
+ *
+ * Titles are the site's own words: each is looked up in the dashboard's
+ * language first (siteText), then its words are filled. The words are read in the
+ * dashboard's language when it is one of the site's (the plugin translates
+ * them); otherwise in the main language.
+ */
+import { useEffect, useMemo, useState } from "react";
+import { displayLanguage, siteText } from "./i18n";
+import type { ManageRegistry, WordForms } from "./types";
+
+declare const wvcClient: any;
+const getWvcClient = (): any =>
+    typeof wvcClient !== "undefined" ? wvcClient : (globalThis as any).wvcClient;
+
+type Words = Record<string, WordForms>;
+
+const WORD = /\{([A-Za-z][a-z0-9_]*)\.(singular|plural)\}/g;
+
+/** `title` with its words filled in; a word nobody defines stays as written. */
+export function say(title: string, words: Words): string {
+    return title.replace(WORD, (whole, key: string, form: "singular" | "plural") => {
+        const word = words[key.toLowerCase()]?.[form];
+        if (!word) return whole;
+        return key[0] === key[0].toUpperCase() ? word[0].toUpperCase() + word.slice(1) : word;
+    });
+}
+
+/**
+ * Templates only (contract 4), never a site's code: a placeholder, `ph("key")` or `ph("Key.plural")`, that installing the template replaces with its value (a text as `t("value")`, a choice as the value itself).
+ * It exists so templates type-check before they are installed; on a site it would show the key.
+ */
+export function ph(key: string): string {
+    return key;
+}
+
+function pick(value: any, path: string): any {
+    return path.split(".").reduce((v, k) => (v && typeof v === "object" ? v[k] : undefined), value);
+}
+
+function forms(value: any): WordForms | null {
+    return value && typeof value.singular === "string" && value.singular && typeof value.plural === "string" && value.plural
+        ? { singular: value.singular, plural: value.plural }
+        : null;
+}
+
+/** The registry with every title in the business's words. */
+export function useWordedRegistry(registry: ManageRegistry, languageReady = true): ManageRegistry {
+    const sources = registry.words ?? {};
+    const defaults = useMemo(() => {
+        const out: Words = {};
+        for (const source of Object.values(sources)) {
+            for (const [k, v] of Object.entries(source.defaults ?? {})) out[k] ??= v;
+        }
+        return out;
+    }, [sources]);
+    const [loaded, setLoaded] = useState<Words>({});
+
+    useEffect(() => {
+        if (!languageReady) return;
+        let cancelled = false;
+        const lang = displayLanguage();
+        for (const source of Object.values(sources)) {
+            Promise.resolve(getWvcClient()?.pluginRequest(source.route, { owner: true, ...(lang ? { params: { lang } } : {}) }))
+                .then((res) => {
+                    const found = pick(res, source.key);
+                    if (cancelled || !found || typeof found !== "object") return;
+                    const next: Words = {};
+                    for (const k of Object.keys(source.defaults ?? {})) {
+                        const f = forms(found[k]);
+                        if (f) next[k] = f;
+                    }
+                    setLoaded((prev) => ({ ...prev, ...next }));
+                })
+                .catch(() => {
+                    // The defaults stay: a name in the plugin's words is better than none.
+                });
+        }
+        return () => {
+            cancelled = true;
+        };
+    }, [sources, languageReady]);
+
+    return useMemo(() => {
+        const words = { ...defaults, ...loaded };
+        const name = (title: string) => say(languageReady ? siteText(title) : title, words);
+        return {
+            ...registry,
+            sections: registry.sections.map((section) => ({
+                ...section,
+                title: name(section.title),
+                screens: section.screens.map((screen) => ({ ...screen, title: name(screen.title) })),
+            })),
+            blocks: registry.blocks?.map((block) => ({ ...block, title: name(block.title) })),
+            searchIndex: registry.searchIndex
+                ? Object.fromEntries(
+                      Object.entries(registry.searchIndex).map(([page, parts]) => [
+                          page,
+                          parts.map((part) => ({ ...part, title: name(part.title), description: part.description ? say(part.description, words) : part.description })),
+                      ]),
+                  )
+                : undefined,
+        };
+    }, [registry, defaults, loaded, languageReady]);
+}
+
