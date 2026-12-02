@@ -7,7 +7,8 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
-    minify: 'esbuild'
+    minify: true,
+    cssMinify: true
   },
   server: {
     port: 5173,
