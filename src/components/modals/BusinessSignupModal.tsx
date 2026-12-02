@@ -35,7 +35,9 @@ import {
   Loader2,
   Star,
 } from "lucide-react";
-import { submitBusinessForm, type BusinessSubmission } from "@/lib/services/formSubmission";
+import { submitBusinessFormSupabase } from "@/lib/services/businessSubmissionSupabase";
+import { useAuth } from "@/lib/auth/authContext";
+import type { BusinessSubmission } from "@/lib/services/formSubmission";
 
 interface BusinessSignupModalProps {
   open: boolean;
@@ -43,6 +45,7 @@ interface BusinessSignupModalProps {
 }
 
 export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalProps) {
+  const { user } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -117,7 +120,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
         dealOffer: couponOffer,
       };
 
-      const result = await submitBusinessForm(submission);
+      const result = await submitBusinessFormSupabase(submission, user?.id);
 
       if (result.success) {
         setSuccessMessage(result.message);

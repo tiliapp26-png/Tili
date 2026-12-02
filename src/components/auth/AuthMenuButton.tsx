@@ -45,9 +45,17 @@ export function AuthMenuButton() {
           size="sm"
           className="rounded-full border-border text-xs sm:text-sm font-medium gap-2 px-2 sm:px-4 hover:border-primary hover:bg-muted"
         >
-          <div className="size-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
-            {user.name?.[0] || "👤"}
-          </div>
+          {user.avatar ? (
+            <img
+              src={user.avatar}
+              alt={user.name || "User"}
+              className="size-6 rounded-full object-cover"
+            />
+          ) : (
+            <div className="size-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
+              {user.name?.[0] || "👤"}
+            </div>
+          )}
           <span className="hidden sm:inline">{user.name || "משתמש"}</span>
           {user.membership === "pro" && (
             <span className="inline-flex items-center gap-0.5 ml-1 px-1.5 py-0 rounded-full bg-secondary/20 text-secondary-foreground text-xs font-bold">
@@ -60,7 +68,7 @@ export function AuthMenuButton() {
 
       <DropdownMenuContent align="end" className="bg-card text-card-foreground border-border w-48" dir="rtl">
         <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
-          {isDemoMode ? "מצב דמו (ללא Supabase)" : "החשבון שלך"}
+          {isDemoMode ? "מצב דמו (חישוב אופציונלי)" : "החשבון שלך"}
         </DropdownMenuLabel>
 
         <DropdownMenuSeparator className="bg-border/50" />
@@ -79,6 +87,12 @@ export function AuthMenuButton() {
           <DropdownMenuItem className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted text-primary font-semibold">
             <Sparkles className="size-4 ml-2 text-secondary" aria-hidden="true" />
             <span>עדכון ל-Pro</span>
+          </DropdownMenuItem>
+        )}
+
+        {user.membership === "pro" && user.proExpires && (
+          <DropdownMenuItem disabled className="text-xs p-2.5 text-muted-foreground">
+            <span>Tili Pro עד: {new Date(user.proExpires).toLocaleDateString("he-IL")}</span>
           </DropdownMenuItem>
         )}
 
