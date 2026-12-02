@@ -6,7 +6,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/lib/auth/authContext";
 import {
   Dialog,
@@ -46,7 +46,7 @@ export function ProUpgradeModal({
   onOpenChange,
   triggeredBy = "menu",
 }: ProUpgradeModalProps) {
-  const { user, upgradeToProDemo, isDemoMode } = useAuth();
+  const { upgradeToProDemo, isDemoMode } = useAuth();
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -55,10 +55,10 @@ export function ProUpgradeModal({
 
     try {
       // Check for configured payment providers
-      const paymentLink = import.meta.env.VITE_PAYMENT_LINK_URL ||
-                         import.meta.env.VITE_STRIPE_CHECKOUT_URL ||
-                         import.meta.env.VITE_LEMON_SQUEEZY_URL ||
-                         import.meta.env.VITE_PAYPLUS_LINK;
+      const paymentLink = (import.meta.env.VITE_PAYMENT_LINK_URL as string) ||
+                         (import.meta.env.VITE_STRIPE_CHECKOUT_URL as string) ||
+                         (import.meta.env.VITE_LEMON_SQUEEZY_URL as string) ||
+                         (import.meta.env.VITE_PAYPLUS_LINK as string);
 
       if (isDemoMode || !paymentLink) {
         // Demo mode: instant upgrade
