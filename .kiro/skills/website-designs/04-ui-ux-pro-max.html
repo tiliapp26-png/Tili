@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiliApp - UI/UX Pro Max Design Styles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* Minimalism */
+        .style-minimalism {
+            background: white;
+            border: 2px solid #000;
+            padding: 2rem;
+            gap: 1.5rem;
+        }
+        
+        .style-minimalism h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .style-minimalism p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Neumorphism */
+        .style-neumorphism {
+            background: #e0e5ec;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 
+                9px 9px 16px #a3b1c6,
+                -9px -9px 16px #fff;
+        }
+        
+        .style-neumorphism-button {
+            background: #e0e5ec;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 
+                6px 6px 12px #a3b1c6,
+                -6px -6px 12px #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .style-neumorphism-button:hover {
+            box-shadow: 
+                3px 3px 8px #a3b1c6,
+                -3px -3px 8px #fff;
+        }
+        
+        /* Glassmorphism */
+        .style-glassmorphism {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            padding: 2rem;
+        }
+        
+        .style-glassmorphism::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            z-index: -1;
+            border-radius: 10px;
+        }
+        
+        /* Brutalism */
+        .style-brutalism {
+            background: #f0f0f0;
+            padding: 2rem;
+            border: 3px solid #000;
+            font-family: monospace;
+        }
+        
+        .style-brutalism h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .style-brutalism-button {
+            background: #000;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #000;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: monospace;
+        }
+        
+        /* Soft UI / Neumorphism Evolution */
+        .style-softui {
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+        
+        .style-softui-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .style-softui-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* Color Palette Grid */
+        .color-swatch {
+            width: 100%;
+            padding-bottom: 100%;
+            position: relative;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .color-swatch:hover {
+            transform: scale(1.05);
+        }
+        
+        .color-swatch-inner {
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .transition-smooth {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="w-9 h-9 bg-gradient-to-br from-blue-600 to-purple-600 rounded flex items-center justify-center">
+                        <span class="text-white font-bold">U</span>
+                    </div>
+                    <span class="font-bold text-lg">TiliApp Pro</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#styles" class="text-gray-700 hover:text-gray-900 font-medium text-sm">עיצובים</a>
+                    <a href="#colors" class="text-gray-700 hover:text-gray-900 font-medium text-sm">צבעים</a>
+                    <a href="#examples" class="text-gray-700 hover:text-gray-900 font-medium text-sm">דוגמאות</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-blue-50 via-white to-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                80+ עיצובי UI
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">מקצועיים</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+                UI/UX Pro Max - מקטלוג מלא של עיצובים מודרניים עם צבעים, effects, וaccessibility
+            </p>
+            <div class="inline-block px-4 py-2 bg-blue-100 text-blue-900 rounded-full text-sm font-medium">
+                ✨ 80 עיצובים חיים + צבעים ו-accessibility מובנה
+            </div>
+        </div>
+    </section>
+
+    <!-- Style Showcase -->
+    <section id="styles" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-4xl font-bold mb-4">עיצובים מרכזיים</h2>
+                <p class="text-xl text-gray-600">רואה את ההבדלים בין עיצובים שונים</p>
+            </div>
+            
+            <div class="style-grid">
+                <!-- Minimalism -->
+                <div>
+                    <div class="style-minimalism flex flex-col">
+                        <h3>Minimalism</h3>
+                        <p>עיצוב נקי וברור - פחות זה יותר</p>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">צבעים: שחור, לבן, מינימום צבע</p>
+                </div>
+                
+                <!-- Neumorphism -->
+                <div>
+                    <div class="style-neumorphism">
+                        <h3 class="text-2xl font-bold mb-4">Neumorphism</h3>
+                        <p class="text-gray-700 mb-4">עיצוב 3D רך ורדוד עם צללים</p>
+                        <button class="style-neumorphism-button">לחץ עלי</button>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">צבעים: אפור בהיר עם צללים עמוקים</p>
+                </div>
+                
+                <!-- Glassmorphism -->
+                <div class="relative">
+                    <div class="style-glassmorphism relative z-10 h-64 flex flex-col justify-center items-center">
+                        <h3 class="text-2xl font-bold text-white mb-2">Glassmorphism</h3>
+                        <p class="text-white/80 text-center">זכוכית כמוערפלת עם blur</p>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">צבעים: שקיפות + gradient רקע</p>
+                </div>
+                
+                <!-- Brutalism -->
+                <div>
+                    <div class="style-brutalism">
+                        <h3>[ BRUTALISM ]</h3>
+                        <p>RAW. UNPOLISHED. BOLD.</p>
+                        <p class="mt-4">stark contrast, plain text, monospace</p>
+                        <button class="style-brutalism-button mt-4">CLICK</button>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">צבעים: שחור + לבן חזק</p>
+                </div>
+                
+                <!-- Soft UI -->
+                <div>
+                    <div class="style-softui">
+                        <h3 class="text-2xl font-bold mb-4">Soft UI</h3>
+                        <div class="style-softui-card">
+                            <p class="text-gray-700">עיצוב רך עם צללים עדינים וshadows מעוגלים</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">צבעים: gradients רכים ו-soft shadows</p>
+                </div>
+                
+                <!-- Modern Gradient -->
+                <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-8 rounded-2xl text-white">
+                    <h3 class="text-2xl font-bold mb-4">Modern Gradient</h3>
+                    <p class="mb-4">צבעים עוזים ודרמטיים עם gradients חלקים</p>
+                    <button class="bg-white text-purple-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                        לחץ עלי
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Palettes -->
+    <section id="colors" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-4xl font-bold mb-4">פלטות צבעים</h2>
+                <p class="text-xl text-gray-600">צבעים שקיימות ב-UI/UX Pro Max</p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Palette 1: Blue -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">פלטה כחולה</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #0EA5E9;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#0EA5E9</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #0284C7;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#0284C7</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #0369A1;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#0369A1</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #164E63;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#164E63</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #082F49;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#082F49</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Palette 2: Purple -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">פלטה סגולה</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #A855F7;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#A855F7</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #9333EA;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#9333EA</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #7E22CE;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#7E22CE</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #6B21A8;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#6B21A8</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #3F0F5C;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#3F0F5C</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Palette 3: Minimal -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">פלטה מינימלית</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #FFFFFF; border: 2px solid #000;"></div>
+                            <p class="text-xs text-gray-600 mt-2">White</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #F5F5F5;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#F5F5F5</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #808080;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#808080</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #2D2D2D;"></div>
+                            <p class="text-xs text-gray-600 mt-2">#2D2D2D</p>
+                        </div>
+                        <div class="relative">
+                            <div class="color-swatch" style="background: #000000;"></div>
+                            <p class="text-xs text-gray-600 mt-2">Black</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="examples" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-4xl font-bold mb-4">תכונות עיקריות</h2>
+                <p class="text-xl text-gray-600">UI/UX Pro Max כולל הכל</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold mb-2">🎨 80+ עיצובים</h3>
+                    <p class="text-gray-600">Minimalism, Neumorphism, Glassmorphism, Brutalism ועוד</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold mb-2">🌈 צבעים מלאים</h3>
+                    <p class="text-gray-600">כל עיצוב עם פלטה צבעים מתכננת והתאמות</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold mb-2">♿ Accessibility</h3>
+                    <p class="text-gray-600">WCAG compliant עם ניגודיות וצבעים נגישים</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold mb-2">📱 Responsive</h3>
+                    <p class="text-gray-600">כל עיצוב עובד בעמודים ולוח</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold mb-2">🔍 Searchable</h3>
+                    <p class="text-gray-600">חיפוש לפי keywords, complexity, וקטגוריה</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold mb-2">🚀 AI-Ready</h3>
+                    <p class="text-gray-600">Prompts, checklists וrecommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-5xl font-bold text-blue-600 mb-2">80+</div>
+                    <p class="text-gray-600">עיצובי UI</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-purple-600 mb-2">194</div>
+                    <p class="text-gray-600">Reasoning Rules</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-pink-600 mb-2">∞</div>
+                    <p class="text-gray-600">Combinations</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-green-600 mb-2">1️⃣</div>
+                    <p class="text-gray-600">Platform</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-5xl font-bold mb-6">
+                בחר את העיצוב שלך
+            </h2>
+            <p class="text-xl mb-10 opacity-90">
+                80+ עיצובים מחכים לך ב-UI/UX Pro Max
+            </p>
+            <button class="px-8 py-4 bg-white text-blue-600 rounded-lg font-bold text-lg hover:bg-gray-100">
+                עיין בגלריה מלאה
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="font-bold text-white mb-4">UI/UX Pro Max</h3>
+                    <p class="text-sm">80+ UI styles לכל פרויקט</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">עיצובים</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Minimalism</a></li>
+                        <li><a href="#" class="hover:text-white">Neumorphism</a></li>
+                        <li><a href="#" class="hover:text-white">Glassmorphism</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">משאבים</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Docs</a></li>
+                        <li><a href="#" class="hover:text-white">GitHub</a></li>
+                        <li><a href="#" class="hover:text-white">NPM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 UI/UX Pro Max. בנוי עם TiliApp.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

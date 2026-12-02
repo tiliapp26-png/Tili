@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VirtualR - SaaS Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* Gradient Text */
+        .gradient-text-primary {
+            background: linear-gradient(90deg, #fbbf24, #ffffff, #1e3a8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-text-secondary {
+            background: linear-gradient(90deg, #fbbf24, #4b5563, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button Gradients */
+        .btn-primary-gradient {
+            background: linear-gradient(90deg, #b8860b, #1a1a1a, #1e40af);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-gradient:hover {
+            background: linear-gradient(90deg, #fbbf24, #4b5563, #3b82f6);
+            transform: translateY(-2px);
+        }
+        
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Smooth Animations */
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Feature Cards */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-4px);
+        }
+        
+        /* Pricing Cards */
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card.featured {
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="w-9 h-9 bg-gradient-to-br from-yellow-400 to-blue-600 rounded-lg"></div>
+                    <span class="font-bold text-lg">VirtualR</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-neutral-400 hover:text-white transition">Features</a>
+                    <a href="#workflow" class="text-neutral-400 hover:text-white transition">Workflow</a>
+                    <a href="#pricing" class="text-neutral-400 hover:text-white transition">Pricing</a>
+                    <a href="#testimonials" class="text-neutral-400 hover:text-white transition">Testimonials</a>
+                    <button class="btn-primary-gradient px-4 py-2 rounded-lg text-sm">Sign In</button>
+                </div>
+                <button class="md:hidden p-2">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center animate-slide-up">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-wide mb-8">
+                    <span class="gradient-text-primary">VirtualR build tools</span>
+                    <br>
+                    <span class="text-white">for developers</span>
+                </h1>
+                
+                <p class="text-xl text-neutral-400 max-w-2xl mb-10 leading-relaxed">
+                    Empower your creativity and bring your VR app ideas to life with our intuitive development tools. Get started today and turn your imagination into immersive reality!
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <button class="btn-primary-gradient px-6 py-3 rounded-lg font-semibold">
+                        Start for free
+                    </button>
+                    <button class="px-6 py-3 rounded-lg border border-neutral-500 font-semibold hover:border-blue-400 hover:bg-blue-400/10 transition">
+                        Documentation
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Video Placeholders -->
+            <div class="grid md:grid-cols-2 gap-6 mt-16">
+                <div class="rounded-lg border border-red-700 shadow-lg shadow-red-500/20 bg-neutral-900 h-64 md:h-80 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🎥</div>
+                        <p class="text-neutral-400">Demo Video 1</p>
+                    </div>
+                </div>
+                <div class="rounded-lg border border-blue-700 shadow-lg shadow-blue-500/20 bg-neutral-900 h-64 md:h-80 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🎬</div>
+                        <p class="text-neutral-400">Demo Video 2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 md:py-28 border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">Cutting-edge features</span>
+                </h2>
+                <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
+                    Everything you need to build amazing VR experiences
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card animate-slide-up">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-2">Lightning Fast</h3>
+                    <p class="text-neutral-400">
+                        High-performance tools optimized for speed and reliability
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="text-3xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold mb-2">Creative Suite</h3>
+                    <p class="text-neutral-400">
+                        Powerful design and animation capabilities built-in
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="text-3xl mb-4">🔒</div>
+                    <h3 class="text-xl font-bold mb-2">Enterprise Security</h3>
+                    <p class="text-neutral-400">
+                        Bank-level security for your projects and data
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.3s">
+                    <div class="text-3xl mb-4">🌍</div>
+                    <h3 class="text-xl font-bold mb-2">Global Scale</h3>
+                    <p class="text-neutral-400">
+                        Deploy worldwide with automatic optimization
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.4s">
+                    <div class="text-3xl mb-4">👥</div>
+                    <h3 class="text-xl font-bold mb-2">Team Collaboration</h3>
+                    <p class="text-neutral-400">
+                        Real-time collaboration with your entire team
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.5s">
+                    <div class="text-3xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">Analytics</h3>
+                    <p class="text-neutral-400">
+                        Deep insights into your app's performance metrics
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="py-20 md:py-28 border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">Get started in minutes</span>
+                </h2>
+                <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
+                    Our intuitive workflow gets you from idea to reality faster
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="feature-card text-center animate-fade-in">
+                    <div class="text-5xl mb-4">1️⃣</div>
+                    <h3 class="font-bold mb-2">Create</h3>
+                    <p class="text-neutral-400 text-sm">Start with our templates or build from scratch</p>
+                </div>
+                
+                <div class="feature-card text-center animate-fade-in" style="animation-delay: 0.1s">
+                    <div class="text-5xl mb-4">2️⃣</div>
+                    <h3 class="font-bold mb-2">Design</h3>
+                    <p class="text-neutral-400 text-sm">Use our drag-and-drop designer</p>
+                </div>
+                
+                <div class="feature-card text-center animate-fade-in" style="animation-delay: 0.2s">
+                    <div class="text-5xl mb-4">3️⃣</div>
+                    <h3 class="font-bold mb-2">Test</h3>
+                    <p class="text-neutral-400 text-sm">Preview in VR instantly</p>
+                </div>
+                
+                <div class="feature-card text-center animate-fade-in" style="animation-delay: 0.3s">
+                    <div class="text-5xl mb-4">4️⃣</div>
+                    <h3 class="font-bold mb-2">Deploy</h3>
+                    <p class="text-neutral-400 text-sm">Launch to your audience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 md:py-28 border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">Simple, transparent pricing</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <h3 class="text-2xl font-bold mb-4">Starter</h3>
+                    <p class="text-4xl font-bold mb-2">$29<span class="text-lg text-neutral-400">/mo</span></p>
+                    <p class="text-neutral-400 mb-6">Perfect for getting started</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Up to 5 projects</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Community support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Basic features</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary-gradient w-full px-4 py-2 rounded-lg">Get Started</button>
+                </div>
+                
+                <!-- Pro Plan (Featured) -->
+                <div class="pricing-card featured">
+                    <div class="mb-4">
+                        <span class="bg-yellow-400/20 text-yellow-400 px-3 py-1 rounded-full text-sm font-bold">Most Popular</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Pro</h3>
+                    <p class="text-4xl font-bold mb-2">$79<span class="text-lg text-neutral-400">/mo</span></p>
+                    <p class="text-neutral-400 mb-6">For growing teams</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Unlimited projects</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Advanced features</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Team collaboration</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary-gradient w-full px-4 py-2 rounded-lg">Get Started</button>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+                    <p class="text-4xl font-bold mb-2">Custom</p>
+                    <p class="text-neutral-400 mb-6">For large organizations</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Everything in Pro</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Dedicated support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>Custom integrations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-3">✓</span>
+                            <span>SLA guarantee</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary-gradient w-full px-4 py-2 rounded-lg">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 md:py-28 border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">What our users say</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card animate-slide-up">
+                    <div class="mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                    </div>
+                    <p class="text-neutral-300 mb-4">
+                        "VirtualR has completely transformed how we develop VR experiences. The tools are intuitive and powerful!"
+                    </p>
+                    <p class="font-bold">Alex Johnson</p>
+                    <p class="text-neutral-400 text-sm">VR Developer</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                    </div>
+                    <p class="text-neutral-300 mb-4">
+                        "The collaboration features saved us weeks of development time. Highly recommended!"
+                    </p>
+                    <p class="font-bold">Sarah Chen</p>
+                    <p class="text-neutral-400 text-sm">Tech Lead</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                    </div>
+                    <p class="text-neutral-300 mb-4">
+                        "Best VR development platform we've tried. The support team is fantastic!"
+                    </p>
+                    <p class="font-bold">Marcus Brown</p>
+                    <p class="text-neutral-400 text-sm">Studio Director</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 border-t border-neutral-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6">
+                <span class="gradient-text-primary">Ready to build VR?</span>
+            </h2>
+            <p class="text-xl text-neutral-400 mb-10">
+                Start creating amazing VR experiences today
+            </p>
+            <button class="btn-primary-gradient px-8 py-4 rounded-lg font-bold text-lg">
+                Start for Free
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-neutral-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-yellow-400 to-blue-600 rounded"></div>
+                        <span class="font-bold">VirtualR</span>
+                    </div>
+                    <p class="text-neutral-400">Build VR experiences together</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-neutral-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-neutral-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">About</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-neutral-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-800 pt-8 text-center text-neutral-400 text-sm">
+                <p>&copy; 2024 VirtualR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiliApp - Tailwind CSS Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* Tailwind-inspired gradient */
+        .gradient-tailwind {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        }
+        
+        .hero-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 100%, rgba(6, 182, 212, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .feature-card:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 20px 25px -5px rgba(6, 182, 212, 0.1);
+        }
+        
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        .code-block .keyword {
+            color: #c084fc;
+        }
+        
+        .code-block .string {
+            color: #4ade80;
+        }
+        
+        .code-block .value {
+            color: #fbbf24;
+        }
+        
+        .utility-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #f0f9ff;
+            color: #0369a1;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+        
+        .pattern-grid {
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(6, 182, 212, 0.05) 25%, rgba(6, 182, 212, 0.05) 26%, transparent 27%, transparent 74%, rgba(6, 182, 212, 0.05) 75%, rgba(6, 182, 212, 0.05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(6, 182, 212, 0.05) 25%, rgba(6, 182, 212, 0.05) 26%, transparent 27%, transparent 74%, rgba(6, 182, 212, 0.05) 75%, rgba(6, 182, 212, 0.05) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="w-9 h-9 bg-gradient-tailwind rounded flex items-center justify-center">
+                        <span class="text-white font-bold">T</span>
+                    </div>
+                    <span class="font-bold text-lg text-gray-900">TiliApp</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#docs" class="text-gray-700 hover:text-gray-900 font-medium text-sm">תיעוד</a>
+                    <a href="#examples" class="text-gray-700 hover:text-gray-900 font-medium text-sm">דוגמאות</a>
+                    <a href="#community" class="text-gray-700 hover:text-gray-900 font-medium text-sm">קהילה</a>
+                    <button class="px-4 py-2 bg-gray-900 text-white rounded-lg font-medium text-sm hover:bg-gray-800">
+                        התחברות
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-24 pb-32 md:pt-32 md:pb-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-cyan-50 rounded-full border border-cyan-200 mb-6">
+                    <span class="inline-block w-2 h-2 bg-cyan-500 rounded-full"></span>
+                    <span class="text-sm font-medium text-cyan-900">Tailwind CSS v4 - מותקן</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+                    בנה את הממשק שלך
+                    <span class="block text-transparent bg-clip-text gradient-tailwind">בחצי הזמן</span>
+                </h1>
+                
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-12">
+                    Framework משעתי-ראשו לבניית ממשקים מותאמים. 
+                    עבד ביעילות עם כלים כמו Figma, Storybook ו-Next.js.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="px-6 py-3 bg-gradient-tailwind text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/40 transition">
+                        התחל עכשיו
+                    </button>
+                    <button class="px-6 py-3 bg-gray-100 text-gray-900 rounded-lg font-semibold hover:bg-gray-200 transition">
+                        גלה עוד
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Utilities Grid -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    אלפי Utilities
+                </h2>
+                <p class="text-xl text-gray-600">
+                    כל מה שצריך לבניית כל עיצוב שחושבים עליו
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Utility 1 -->
+                <div class="feature-card bg-white p-8 rounded-xl">
+                    <div class="font-mono text-sm bg-gray-100 p-4 rounded mb-4 text-cyan-600">
+                        &lt;div class="<span class="text-orange-600">flex gap-4</span>"&gt;
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Flexbox</h3>
+                    <p class="text-gray-600">
+                        עמדות ויישור קל עם flex utilities מלא
+                    </p>
+                </div>
+                
+                <!-- Utility 2 -->
+                <div class="feature-card bg-white p-8 rounded-xl">
+                    <div class="font-mono text-sm bg-gray-100 p-4 rounded mb-4 text-cyan-600">
+                        &lt;div class="<span class="text-orange-600">grid grid-cols-3</span>"&gt;
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Grid</h3>
+                    <p class="text-gray-600">
+                        בניית layout מורכבים בקלות עם CSS Grid
+                    </p>
+                </div>
+                
+                <!-- Utility 3 -->
+                <div class="feature-card bg-white p-8 rounded-xl">
+                    <div class="font-mono text-sm bg-gray-100 p-4 rounded mb-4 text-cyan-600">
+                        &lt;button class="<span class="text-orange-600">hover:scale-105</span>"&gt;
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Interactions</h3>
+                    <p class="text-gray-600">
+                        אפקטים וטרנזיציות ללא CSS יד-כתוב
+                    </p>
+                </div>
+                
+                <!-- Utility 4 -->
+                <div class="feature-card bg-white p-8 rounded-xl">
+                    <div class="font-mono text-sm bg-gray-100 p-4 rounded mb-4 text-cyan-600">
+                        &lt;div class="<span class="text-orange-600">bg-gradient-to-r</span>"&gt;
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Gradients</h3>
+                    <p class="text-gray-600">
+                        צבעים יפים וגרדיאנטים כללים
+                    </p>
+                </div>
+                
+                <!-- Utility 5 -->
+                <div class="feature-card bg-white p-8 rounded-xl">
+                    <div class="font-mono text-sm bg-gray-100 p-4 rounded mb-4 text-cyan-600">
+                        &lt;div class="<span class="text-orange-600">shadow-lg</span>"&gt;
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Shadows</h3>
+                    <p class="text-gray-600">
+                        מערכת צללים עמוקה וברורה
+                    </p>
+                </div>
+                
+                <!-- Utility 6 -->
+                <div class="feature-card bg-white p-8 rounded-xl">
+                    <div class="font-mono text-sm bg-gray-100 p-4 rounded mb-4 text-cyan-600">
+                        &lt;div class="<span class="text-orange-600">md:grid-cols-2</span>"&gt;
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Responsive</h3>
+                    <p class="text-gray-600">
+                        עמדה שונה לכל גודל מסך
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Example -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    בנה מהר
+                </h2>
+                <p class="text-xl text-gray-600">
+                    כתוב HTML טהור - Tailwind עושה את שאר העבודה
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="code-block">
+&lt;<span class="keyword">div</span> class=<span class="string">"flex flex-col gap-6"</span>&gt;
+  &lt;<span class="keyword">h1</span> class=<span class="string">"text-4xl font-bold"</span>&gt;
+    שלום עולם
+  &lt;/<span class="keyword">h1</span>&gt;
+  
+  &lt;<span class="keyword">p</span> class=<span class="string">"text-gray-600 text-lg"</span>&gt;
+    זה קוד טהור עם Tailwind
+  &lt;/<span class="keyword">p</span>&gt;
+  
+  &lt;<span class="keyword">button</span> class=<span class="string">"bg-cyan-500 text-white px-4 py-2 rounded-lg hover:bg-cyan-600"</span>&gt;
+    לחץ עלי
+  &lt;/<span class="keyword">button</span>&gt;
+&lt;/<span class="keyword">div</span>&gt;
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-8 flex flex-col items-center justify-center">
+                    <div class="flex flex-col gap-6 w-full">
+                        <h2 class="text-4xl font-bold">שלום עולם</h2>
+                        <p class="text-gray-600 text-lg">זה קוד טהור עם Tailwind</p>
+                        <button class="bg-cyan-500 text-white px-4 py-2 rounded-lg hover:bg-cyan-600 font-semibold">
+                            לחץ עלי
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features List -->
+    <section id="examples" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    תכונות עיקריות
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-cyan-100 text-cyan-600">
+                                ✓
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900">Utility-First</h3>
+                            <p class="text-gray-600">בנה עיצובים מורכבים עם classes פשוטות</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-cyan-100 text-cyan-600">
+                                ✓
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900">Responsive Design</h3>
+                            <p class="text-gray-600">יישום לכל גודל מסך עם breakpoints</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-cyan-100 text-cyan-600">
+                                ✓
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900">Dark Mode</h3>
+                            <p class="text-gray-600">עיצוב כהה מובנה עם dark: prefix</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-cyan-100 text-cyan-600">
+                                ✓
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900">Customizable</h3>
+                            <p class="text-gray-600">הרחב עם צבעים ופונטים משלך</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-cyan-100 text-cyan-600">
+                                ✓
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900">Framework Agnostic</h3>
+                            <p class="text-gray-600">עם Vue, React, Angular, Svelte ועוד</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-cyan-100 text-cyan-600">
+                                ✓
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900">Production Ready</h3>
+                            <p class="text-gray-600">משקל קטן ביותר ודחיסה מלאה</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                    פלטת צבעים
+                </h2>
+                <p class="text-xl text-gray-600">
+                    מערכת צבעים מקיפה עם 50 גוונות
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="space-y-2">
+                    <div class="h-20 bg-slate-900 rounded-lg"></div>
+                    <p class="text-sm font-medium">slate-900</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-20 bg-cyan-500 rounded-lg"></div>
+                    <p class="text-sm font-medium">cyan-500</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-20 bg-blue-500 rounded-lg"></div>
+                    <p class="text-sm font-medium">blue-500</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-20 bg-teal-500 rounded-lg"></div>
+                    <p class="text-sm font-medium">teal-500</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-20 bg-emerald-500 rounded-lg"></div>
+                    <p class="text-sm font-medium">emerald-500</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-gradient-tailwind">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-5xl font-bold mb-6">
+                מוכן להתחיל?
+            </h2>
+            <p class="text-xl mb-10 opacity-90">
+                בנה משהו מדהים עם TiliApp ו-Tailwind CSS
+            </p>
+            <button class="px-8 py-4 bg-white text-cyan-600 rounded-lg font-bold text-lg hover:bg-gray-100">
+                התחל את הפרויקט שלך
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="font-bold text-white mb-4">TiliApp</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">אודות</a></li>
+                        <li><a href="#" class="hover:text-white">בלוג</a></li>
+                        <li><a href="#" class="hover:text-white">קריירה</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">עזרה</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">תיעוד</a></li>
+                        <li><a href="#" class="hover:text-white">צ"פ</a></li>
+                        <li><a href="#" class="hover:text-white">קהילה</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">משפחה</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Tailwind CSS</a></li>
+                        <li><a href="#" class="hover:text-white">Headless UI</a></li>
+                        <li><a href="#" class="hover:text-white">Refactoring UI</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">משפטי</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">פרטיות</a></li>
+                        <li><a href="#" class="hover:text-white">תנאים</a></li>
+                        <li><a href="#" class="hover:text-white">רישיון</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 TiliApp. בנוי עם Tailwind CSS. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

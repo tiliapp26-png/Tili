@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiliApp - shadcn/ui Component Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* shadcn/ui Button Styles */
+        .shadcn-button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .shadcn-button-primary {
+            background: #000;
+            color: #fff;
+        }
+        
+        .shadcn-button-primary:hover {
+            background: #1a1a1a;
+        }
+        
+        .shadcn-button-secondary {
+            background: #f5f5f5;
+            color: #000;
+            border: 1px solid #e5e5e5;
+        }
+        
+        .shadcn-button-secondary:hover {
+            background: #e5e5e5;
+        }
+        
+        .shadcn-button-outline {
+            background: transparent;
+            color: #000;
+            border: 1px solid #000;
+        }
+        
+        .shadcn-button-outline:hover {
+            background: #f9f9f9;
+        }
+        
+        .shadcn-button-ghost {
+            background: transparent;
+            color: #000;
+        }
+        
+        .shadcn-button-ghost:hover {
+            background: #f5f5f5;
+        }
+        
+        /* shadcn/ui Card */
+        .shadcn-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .shadcn-card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .shadcn-card-content {
+            padding: 1.5rem;
+        }
+        
+        .shadcn-card-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e5e5;
+        }
+        
+        /* shadcn/ui Input */
+        .shadcn-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .shadcn-input:focus {
+            outline: none;
+            border-color: #000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* shadcn/ui Badge */
+        .shadcn-badge {
+            display: inline-flex;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .shadcn-badge-default {
+            background: #000;
+            color: #fff;
+        }
+        
+        .shadcn-badge-secondary {
+            background: #f5f5f5;
+            color: #000;
+        }
+        
+        .shadcn-badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .shadcn-badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        /* shadcn/ui Tabs */
+        .shadcn-tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .shadcn-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .shadcn-tab:hover {
+            color: #666;
+        }
+        
+        .shadcn-tab.active {
+            border-bottom-color: #000;
+            color: #000;
+        }
+        
+        /* Component Grid */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        /* Code Preview */
+        .code-preview {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+        
+        .code-preview .keyword {
+            color: #c084fc;
+        }
+        
+        .code-preview .string {
+            color: #4ade80;
+        }
+        
+        .code-preview .tag {
+            color: #60a5fa;
+        }
+        
+        /* Component showcase */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="w-9 h-9 bg-black rounded flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">◢</span>
+                    </div>
+                    <span class="font-bold text-lg">shadcn/ui</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#components" class="text-gray-700 hover:text-gray-900 font-medium text-sm">Components</a>
+                    <a href="#examples" class="text-gray-700 hover:text-gray-900 font-medium text-sm">דוגמאות</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-gray-900 font-medium text-sm">גלריה</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="py-20 md:py-28 bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-block mb-6 px-4 py-2 bg-gray-700 text-gray-100 rounded-full text-sm">
+                Beautiful Components for TiliApp
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                Beautifully designed
+                <br>
+                components
+            </h1>
+            
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                shadcn/ui - Build your component library. Customize. Extend. Make it yours.
+                <br>
+                Open Source. Open Code.
+            </p>
+            
+            <button class="shadcn-button" style="background: white; color: black; font-weight: 600;">
+                עבור לדוקומנטציה
+            </button>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-2">✨ Copy and Paste</h3>
+                    <p class="text-gray-600">הרכיבים הם שלך. copy-paste ותאם לצרכיך.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2">🎨 Customizable</h3>
+                    <p class="text-gray-600">עדכן צבעים, fonts, וsizes כרצונך.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-2">⚡ Zero Config</h3>
+                    <p class="text-gray-600">בנוי עם Tailwind ו-Radix. תקבל הכל מהקופסה.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Grid -->
+    <section id="components" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold mb-12">Components</h2>
+            
+            <div class="component-grid">
+                <!-- Button -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-header">
+                        <h3 class="font-bold">Button</h3>
+                    </div>
+                    <div class="shadcn-card-content space-y-3">
+                        <div class="flex gap-2">
+                            <button class="shadcn-button shadcn-button-primary">Default</button>
+                            <button class="shadcn-button shadcn-button-secondary">Secondary</button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="shadcn-button shadcn-button-outline">Outline</button>
+                            <button class="shadcn-button shadcn-button-ghost">Ghost</button>
+                        </div>
+                    </div>
+                    <div class="shadcn-card-footer">
+                        <p class="text-xs text-gray-500">4 וריאנטים של בוטונים</p>
+                    </div>
+                </div>
+                
+                <!-- Card -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-header">
+                        <h3 class="font-bold">Card</h3>
+                    </div>
+                    <div class="shadcn-card-content">
+                        <div class="shadcn-card border border-gray-200">
+                            <div class="p-4">
+                                <p class="text-sm text-gray-600">Card content כאן</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shadcn-card-footer">
+                        <p class="text-xs text-gray-500">Header, Content, Footer</p>
+                    </div>
+                </div>
+                
+                <!-- Input -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-header">
+                        <h3 class="font-bold">Input</h3>
+                    </div>
+                    <div class="shadcn-card-content space-y-3">
+                        <input type="text" class="shadcn-input" placeholder="שלום עולם...">
+                        <input type="email" class="shadcn-input" placeholder="example@gmail.com">
+                    </div>
+                    <div class="shadcn-card-footer">
+                        <p class="text-xs text-gray-500">עדיין עם focus states</p>
+                    </div>
+                </div>
+                
+                <!-- Badge -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-header">
+                        <h3 class="font-bold">Badge</h3>
+                    </div>
+                    <div class="shadcn-card-content space-y-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="shadcn-badge shadcn-badge-default">Default</span>
+                            <span class="shadcn-badge shadcn-badge-secondary">Secondary</span>
+                            <span class="shadcn-badge shadcn-badge-success">Success</span>
+                            <span class="shadcn-badge shadcn-badge-warning">Warning</span>
+                        </div>
+                    </div>
+                    <div class="shadcn-card-footer">
+                        <p class="text-xs text-gray-500">4 וריאנטים של badges</p>
+                    </div>
+                </div>
+                
+                <!-- Tabs -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-header">
+                        <h3 class="font-bold">Tabs</h3>
+                    </div>
+                    <div class="shadcn-card-content">
+                        <div class="shadcn-tabs">
+                            <div class="shadcn-tab active">Tab 1</div>
+                            <div class="shadcn-tab">Tab 2</div>
+                            <div class="shadcn-tab">Tab 3</div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4">תוכן Tab 1</p>
+                    </div>
+                    <div class="shadcn-card-footer">
+                        <p class="text-xs text-gray-500">עם state management</p>
+                    </div>
+                </div>
+                
+                <!-- Dropdown -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-header">
+                        <h3 class="font-bold">Dropdown Menu</h3>
+                    </div>
+                    <div class="shadcn-card-content">
+                        <button class="shadcn-button shadcn-button-secondary">
+                            Open Menu ▼
+                        </button>
+                    </div>
+                    <div class="shadcn-card-footer">
+                        <p class="text-xs text-gray-500">עם Radix UI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Examples -->
+    <section id="examples" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold mb-12">Code Examples</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Button Code -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Button Component</h3>
+                    <div class="code-preview">
+&lt;<span class="tag">button</span> className=<span class="string">"shadcn-button shadcn-button-primary"</span>&gt;
+  Click me
+&lt;/<span class="tag">button</span>&gt;
+                    </div>
+                </div>
+                
+                <!-- Card Code -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Card Component</h3>
+                    <div class="code-preview">
+&lt;<span class="tag">div</span> className=<span class="string">"shadcn-card"</span>&gt;
+  &lt;<span class="tag">div</span> className=<span class="string">"shadcn-card-header"</span>&gt;
+    Title
+  &lt;/<span class="tag">div</span>&gt;
+  &lt;<span class="tag">div</span> className=<span class="string">"shadcn-card-content"</span>&gt;
+    Content here
+  &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold mb-12">Component Gallery</h2>
+            
+            <div class="showcase-grid">
+                <!-- Form Card -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-content space-y-4">
+                        <h4 class="font-bold">Login Form</h4>
+                        <input type="email" class="shadcn-input" placeholder="Email">
+                        <input type="password" class="shadcn-input" placeholder="Password">
+                        <button class="shadcn-button shadcn-button-primary w-full">Sign In</button>
+                    </div>
+                </div>
+                
+                <!-- Alert Card -->
+                <div class="shadcn-card border-l-4 border-l-blue-500">
+                    <div class="shadcn-card-content">
+                        <h4 class="font-bold">ℹ️ Information</h4>
+                        <p class="text-sm text-gray-600">זה alert component עם סגנון</p>
+                    </div>
+                </div>
+                
+                <!-- Stats Card -->
+                <div class="shadcn-card">
+                    <div class="shadcn-card-content space-y-4">
+                        <h4 class="font-bold">Stats</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Users</span>
+                                <span class="font-bold">1,234</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Revenue</span>
+                                <span class="font-bold">$12,345</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features List -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold mb-12">מה כלול</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <h4 class="font-bold">40+ Components</h4>
+                            <p class="text-gray-600">Button, Card, Input, Tabs ועוד</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <h4 class="font-bold">Tailwind CSS</h4>
+                            <p class="text-gray-600">בנוי כולו עם Tailwind utilities</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <h4 class="font-bold">Radix UI</h4>
+                            <p class="text-gray-600">Accessibility primitives מובנות</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <h4 class="font-bold">Dark Mode</h4>
+                            <p class="text-gray-600">כל component עם dark mode</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <h4 class="font-bold">Type Safe</h4>
+                            <p class="text-gray-600">TypeScript props וvariants</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <h4 class="font-bold">Free & Open</h4>
+                            <p class="text-gray-600">MIT License - להשתמש בחופשיות</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-black text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-bold mb-6">
+                בנה משהו מדהים
+            </h2>
+            <p class="text-xl mb-10 opacity-90">
+                שלם את היסודות עם shadcn/ui components
+            </p>
+            <button class="shadcn-button" style="background: white; color: black; font-weight: 600; font-size: 1rem; padding: 0.75rem 2rem;">
+                Get Started →
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="font-bold text-white mb-4">shadcn/ui</h3>
+                    <p class="text-sm">Beautiful components for everyone</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white">GitHub</a></li>
+                        <li><a href="#" class="hover:text-white">Components</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">Community</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white">Discord</a></li>
+                        <li><a href="#" class="hover:text-white">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 shadcn/ui. MIT License. Built with TiliApp.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

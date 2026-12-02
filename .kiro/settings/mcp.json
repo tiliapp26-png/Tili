@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "wordpress": {
+      "command": "node",
+      "args": ["/Users/dwdkhn/tiliapp/mcp-wordpress-server.mjs"],
+      "disabled": false,
+      "alwaysAllow": true
+    }
+  }
+}

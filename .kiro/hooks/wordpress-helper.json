@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "WordPress Helper",
+      "trigger": "UserPromptSubmit",
+      "description": "Provides helpful context when user asks about WordPress templates",
+      "matcher": ".*template.*|.*wordpress.*",
+      "action": {
+        "type": "agent",
+        "prompt": "השתמש ברכיב WordPressTemplateManager כדי להציג את התבניות מ-WordPress. אם המשתמש שאל על תבניות WordPress, זה הזמן להציע להם להשתמש בקומפוננטה הזו או להריץ את הCLI tool. תמיד בדוק שהcredentials מוגדרים במשתנים סביבה."
+      }
+    }
+  ]
+}

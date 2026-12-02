@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open SaaS - TiliApp</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes gradient {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.2; }
+        }
+        .animate-gradient { animation: gradient 3s ease-in-out infinite; }
+        
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up { animation: fade-in-up 0.6s ease-out; }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-950 text-gray-900 dark:text-white">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">T</div>
+            <span class="font-bold text-lg">TiliApp</span>
+        </div>
+        <nav class="hidden md:flex gap-8">
+            <a href="#features" class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">תכונות</a>
+            <a href="#testimonials" class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">חוות דעה</a>
+            <a href="#faq" class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">שאלות</a>
+        </nav>
+        <button class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90">
+            התחל עכשיו
+        </button>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative pt-20 md:pt-32 pb-20 md:pb-32 overflow-hidden">
+    <!-- Decorative Gradients -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-10 animate-gradient"></div>
+    <div class="absolute bottom-32 left-0 w-80 h-80 bg-blue-300 rounded-full blur-3xl opacity-10 animate-gradient" style="animation-delay: 1.5s;"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto fade-in-up">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                גדל את העסק שלך עם
+                <span class="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                    TiliApp
+                </span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                פלטפורמה מלאה עם אימות משתמשים, עיבוד תשלומים, דשבורד ניהול, ודוחות מנתונים בזמן אמת
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col md:flex-row gap-4 justify-center mb-16">
+                <button class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                    התחל עכשיו →
+                </button>
+                <button class="border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-slate-900 transition">
+                    למד עוד
+                </button>
+            </div>
+            
+            <!-- Screenshot Placeholder -->
+            <div class="relative">
+                <div class="bg-gradient-to-b from-gray-100 to-gray-200 dark:from-slate-800 dark:to-slate-900 rounded-lg aspect-video flex items-center justify-center border border-gray-300 dark:border-gray-700">
+                    <div class="text-gray-400 dark:text-gray-600 text-center">
+                        <div class="text-6xl mb-4">📊</div>
+                        <p>לוח בקרה מנהל</p>
+                    </div>
+                </div>
+                <div class="absolute -bottom-2 -right-2 w-32 h-32 bg-purple-300 rounded-full blur-2xl opacity-5"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section (Bento Grid) -->
+<section id="features" class="py-20 md:py-32 bg-gray-50 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">תכונות</h2>
+            <p class="text-gray-600 dark:text-gray-400 text-lg">כל מה שאתה צריך לבנות SaaS מוצלח</p>
+        </div>
+        
+        <!-- Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+            
+            <!-- Large Feature -->
+            <div class="md:col-span-2 lg:col-span-2 lg:row-span-2 bg-white dark:bg-slate-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="text-5xl mb-4">🔐</div>
+                <h3 class="text-xl font-bold mb-2">אימות מלא</h3>
+                <p class="text-gray-600 dark:text-gray-400">דוא"ל, סוציאלי, ועמיתות</p>
+            </div>
+            
+            <!-- Feature Cards -->
+            <div class="md:col-span-1 lg:col-span-2 bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="text-4xl mb-3">💳</div>
+                <h3 class="font-bold mb-1">עיבוד תשלומים</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Stripe, Polar, Lemon</p>
+            </div>
+            
+            <div class="md:col-span-1 lg:col-span-2 bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="text-4xl mb-3">🤖</div>
+                <h3 class="font-bold mb-1">AI-Ready</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">OpenAI שלם</p>
+            </div>
+            
+            <div class="md:col-span-1 lg:col-span-2 bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="text-4xl mb-3">📧</div>
+                <h3 class="font-bold mb-1">דוא"ל</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">SendGrid, Mailgun</p>
+            </div>
+            
+            <div class="md:col-span-1 lg:col-span-2 bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="text-4xl mb-3">📦</div>
+                <h3 class="font-bold mb-1">אחסון</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">AWS S3</p>
+            </div>
+            
+            <div class="md:col-span-1 lg:col-span-2 bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="text-4xl mb-3">🧪</div>
+                <h3 class="font-bold mb-1">בדיקות</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Playwright E2E</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section (Masonry) -->
+<section id="testimonials" class="py-20 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">מה אומרים משתמשים</h2>
+            <p class="text-gray-600 dark:text-gray-400 text-lg">משתמשים אמיתיים מדברים על חוויתם</p>
+        </div>
+        
+        <!-- Testimonials Grid (Masonry-like) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Testimonial 1 -->
+            <div class="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="flex gap-1 mb-4">
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                </div>
+                <p class="italic text-gray-600 dark:text-gray-400 mb-6">
+                    "השתמשנו ב-Open SaaS ובתוך שבועות היה לנו אפליקציה מלאה עם אימות ותשלומים. חסכנו חודשים של עבודה!"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">ד</div>
+                    <div>
+                        <p class="font-bold text-sm">דוד כהן</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">מייסד StartupXYZ</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="flex gap-1 mb-4">
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                </div>
+                <p class="italic text-gray-600 dark:text-gray-400 mb-6">
+                    "התיעוד מעולה והקהילה כל כך עוזרת. הצלחנו להרחיב את האפליקציה בקלות"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-pink-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">ש</div>
+                    <div>
+                        <p class="font-bold text-sm">שרה לוי</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">מייסדת TechCo</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition">
+                <div class="flex gap-1 mb-4">
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                </div>
+                <p class="italic text-gray-600 dark:text-gray-400 mb-6">
+                    "קוד פתוח, בחינם, ומסופק כמו שקופציא. זה בדיוק מה שחיפשנו"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full flex items-center justify-center text-white font-bold">א</div>
+                    <div>
+                        <p class="font-bold text-sm">אלי ברק</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">CTO InnovateLab</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section id="faq" class="py-20 md:py-32 bg-gray-50 dark:bg-slate-900/50">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">שאלות נפוצות</h2>
+            <p class="text-gray-600 dark:text-gray-400 text-lg">תשובות לשאלות הנפוצות</p>
+        </div>
+        
+        <!-- FAQ Items -->
+        <div class="space-y-4">
+            
+            <!-- FAQ 1 -->
+            <details class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition group cursor-pointer">
+                <summary class="font-bold flex justify-between items-center">
+                    <span>מה זה Open SaaS?</span>
+                    <span class="group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    Open SaaS הוא template קוד פתוח ומלא עבור SaaS applications הבנוי על Wasp framework. הוא כולל אימות, תשלומים, דשבורד, וכל מה שאתה צריך
+                </p>
+            </details>
+            
+            <!-- FAQ 2 -->
+            <details class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition group cursor-pointer">
+                <summary class="font-bold flex justify-between items-center">
+                    <span>האם זה בחינם?</span>
+                    <span class="group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    כן, זה קוד פתוח לחלוטין תחת רישיון MIT. אתה יכול להשתמש בו בחינם, אפילו בפרויקטים מסחריים
+                </p>
+            </details>
+            
+            <!-- FAQ 3 -->
+            <details class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition group cursor-pointer">
+                <summary class="font-bold flex justify-between items-center">
+                    <span>האם אני צריך Wasp?</span>
+                    <span class="group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    כן, Wasp הוא התשתית של כל הפיצ'ור במודל Full-Stack. זה מכיל React בחזיתה, Node.js בתרומידיה, ו-Prisma לבסיס הנתונים
+                </p>
+            </details>
+            
+            <!-- FAQ 4 -->
+            <details class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition group cursor-pointer">
+                <summary class="font-bold flex justify-between items-center">
+                    <span>האם זה מתאים לסטארטאפ?</span>
+                    <span class="group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    בהחלט! זה מעוצב בדיוק לסטארטאפים שרוצים להתחיל בחזק עם כל המתקדם כבר בנוי
+                </p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 md:py-32">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+        <h2 class="text-5xl md:text-6xl font-bold mb-6">מוכן להתחיל?</h2>
+        <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
+            בנה את ה-SaaS הבא שלך בימים, לא בחודשים
+        </p>
+        
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+            <button class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-10 py-4 rounded-lg font-semibold hover:opacity-90 transition text-lg">
+                התחל עכשיו
+            </button>
+            <button class="border-2 border-gradient-to-r from-purple-600 to-blue-600 text-gray-900 dark:text-white px-10 py-4 rounded-lg font-semibold hover:bg-gray-100 dark:hover:bg-slate-900 transition text-lg">
+                קרא את התיעוד
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+            
+            <!-- Footer Column 1 -->
+            <div>
+                <h3 class="font-bold mb-4">אפליקציה</h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">דשבורד</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">הגדרות</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">תמיכה</a></li>
+                </ul>
+            </div>
+            
+            <!-- Footer Column 2 -->
+            <div>
+                <h3 class="font-bold mb-4">פיתוח</h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">GitHub</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">תיעוד</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">API</a></li>
+                </ul>
+            </div>
+            
+            <!-- Footer Column 3 -->
+            <div>
+                <h3 class="font-bold mb-4">חברה</h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">אודות</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">בלוג</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">קריירה</a></li>
+                </ul>
+            </div>
+            
+            <!-- Footer Column 4 -->
+            <div>
+                <h3 class="font-bold mb-4">משפטי</h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">פרטיות</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">תנאים</a></li>
+                    <li><a href="#" class="hover:text-gray-900 dark:hover:text-white">רישיון</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="border-t border-gray-200 dark:border-gray-800 pt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+            <p>© 2024 TiliApp. בנוי עם Open SaaS. כל הזכויות שמורות</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

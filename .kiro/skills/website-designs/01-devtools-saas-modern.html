@@ -1,0 +1,305 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TiliApp - הפלטפורמה המושלמת לעסק שלך</title>
+    <meta name="description" content="TiliApp - פלטפורמה מודרנית לניהול עסק עם תמיכה מלאה בעברית, ביצועים מעולים וממשק אינטואיטיבי" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --radius-md: 0.625rem;
+}
+
+:root {
+  --radius: 0.625rem;
+  --brand-500: oklch(0.560 0.180 255);
+  --brand-600: oklch(0.500 0.185 255);
+  --background: oklch(0.990 0.002 260);
+  --foreground: oklch(0.220 0.010 260);
+  --card: oklch(1 0 0);
+  --primary: var(--brand-500);
+  --secondary: oklch(0.965 0.004 260);
+  --muted: oklch(0.965 0.004 260);
+  --muted-foreground: oklch(0.520 0.012 260);
+  --border: oklch(0.920 0.005 260);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
+@keyframes df-rise { 
+  from { opacity: 0; transform: translateY(14px) } 
+  to { opacity: 1; transform: translateY(0) } 
+}
+
+.df-rise { animation: df-rise .7s cubic-bezier(.16,1,.3,1) both }
+.df-rise-2 { animation: df-rise .7s cubic-bezier(.16,1,.3,1) .08s both }
+    </style>
+  </head>
+  <body class="bg-background font-sans text-foreground">
+<div class="min-h-screen">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+      <div class="flex items-center gap-8">
+        <a href="#" class="flex cursor-pointer items-center gap-2">
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-foreground text-background"><span class="text-sm font-bold">T</span></span>
+          <span class="text-[15px] font-semibold tracking-tight">TiliApp</span>
+        </a>
+        <nav class="hidden items-center gap-6 md:flex">
+          <a href="#features" class="cursor-pointer text-[13px] text-muted-foreground transition-colors hover:text-foreground">תכונות</a>
+          <a href="#testimonials" class="cursor-pointer text-[13px] text-muted-foreground transition-colors hover:text-foreground">חוות דעה</a>
+          <a href="#pricing" class="cursor-pointer text-[13px] text-muted-foreground transition-colors hover:text-foreground">תמחור</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#" class="hidden cursor-pointer rounded-md px-3 py-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground sm:inline-block">התחברות</a>
+        <a href="#" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-foreground px-3.5 py-1.5 text-[13px] font-semibold text-background hover:opacity-90">התחל עכשיו</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="mx-auto max-w-6xl border-x border-border">
+    <section class="border-b border-border px-6 pb-16 pt-16 text-center sm:px-16 sm:pt-24 lg:px-28">
+      <span class="df-rise inline-block"><span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">הפלטפורמה המושלמת לעסק שלך</span></span>
+      <h1 class="df-rise mx-auto mt-6 max-w-3xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">הגדל את העסק שלך במהירות וביטחון</h1>
+      <p class="df-rise-2 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">TiliApp היא הפלטפורמה המובילה לניהול עסק עם תמיכה מלאה בעברית, ביצועים מעולים וממשק שקל להשתמש בו.</p>
+      <div class="df-rise-2 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#" class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md bg-foreground px-5 py-2.5 text-sm font-semibold text-background hover:opacity-90">התחל עכשיו ←</a>
+        <a href="#" class="inline-flex cursor-pointer items-center justify-center rounded-md border border-border bg-card px-5 py-2.5 text-sm font-semibold hover:bg-muted">צפה בתיאור</a>
+      </div>
+      <div class="df-rise-2 mx-auto mt-10 max-w-md overflow-hidden rounded-lg border border-border bg-card text-left shadow-sm">
+        <div class="flex items-center gap-1.5 border-b border-border bg-muted px-3.5 py-2">
+          <span class="h-2.5 w-2.5 rounded-full bg-muted-foreground/30"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-muted-foreground/30"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-muted-foreground/30"></span>
+          <span class="ml-2 font-mono text-[11px] text-muted-foreground">bash</span>
+        </div>
+        <div class="px-4 py-3.5 font-mono text-[12.5px] leading-relaxed">
+          <p><span class="text-muted-foreground">$</span> tili deploy</p>
+          <p class="mt-1 text-muted-foreground">ממושק... <span class="text-foreground">סיום ב-12 שניות</span></p>
+          <p class="text-muted-foreground">הופץ ל- <span class="text-foreground underline underline-offset-2">tili.app/acme</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPANIES -->
+    <section class="border-b border-border px-6 py-9">
+      <p class="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">נתמך על ידי חברות מובילות</p>
+      <div class="relative mt-6 flex justify-center gap-8 opacity-55 flex-wrap">
+        <span class="text-base font-bold tracking-tight">TechStart</span>
+        <span class="text-base font-bold tracking-tight">DesignCo</span>
+        <span class="text-base font-bold tracking-tight">StartupHub</span>
+        <span class="text-base font-bold tracking-tight">InnovateLab</span>
+        <span class="text-base font-bold tracking-tight">CloudNine</span>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="border-b border-border px-6 py-16 sm:px-16 lg:px-28">
+      <div class="max-w-2xl">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">תכונות</span>
+        <h2 class="mt-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">כל מה שאתה צריך לצמוח</h2>
+        <p class="mt-3 text-muted-foreground">מהקיום הראשון ועד לסקאלה גלובלית, TiliApp מטפלת בכל מה שאתה צריך.</p>
+      </div>
+      <div class="mt-9 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div class="flex flex-col bg-card p-6">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground text-lg">📱</span>
+          <h3 class="mt-4 text-base font-semibold tracking-tight">ממשק אינטואיטיבי</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">ממשק קל להשתמש בו שלא דורש הכשרה מורכבת.</p>
+        </div>
+        <div class="flex flex-col bg-card p-6">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground text-lg">⚡</span>
+          <h3 class="mt-4 text-base font-semibold tracking-tight">ביצועים מעולים</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">מהירות וכוח גם עם כמויות גדולות של נתונים.</p>
+        </div>
+        <div class="flex flex-col bg-card p-6">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground text-lg">🎨</span>
+          <h3 class="mt-4 text-base font-semibold tracking-tight">עיצוב מודרני</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">ממשק יפה שעובד על כל התקן.</p>
+        </div>
+        <div class="flex flex-col bg-card p-6">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground text-lg">🔒</span>
+          <h3 class="mt-4 text-base font-semibold tracking-tight">אבטחה מלאה</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">הנתונים שלך מוגנים בתקנים הגבוהים ביותר.</p>
+        </div>
+        <div class="flex flex-col bg-card p-6">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground text-lg">📊</span>
+          <h3 class="mt-4 text-base font-semibold tracking-tight">ניתוח עמוק</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">דוחות מפורטים שעוזרים לך להבין את המצב.</p>
+        </div>
+        <div class="flex flex-col bg-card p-6">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground text-lg">🌐</span>
+          <h3 class="mt-4 text-base font-semibold tracking-tight">עברית מלאה</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">תמיכה מלאה בעברית וכל השפות העיקריות.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="border-b border-border px-6 py-16 text-center sm:px-16 lg:px-28">
+      <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">חוות דעה</span>
+      <h2 class="mt-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">אנשים שחוסכים זמן עם TiliApp</h2>
+      <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-lg border border-border bg-card p-6 text-left">
+          <div class="flex gap-1 text-lg">⭐⭐⭐⭐⭐</div>
+          <p class="mt-4 text-sm leading-relaxed text-muted-foreground">"TiliApp שינתה את הדרך שלנו לעבוד. ירדנו משמעותית בזמן ניהול והתמקדנו בגדילה."</p>
+          <div class="mt-4 flex items-center gap-3">
+            <span class="text-2xl">👨‍💼</span>
+            <div>
+              <p class="text-sm font-semibold">דוד כהן</p>
+              <p class="text-xs text-muted-foreground">מייסד TechStart</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-lg border border-border bg-card p-6 text-left">
+          <div class="flex gap-1 text-lg">⭐⭐⭐⭐⭐</div>
+          <p class="mt-4 text-sm leading-relaxed text-muted-foreground">"שימוש בעברית מושלם. התמיכה חיגעה תוך דקות. בדיוק מה שחיפשנו."</p>
+          <div class="mt-4 flex items-center gap-3">
+            <span class="text-2xl">👩‍💼</span>
+            <div>
+              <p class="text-sm font-semibold">שרה לוי</p>
+              <p class="text-xs text-muted-foreground">מנהלת DesignCo</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-lg border border-border bg-card p-6 text-left">
+          <div class="flex gap-1 text-lg">⭐⭐⭐⭐⭐</div>
+          <p class="mt-4 text-sm leading-relaxed text-muted-foreground">"צוום מדהים וידע עמוק. הערך למחיר בלתי מתוגמל. ממליץ בחום."</p>
+          <div class="mt-4 flex items-center gap-3">
+            <span class="text-2xl">👨‍🔧</span>
+            <div>
+              <p class="text-sm font-semibold">אלי ברק</p>
+              <p class="text-xs text-muted-foreground">מנכ"ל StartupHub</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="border-b border-border px-6 py-16 sm:px-16 lg:px-28">
+      <div class="text-center">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">תמחור</span>
+        <h2 class="mt-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">בחר את הרמה המתאימה לך</h2>
+      </div>
+      <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-lg border border-border bg-card p-8">
+          <h3 class="text-lg font-semibold">סטארטר</h3>
+          <p class="mt-2 text-sm text-muted-foreground">עבור קטנות וסטארטאפים</p>
+          <p class="mt-4 text-3xl font-bold">₪99<span class="text-lg text-muted-foreground">/חודש</span></p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-2"><span>✓</span> <span>5 משתמשים</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>50GB אחסון</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>תמיכה בדוא"ל</span></li>
+          </ul>
+          <button class="mt-6 w-full rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-muted">בחר עכשיו</button>
+        </div>
+        <div class="rounded-lg border-2 border-primary bg-card p-8 relative">
+          <span class="absolute -top-3 right-6 bg-background px-2 font-mono text-[11px] font-semibold text-primary">הפופולרי</span>
+          <h3 class="text-lg font-semibold">פרו</h3>
+          <p class="mt-2 text-sm text-muted-foreground">עבור חברות גדולות</p>
+          <p class="mt-4 text-3xl font-bold">₪299<span class="text-lg text-muted-foreground">/חודש</span></p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-2"><span>✓</span> <span>50 משתמשים</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>500GB אחסון</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>תמיכה 24/7</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>API גישה</span></li>
+          </ul>
+          <button class="mt-6 w-full rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background hover:opacity-90">בחר עכשיו</button>
+        </div>
+        <div class="rounded-lg border border-border bg-card p-8">
+          <h3 class="text-lg font-semibold">אנטרפרייז</h3>
+          <p class="mt-2 text-sm text-muted-foreground">עבור ארגונים גדולים</p>
+          <p class="mt-4 text-3xl font-bold">הצעה מיוחדת</p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-2"><span>✓</span> <span>משתמשים בלתי מוגבלים</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>אחסון בלתי מוגבל</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>תמיכה ייעודית</span></li>
+            <li class="flex gap-2"><span>✓</span> <span>התאמה בהתאם לצרכים</span></li>
+          </ul>
+          <button class="mt-6 w-full rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-muted">צור קשר</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="px-6 py-20 text-center sm:px-16 lg:px-28">
+      <h2 class="mx-auto max-w-2xl text-4xl font-bold tracking-[-0.03em] sm:text-5xl">התחל בחינם היום.</h2>
+      <p class="mx-auto mt-4 max-w-xl text-muted-foreground">אין צורך בכרטיס אשראי. בחינם לחלוטין.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-foreground px-6 py-3 text-sm font-semibold text-background hover:opacity-90">התחל בחינם</a>
+        <a href="#" class="inline-flex cursor-pointer items-center justify-center rounded-md border border-border bg-card px-6 py-3 text-sm font-semibold hover:bg-muted">צור קשר</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-border bg-muted px-6 py-12 sm:px-16 lg:px-28">
+    <div class="mx-auto max-w-6xl">
+      <div class="grid gap-8 sm:grid-cols-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-foreground text-background"><span class="text-sm font-bold">T</span></span>
+            <span class="text-sm font-semibold">TiliApp</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-foreground">קישורים</p>
+          <ul class="mt-3 space-y-2 text-xs text-muted-foreground">
+            <li><a href="#" class="hover:text-foreground">עמוד הבית</a></li>
+            <li><a href="#" class="hover:text-foreground">תכונות</a></li>
+            <li><a href="#" class="hover:text-foreground">תמחור</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-foreground">חברה</p>
+          <ul class="mt-3 space-y-2 text-xs text-muted-foreground">
+            <li><a href="#" class="hover:text-foreground">אודות</a></li>
+            <li><a href="#" class="hover:text-foreground">בלוג</a></li>
+            <li><a href="#" class="hover:text-foreground">קריירה</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-foreground">צור קשר</p>
+          <ul class="mt-3 space-y-2 text-xs text-muted-foreground">
+            <li><a href="mailto:info@tili.co.il" class="hover:text-foreground">info@tili.co.il</a></li>
+            <li><a href="tel:+972-50-123-4567" class="hover:text-foreground">972-50-123-4567</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 border-t border-border pt-8 text-center text-xs text-muted-foreground">
+        <p>© 2024 TiliApp. כל הזכויות שמורות | בנוי עם Tailwind CSS ו-WordPress Design Patterns</p>
+      </div>
+    </div>
+  </footer>
+</div>
+  </body>
+</html>

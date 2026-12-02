@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindLearn - AI Training Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+        
+        /* Gradient Text */
+        .gradient-text-primary {
+            background: linear-gradient(90deg, #06b6d4, #ffffff, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-text-secondary {
+            background: linear-gradient(90deg, #06b6d4, #6366f1, #d946ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button Gradients */
+        .btn-primary-gradient {
+            background: linear-gradient(90deg, #0891b2, #1a1a2e, #7c3aed);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-gradient:hover {
+            background: linear-gradient(90deg, #06b6d4, #6366f1, #d946ef);
+            transform: translateY(-2px);
+        }
+        
+        /* Smooth Animations */
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+            }
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        /* Feature Cards */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: translateY(-4px);
+        }
+        
+        /* Pricing Cards */
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card.featured {
+            border-color: #06b6d4;
+            background: rgba(6, 182, 212, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            background: rgba(139, 92, 246, 0.1);
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur border-b border-cyan-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg"></div>
+                    <span class="font-bold text-lg">MindLearn</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-neutral-400 hover:text-cyan-400 transition">‏יכולות‏</a>
+                    <a href="#how-it-works" class="text-neutral-400 hover:text-cyan-400 transition">‏איך זה עובד‏</a>
+                    <a href="#pricing" class="text-neutral-400 hover:text-cyan-400 transition">‏תמחור‏</a>
+                    <a href="#testimonials" class="text-neutral-400 hover:text-cyan-400 transition">‏המלצות‏</a>
+                    <button class="btn-primary-gradient px-4 py-2 rounded-lg text-sm">‏התחבר‏</button>
+                </div>
+                <button class="md:hidden p-2">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center animate-slide-up">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-wide mb-8">
+                    <span class="gradient-text-primary">‏למד AI עם המדריכים הטובים ביותר‏</span>
+                    <br>
+                    <span class="text-white">‏בעולם‏</span>
+                </h1>
+                
+                <p class="text-xl text-neutral-400 max-w-2xl mb-10 leading-relaxed">
+                    ‏MindLearn נותן לך גישה לקורסים מתקדמים ב-AI, Machine Learning, ו-Data Science. למד בקצב שלך עם מנטורים עולמיים.‏
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <button class="btn-primary-gradient px-6 py-3 rounded-lg font-semibold">
+                        ‏התחל בחינם‏
+                    </button>
+                    <button class="px-6 py-3 rounded-lg border border-cyan-500 font-semibold hover:border-cyan-400 hover:bg-cyan-400/10 transition">
+                        ‏צפה בדמו‏
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Video Placeholders -->
+            <div class="grid md:grid-cols-2 gap-6 mt-16">
+                <div class="rounded-lg border border-cyan-700 shadow-lg shadow-cyan-500/20 bg-neutral-900 h-64 md:h-80 flex items-center justify-center animate-glow">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🤖</div>
+                        <p class="text-neutral-400">‏קורס AI בסיסי‏</p>
+                    </div>
+                </div>
+                <div class="rounded-lg border border-purple-700 shadow-lg shadow-purple-500/20 bg-neutral-900 h-64 md:h-80 flex items-center justify-center animate-glow" style="animation-delay: 1s">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🧠</div>
+                        <p class="text-neutral-400">‏Deep Learning מתקדם‏</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 md:py-28 border-t border-cyan-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">‏למה MindLearn?‏</span>
+                </h2>
+                <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
+                    ‏כל מה שאתה צריך כדי להתחיל בקריירה ב-AI‏
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card animate-slide-up">
+                    <div class="text-3xl mb-4">📚</div>
+                    <h3 class="text-xl font-bold mb-2">‏קורסים עמוקים‏</h3>
+                    <p class="text-neutral-400">
+                        ‏קורסים מקיפים מ-AI בסיס לעד Deep Learning ו-NLP מתקדם‏
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="text-3xl mb-4">👨‍🏫</div>
+                    <h3 class="text-xl font-bold mb-2">‏מנטורים עולמיים‏</h3>
+                    <p class="text-neutral-400">
+                        ‏למד ממנהיגים בתעשייה עם ניסיון של עשרות שנים‏
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="text-3xl mb-4">🏆</div>
+                    <h3 class="text-xl font-bold mb-2">‏תעודות מוכרות‏</h3>
+                    <p class="text-neutral-400">
+                        ‏קבל תעודות שמשפעות על חברות יוקרתיות ברחבי העולם‏
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.3s">
+                    <div class="text-3xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold mb-2">‏פרויקטים ממשיים‏</h3>
+                    <p class="text-neutral-400">
+                        ‏עבוד על פרויקטים אמיתיים שאתה יכול להוסיף לתיקייה שלך‏
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.4s">
+                    <div class="text-3xl mb-4">👥</div>
+                    <h3 class="text-xl font-bold mb-2">‏קהילה דינמית‏</h3>
+                    <p class="text-neutral-400">
+                        ‏חבר עם אלפי למידים ופתח רשתות מקצועיות חדשות‏
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.5s">
+                    <div class="text-3xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">‏ניתוח התקדמות‏</h3>
+                    <p class="text-neutral-400">
+                        ‏עקוב אחר ההתקדמות שלך עם דוחות מפורטים וקורטל‏
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 md:py-28 border-t border-cyan-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">‏איך זה עובד‏</span>
+                </h2>
+                <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
+                    ‏התחל בלימוד בתוך דקות ספורות‏
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="feature-card text-center animate-fade-in">
+                    <div class="text-5xl mb-4">🔑</div>
+                    <h3 class="font-bold mb-2">‏הרשמה‏</h3>
+                    <p class="text-neutral-400 text-sm">‏צור חשבון בשנייה עם Gmail או GitHub‏</p>
+                </div>
+                
+                <div class="feature-card text-center animate-fade-in" style="animation-delay: 0.1s">
+                    <div class="text-5xl mb-4">🎯</div>
+                    <h3 class="font-bold mb-2">‏בחר קורס‏</h3>
+                    <p class="text-neutral-400 text-sm">‏בחר מ-30+ קורסים שונים לפי רמת ניסיון‏</p>
+                </div>
+                
+                <div class="feature-card text-center animate-fade-in" style="animation-delay: 0.2s">
+                    <div class="text-5xl mb-4">📖</div>
+                    <h3 class="font-bold mb-2">‏למד‏</h3>
+                    <p class="text-neutral-400 text-sm">‏צפה בסרטונים, קרא מאמרים, פתור תרגילים‏</p>
+                </div>
+                
+                <div class="feature-card text-center animate-fade-in" style="animation-delay: 0.3s">
+                    <div class="text-5xl mb-4">🎖️</div>
+                    <h3 class="font-bold mb-2">‏קבל תעודה‏</h3>
+                    <p class="text-neutral-400 text-sm">‏סיים קורס וקבל תעודה מוכרת בתעשייה‏</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 md:py-28 border-t border-cyan-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">‏תמחור פשוט וקבוע‏</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <h3 class="text-2xl font-bold mb-4">‏סטודנט‏</h3>
+                    <p class="text-4xl font-bold mb-2">$9<span class="text-lg text-neutral-400">‏/חודש‏</span></p>
+                    <p class="text-neutral-400 mb-6">‏עבור מתחילים‏</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏עד 5 קורסים‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏גישה לקהילה‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏תעודות בסיסיות‏</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary-gradient w-full px-4 py-2 rounded-lg">‏התחל‏</button>
+                </div>
+                
+                <!-- Pro Plan (Featured) -->
+                <div class="pricing-card featured">
+                    <div class="mb-4">
+                        <span class="bg-cyan-400/20 text-cyan-400 px-3 py-1 rounded-full text-sm font-bold">‏הפופולרי ביותר‏</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">‏מקצוע‏</h3>
+                    <p class="text-4xl font-bold mb-2">$39<span class="text-lg text-neutral-400">‏/חודש‏</span></p>
+                    <p class="text-neutral-400 mb-6">‏עבור למידים רציניים‏</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏קורסים ללא הגבלה‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏מנטורים ודיונים‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏פרויקטים אמיתיים‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏עדיפות בתמיכה‏</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary-gradient w-full px-4 py-2 rounded-lg">‏התחל‏</button>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <h3 class="text-2xl font-bold mb-4">‏ארגוני‏</h3>
+                    <p class="text-4xl font-bold mb-2">‏Custom‏</p>
+                    <p class="text-neutral-400 mb-6">‏עבור גדולות וארגוני חינוך‏</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏כל מה שב-Pro‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏קורסים מותאמים‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏תמיכה כן‏</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="ml-3">✓</span>
+                            <span>‏ניתוח מתקדם‏</span>
+                        </li>
+                    </ul>
+                    <button class="btn-primary-gradient w-full px-4 py-2 rounded-lg">‏יצור קשר‏</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 md:py-28 border-t border-cyan-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="gradient-text-secondary">‏מה אומרים הלומדים שלנו‏</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card animate-slide-up">
+                    <div class="mb-4">
+                        <span class="text-cyan-400">★★★★★</span>
+                    </div>
+                    <p class="text-neutral-300 mb-4">
+                        ‏MindLearn שינה את קריירה שלי. בעזרת הקורסים האלה מצאתי עבודה כמהנדס AI בגוגל!‏
+                    </p>
+                    <p class="font-bold">‏דוד לוי‏</p>
+                    <p class="text-neutral-400 text-sm">‏מהנדס AI ב-Google‏</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="mb-4">
+                        <span class="text-cyan-400">★★★★★</span>
+                    </div>
+                    <p class="text-neutral-300 mb-4">
+                        ‏קורסי Deep Learning היו חלק הטוב ביותר של למידה שלי. המורים מעולים!‏
+                    </p>
+                    <p class="font-bold">‏ליאה כהן‏</p>
+                    <p class="text-neutral-400 text-sm">‏PhD in Machine Learning‏</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="mb-4">
+                        <span class="text-cyan-400">★★★★★</span>
+                    </div>
+                    <p class="text-neutral-300 mb-4">
+                        ‏יכולתי ללמוד בקצב שלי, וזה היה בדיוק מה שהייתי צריך. תודה MindLearn!‏
+                    </p>
+                    <p class="font-bold">‏עמי גדול‏</p>
+                    <p class="text-neutral-400 text-sm">‏Data Scientist ב-Meta‏</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 border-t border-cyan-900/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6">
+                <span class="gradient-text-primary">‏מוכן להתחיל קריירה ב-AI?‏</span>
+            </h2>
+            <p class="text-xl text-neutral-400 mb-10">
+                ‏הצטרף ל-50,000+ למידים שלמדו AI עם MindLearn‏
+            </p>
+            <button class="btn-primary-gradient px-8 py-4 rounded-lg font-bold text-lg">
+                ‏התחל בחינם היום‏
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-cyan-900/30 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-purple-600 rounded"></div>
+                        <span class="font-bold">MindLearn</span>
+                    </div>
+                    <p class="text-neutral-400">‏למד AI, שנה את חייך‏</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">‏קורסים‏</h4>
+                    <ul class="space-y-2 text-neutral-400 text-sm">
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏AI בסיסי‏</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏Machine Learning‏</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏Deep Learning‏</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">‏החברה‏</h4>
+                    <ul class="space-y-2 text-neutral-400 text-sm">
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏אודותינו‏</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏בלוג‏</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏קריירות‏</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">‏משפטי‏</h4>
+                    <ul class="space-y-2 text-neutral-400 text-sm">
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏פרטיות‏</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏תנאים‏</li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">‏צור קשר‏</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-cyan-900/30 pt-8 text-center text-neutral-400 text-sm">
+                <p>‏© 2024 MindLearn. כל הזכויות שמורות.‏</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

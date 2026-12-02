@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify WordPress MCP",
+      "trigger": "PreToolUse",
+      "description": "Validates that the WordPress MCP server exists and has valid JavaScript syntax",
+      "matcher": ".*wordpress.*",
+      "action": {
+        "type": "command",
+        "command": "if [ ! -f /Users/dwdkhn/tiliapp/mcp-wordpress-server.js ]; then echo 'MCP server missing'; exit 1; fi && node -c /Users/dwdkhn/tiliapp/mcp-wordpress-server.js && echo 'WordPress MCP server is ready'",
+        "timeout": 5
+      }
+    }
+  ]
+}

@@ -8,7 +8,10 @@
     "build-only": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "validate_all_errors": "tsc -b ; eslint . ; vite build"
+    "validate_all_errors": "tsc -b ; eslint . ; vite build",
+    "mcp:wordpress": "node mcp-wordpress-server.mjs",
+    "mcp:wordpress:dev": "WORDPRESS_URL=https://example.com WORDPRESS_USER=admin node mcp-wordpress-server.mjs",
+    "cli:wordpress": "node wordpress-templates-cli.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",
@@ -75,6 +78,7 @@
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^6.1.2",
+    "esbuild": "^0.28.2",
     "eslint": "^9.30.1",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",

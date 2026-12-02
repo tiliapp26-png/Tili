@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiliApp - Tailwind CSS v4 Advanced</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        code, pre {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Tailwind v4 Advanced Features */
+        
+        /* Container Queries */
+        @container (min-width: 400px) {
+            .container-responsive {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+        }
+        
+        @container (max-width: 399px) {
+            .container-responsive {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .container-box {
+            container-type: inline-size;
+        }
+        
+        /* CSS Grid Areas */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto auto;
+            gap: 1.5rem;
+        }
+        
+        .card-header {
+            grid-column: 1 / -1;
+        }
+        
+        .card-large {
+            grid-column: span 2;
+        }
+        
+        /* Animation Keyframes */
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animate-slide-in {
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        .animate-fade-scale {
+            animation: fadeInScale 0.6s ease-out;
+        }
+        
+        .animate-gradient-shift {
+            animation: gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        /* Advanced Gradients */
+        .gradient-mesh {
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #4facfe 75%, 
+                #00f2fe 100%);
+            background-size: 400% 400%;
+        }
+        
+        .gradient-radial {
+            background: radial-gradient(circle at 50% 50%, 
+                rgba(102, 126, 234, 0.1) 0%, 
+                transparent 70%);
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+        }
+        
+        /* Feature Grid */
+        .feature-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        
+        .code-block .keyword { color: #c084fc; }
+        .code-block .string { color: #4ade80; }
+        .code-block .number { color: #fbbf24; }
+        .code-block .tag { color: #60a5fa; }
+        
+        /* Responsive Type Scale */
+        @media (min-width: 1024px) {
+            .title-large { font-size: 3.5rem; line-height: 1; }
+            .title-medium { font-size: 2.25rem; }
+            .title-small { font-size: 1.5rem; }
+        }
+        
+        @media (max-width: 1023px) {
+            .title-large { font-size: 2.25rem; line-height: 1.2; }
+            .title-medium { font-size: 1.5rem; }
+            .title-small { font-size: 1.25rem; }
+        }
+        
+        /* Container Queries - Full Support */
+        .cq-container {
+            container-type: inline-size;
+            container-name: card;
+        }
+        
+        @container card (min-width: 500px) {
+            .cq-content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="w-9 h-9 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg"></div>
+                    <span class="font-bold text-lg">Tailwind v4</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#features" class="text-gray-700 hover:text-gray-900 font-medium text-sm">Features</a>
+                    <a href="#examples" class="text-gray-700 hover:text-gray-900 font-medium text-sm">דוגמאות</a>
+                    <a href="#advanced" class="text-gray-700 hover:text-gray-900 font-medium text-sm">Advanced</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative py-24 md:py-32 overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute inset-0 gradient-mesh animate-gradient-shift"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="inline-block mb-6 px-4 py-2 bg-blue-100 text-blue-900 rounded-full text-sm font-medium">
+                    Tailwind CSS v4 - Advanced Features
+                </div>
+                
+                <h1 class="title-large font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600">
+                    Engine v4
+                </h1>
+                
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+                    Engine Rewrite, Container Queries, CSS Variables, וAdvanced Features
+                </p>
+                
+                <button class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg font-semibold hover:shadow-lg transition">
+                    Explore v4
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="title-medium font-bold mb-12">תכונות חדשות ב-v4</h2>
+            
+            <div class="feature-showcase">
+                <!-- Feature 1: Engine Rewrite -->
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-cyan-300 transition animate-fade-scale">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-2">Engine Rewrite</h3>
+                    <p class="text-gray-600">הנוע נכתב מחדש ב-Rust להביע יותר מהר</p>
+                </div>
+                
+                <!-- Feature 2: Container Queries -->
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-cyan-300 transition animate-fade-scale" style="animation-delay: 0.1s">
+                    <div class="text-4xl mb-4">📦</div>
+                    <h3 class="text-xl font-bold mb-2">Container Queries</h3>
+                    <p class="text-gray-600">עדכן סגנונות בהתאם לגודל container</p>
+                </div>
+                
+                <!-- Feature 3: CSS Variables -->
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-cyan-300 transition animate-fade-scale" style="animation-delay: 0.2s">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold mb-2">CSS Variables</h3>
+                    <p class="text-gray-600">עמוקה ואינטואיטיבית CSS custom properties</p>
+                </div>
+                
+                <!-- Feature 4: Nesting -->
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-cyan-300 transition animate-fade-scale" style="animation-delay: 0.3s">
+                    <div class="text-4xl mb-4">🔗</div>
+                    <h3 class="text-xl font-bold mb-2">CSS Nesting</h3>
+                    <p class="text-gray-600">CSS nesting natively בTailwind</p>
+                </div>
+                
+                <!-- Feature 5: Layer Support -->
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-cyan-300 transition animate-fade-scale" style="animation-delay: 0.4s">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="text-xl font-bold mb-2">Layer Support</h3>
+                    <p class="text-gray-600">@layer להגדרת סדר העדיפויות</p>
+                </div>
+                
+                <!-- Feature 6: Performance -->
+                <div class="bg-white p-8 rounded-xl border border-gray-200 hover:border-cyan-300 transition animate-fade-scale" style="animation-delay: 0.5s">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-xl font-bold mb-2">30x Faster</h3>
+                    <p class="text-gray-600">Build time מהר יותר מ-30x מאשר v3</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Container Queries Demo -->
+    <section id="examples" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="title-medium font-bold mb-12">Container Queries בפעולה</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Large Container -->
+                <div class="container-box bg-gray-100 rounded-xl p-8 h-96">
+                    <div class="container-responsive">
+                        <div class="bg-white p-4 rounded-lg border border-gray-300">
+                            <p class="font-bold">Container A</p>
+                            <p class="text-sm text-gray-600">Responsive לגודל container</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-gray-300">
+                            <p class="font-bold">Container B</p>
+                            <p class="text-sm text-gray-600">2 columns on large</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medium Container -->
+                <div class="container-box bg-gray-100 rounded-xl p-6 h-96">
+                    <div class="container-responsive">
+                        <div class="bg-white p-4 rounded-lg border border-gray-300">
+                            <p class="font-bold">Card 1</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-gray-300">
+                            <p class="font-bold">Card 2</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Small Container -->
+                <div class="container-box bg-gray-100 rounded-xl p-4 h-96">
+                    <div class="container-responsive">
+                        <div class="bg-white p-4 rounded-lg border border-gray-300">
+                            <p class="font-bold">Card</p>
+                            <p class="text-sm text-gray-600">1 column</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced CSS Features -->
+    <section id="advanced" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="title-medium font-bold mb-12">Advanced CSS Features</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Gradients -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Advanced Gradients</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Linear Gradient -->
+                        <div>
+                            <p class="text-sm font-medium mb-2">Linear Gradient</p>
+                            <div class="h-24 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 rounded-lg"></div>
+                        </div>
+                        
+                        <!-- Radial Gradient -->
+                        <div>
+                            <p class="text-sm font-medium mb-2">Radial Gradient</p>
+                            <div class="h-24 rounded-lg" style="background: radial-gradient(circle, #667eea 0%, #764ba2 50%, transparent 100%);"></div>
+                        </div>
+                        
+                        <!-- Conic Gradient -->
+                        <div>
+                            <p class="text-sm font-medium mb-2">Mesh Gradient (Animated)</p>
+                            <div class="h-24 rounded-lg gradient-mesh animate-gradient-shift"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Animations & Transforms -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Animations & Effects</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Slide In -->
+                        <div class="p-4 bg-white border border-gray-200 rounded-lg animate-slide-in">
+                            <p class="font-medium">Slide In Animation</p>
+                            <p class="text-sm text-gray-600">מימין לשמאל</p>
+                        </div>
+                        
+                        <!-- Fade & Scale -->
+                        <div class="p-4 bg-white border border-gray-200 rounded-lg animate-fade-scale">
+                            <p class="font-medium">Fade In Scale</p>
+                            <p class="text-sm text-gray-600">עלייה עם דעיכה</p>
+                        </div>
+                        
+                        <!-- Rotating -->
+                        <div class="p-4 bg-white border border-gray-200 rounded-lg">
+                            <div class="inline-block animate-spin">🔄</div>
+                            <p class="font-medium inline-block ml-2">Rotating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Examples -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="title-medium font-bold mb-12">Code Examples</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Container Queries Code -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Container Queries</h3>
+                    <div class="code-block">
+@container (min-width: 400px) {
+  .responsive {
+    <span class="keyword">display</span>: <span class="string">grid</span>;
+    <span class="keyword">grid-template-columns</span>: <span class="number">1fr 1fr</span>;
+  }
+}
+
+@container (max-width: 399px) {
+  .responsive {
+    <span class="keyword">display</span>: <span class="string">grid</span>;
+    <span class="keyword">grid-template-columns</span>: <span class="number">1fr</span>;
+  }
+}
+                    </div>
+                </div>
+                
+                <!-- CSS Variables Code -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">CSS Custom Properties</h3>
+                    <div class="code-block">
+:root {
+  <span class="keyword">--primary</span>: <span class="string">#667eea</span>;
+  <span class="keyword">--secondary</span>: <span class="string">#764ba2</span>;
+  <span class="keyword">--spacing</span>: <span class="number">1rem</span>;
+}
+
+<span class="tag">.button</span> {
+  <span class="keyword">background</span>: <span class="keyword">var</span>(<span class="string">--primary</span>);
+  <span class="keyword">padding</span>: <span class="keyword">var</span>(<span class="string">--spacing</span>);
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Stats -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="title-medium font-bold mb-12 text-center">Performance v4</h2>
+            
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-5xl font-bold mb-2">30x</div>
+                    <p class="text-blue-100">Faster Build</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2">50%</div>
+                    <p class="text-blue-100">Smaller Bundle</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2">100%</div>
+                    <p class="text-blue-100">Backwards Compatible</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2">∞</div>
+                    <p class="text-blue-100">Possibilities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Grid Demo -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="title-medium font-bold mb-12">Component Examples</h2>
+            
+            <div class="dashboard-grid">
+                <!-- Header spanning full width -->
+                <div class="card-header bg-gradient-to-r from-blue-600 to-purple-600 text-white p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold">Dashboard Layout</h3>
+                    <p class="text-blue-100">CSS Grid עם template areas</p>
+                </div>
+                
+                <!-- Large card -->
+                <div class="card-large bg-white p-8 rounded-xl border border-gray-200">
+                    <h3 class="font-bold mb-4">Analytics</h3>
+                    <div class="h-32 bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg flex items-center justify-center">
+                        <span class="text-gray-500">Chart Here</span>
+                    </div>
+                </div>
+                
+                <!-- Regular cards -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                    <h3 class="font-bold mb-2">Users</h3>
+                    <p class="text-3xl font-bold text-blue-600">1,234</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                    <h3 class="font-bold mb-2">Revenue</h3>
+                    <p class="text-3xl font-bold text-green-600">$12.3K</p>
+                </div>
+                
+                <!-- Large card bottom -->
+                <div class="card-large bg-white p-8 rounded-xl border border-gray-200">
+                    <h3 class="font-bold mb-4">Recent Activity</h3>
+                    <div class="space-y-2">
+                        <p class="text-sm text-gray-600">📊 New report generated</p>
+                        <p class="text-sm text-gray-600">👤 User signup</p>
+                        <p class="text-sm text-gray-600">💰 Payment received</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="title-large font-bold mb-6">
+                בנה עם Tailwind v4
+            </h2>
+            <p class="text-xl mb-10 opacity-90">
+                Engine מהיר, features חדשות, וcompletely backwards compatible
+            </p>
+            <button class="px-8 py-4 bg-white text-blue-600 rounded-lg font-bold text-lg hover:bg-gray-100 transition">
+                Get Started Now →
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="font-bold text-white mb-4">Tailwind CSS v4</h3>
+                    <p class="text-sm">Engine v4. Speed. Features. Joy.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white">GitHub</a></li>
+                        <li><a href="#" class="hover:text-white">Release Notes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white mb-4">Community</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Discord</a></li>
+                        <li><a href="#" class="hover:text-white">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 Tailwind CSS. Built with TiliApp.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
