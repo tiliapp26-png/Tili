@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { Star, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "../../../components/ui/button";
+import { Card, CardContent } from "../../../components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "../../../components/ui/alert";
 
 declare const wvcClient: any;
 const getWvcClient = () =>

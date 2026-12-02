@@ -8,7 +8,7 @@ import React, {
     useState,
 } from "react";
 
-import { cn, decodeHtmlEntities } from "@/lib/utils"
+import { cn, decodeHtmlEntities } from "../../lib/utils"
 import type { EcommerceTerm } from "./types";
 import { DEFAULT_ECOMMERCE_TERM_EMBEDS, DEFAULT_ECOMMERCE_TERM_FIELDS } from "./types";
 import { WP_Term_Query, type WP_Term_Query_Vars } from "./wp_term_query";

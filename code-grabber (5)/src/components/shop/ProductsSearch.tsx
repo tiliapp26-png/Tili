@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { Input } from "../ui/input";
-import { WP_Query } from "@/integrations/wordpress/wp_query";
+import { WP_Query } from "../../integrations/wordpress/wp_query";
 
 interface ProductsSearchProps {
   value: string;

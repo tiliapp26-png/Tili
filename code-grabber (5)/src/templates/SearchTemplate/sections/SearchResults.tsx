@@ -2,11 +2,11 @@
 
 import React from "react";
 import { Search, MapPin, ArrowRight, ArrowLeft, Frown } from "lucide-react";
-import { Link } from "@/components/common/Link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { PostsProvider, usePosts } from "@/integrations/wordpress/WordPressPostsProvider";
-import { WP_Query } from "@/integrations/wordpress/wp_query";
+import { Link } from "../../../components/common/Link";
+import { Button } from "../../../components/ui/button";
+import { Card, CardContent } from "../../../components/ui/card";
+import { PostsProvider, usePosts } from "../../../integrations/wordpress/WordPressPostsProvider";
+import { WP_Query } from "../../../integrations/wordpress/wp_query";
 
 declare const wvcClient: {
   getCurrentWPQueryParams: () => Record<string, any>;

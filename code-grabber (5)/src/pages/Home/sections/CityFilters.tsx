@@ -2,14 +2,14 @@
 
 import React, { useState } from "react";
 import { MapPin, Accessibility, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../../../components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "../../../components/ui/select";
 
 export default function CityFilters() {
   const [selectedCity, setSelectedCity] = useState<string>("all");

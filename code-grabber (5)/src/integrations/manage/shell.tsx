@@ -58,7 +58,7 @@ import {
     Wrench,
     X,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 import { feedGet, feedPost } from "./client";
 import { adminLanguage, t, useAdminLanguage } from "./i18n";
 import { MANAGE_BASE, matchScreenPath, sectionHref } from "./router";

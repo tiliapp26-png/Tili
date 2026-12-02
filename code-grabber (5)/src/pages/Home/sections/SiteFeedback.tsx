@@ -2,14 +2,14 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { MessageSquareText, Bug, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/input";
+import { Textarea } from "../../../components/ui/textarea";
+import { Label } from "../../../components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../../components/ui/card";
+import { Separator } from "../../../components/ui/separator";
+import { ToggleGroup, ToggleGroupItem } from "../../../components/ui/toggle-group";
+import { useRevealOnScroll } from "../../../hooks/useRevealOnScroll";
 
 declare const wvcClient: any;
 const getWvcClient = () =>

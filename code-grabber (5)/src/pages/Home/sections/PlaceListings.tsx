@@ -11,10 +11,10 @@ import {
   Check, 
   SlidersHorizontal 
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import { Badge } from "../../../components/ui/badge";
+import { Button } from "../../../components/ui/button";
+import { Card, CardContent } from "../../../components/ui/card";
+import { useRevealOnScroll } from "../../../hooks/useRevealOnScroll";
 
 interface PlaceItem {
   id: string;

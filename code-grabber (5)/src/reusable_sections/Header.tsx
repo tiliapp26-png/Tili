@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Link } from "@/components/common/Link";
-import { WvcLogo } from "@/integrations/wordpress/WvcLogo";
-import { MenuProvider, useMenu, MenuItem } from "@/integrations/wordpress/WordPressMenuProvider";
-import { Button } from "@/components/ui/button";
+import { Link } from "../components/common/Link";
+import { WvcLogo } from "../integrations/wordpress/WvcLogo";
+import { MenuProvider, useMenu, MenuItem } from "../integrations/wordpress/WordPressMenuProvider";
+import { Button } from "../components/ui/button";
 import {
   Drawer,
   DrawerClose,
@@ -12,7 +12,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/ui/drawer";
+} from "../components/ui/drawer";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -20,7 +20,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   NavigationMenuContent,
-} from "@/components/ui/navigation-menu";
+} from "../components/ui/navigation-menu";
 import { Menu, X, ChevronDown } from "lucide-react";
 
 interface RecursiveSubMenuProps {

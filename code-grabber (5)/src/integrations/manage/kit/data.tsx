@@ -9,7 +9,7 @@ import { t } from "../i18n";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Filter, Search, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "../../../lib/utils";
 import { Button, Input, Pill, Spinner } from "./controls";
 import { Popover } from "./overlays";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";

@@ -1,4 +1,4 @@
-import { decodeHtmlEntities } from "@/lib/utils";
+import { decodeHtmlEntities } from "../../lib/utils";
 import type {
 	EcommerceProduct,
 	EcommerceProductAttribute,

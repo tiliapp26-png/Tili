@@ -1,9 +1,9 @@
 import React from "react";
 import { MapPin } from "lucide-react";
-import { Link } from "@/components/common/Link";
-import { Separator } from "@/components/ui/separator";
-import { MenuProvider, useMenu } from "@/integrations/wordpress/WordPressMenuProvider";
-import { WvcLogo } from "@/integrations/wordpress/WvcLogo";
+import { Link } from "../components/common/Link";
+import { Separator } from "../components/ui/separator";
+import { MenuProvider, useMenu } from "../integrations/wordpress/WordPressMenuProvider";
+import { WvcLogo } from "../integrations/wordpress/WvcLogo";
 
 interface NavItem {
   id: string;

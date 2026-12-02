@@ -10,10 +10,10 @@ import {
   ChevronRight,
   User,
 } from "lucide-react";
-import { Link } from "@/components/common/Link";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
+import { Link } from "../../../components/common/Link";
+import { Button } from "../../../components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+import { Separator } from "../../../components/ui/separator";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -21,12 +21,12 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+} from "../../../components/ui/breadcrumb";
 import {
   PostsProvider,
   usePosts,
-} from "@/integrations/wordpress/WordPressPostsProvider";
-import { WP_Query } from "@/integrations/wordpress/wp_query";
+} from "../../../integrations/wordpress/WordPressPostsProvider";
+import { WP_Query } from "../../../integrations/wordpress/wp_query";
 
 declare const wvcClient: {
   getCurrentWPQueryParams: () => Record<string, unknown>;

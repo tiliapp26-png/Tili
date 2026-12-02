@@ -1,8 +1,8 @@
 import React from "react";
 import { Search } from "lucide-react";
-import { Link } from "@/components/common/Link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Link } from "../../../components/common/Link";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/input";
 
 declare const WVC: { homeUrl: string } | undefined;
 declare const wvcClient: { isShop?: () => boolean } | undefined;
