@@ -7,14 +7,14 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   build: {
     outDir: 'dist',
     sourcemap: false,
     minify: true,
-    cssMinify: true
+    cssMinify: false
   },
   server: {
     port: 5173,
