@@ -1,11 +1,13 @@
 # Build
+dist
 dist-ssr
 *.local
+*.tsbuildinfo
+vite.config.d.ts
+vite.config.js
 
 # Dependencies
 node_modules
-package-lock.json
-yarn.lock
 
 # IDE
 .vscode
