@@ -29,6 +29,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
+import { COUPONS_IMAGES } from "@/lib/images/imageConfig";
 
 interface CouponItem {
   id: string;
@@ -54,10 +56,10 @@ const couponsData: CouponItem[] = [
     validity: "בתוקף עד 31.12",
     code: "TILI-PLAY-11",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_playpark.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_playpark.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_playpark.png-wvc-sizes",
-      alt: "מתחם משחקים ופארק אתגרים לילדים ומשפחות",
+      src: COUPONS_IMAGES.coupon_playpark.src,
+      srcset: COUPONS_IMAGES.coupon_playpark.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_playpark.alt,
     },
   },
   {
@@ -68,10 +70,10 @@ const couponsData: CouponItem[] = [
     validity: "תקף בימים א׳-ה׳",
     code: "TILI-MEAT-22",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_a.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_a.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_a.png-wvc-sizes",
-      alt: "מסעדה בשרית כשרה למהדרין עם שולחן ערוך למשפחה",
+      src: COUPONS_IMAGES.coupon_restaurant_a.src,
+      srcset: COUPONS_IMAGES.coupon_restaurant_a.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_restaurant_a.alt,
     },
   },
   {
@@ -82,10 +84,10 @@ const couponsData: CouponItem[] = [
     validity: "בתוקף עד סוף החודש",
     code: "TILI-FARM-33",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_animal_farm.webp",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_animal_farm.webp-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_animal_farm.webp-wvc-sizes",
-      alt: "חוות חיות אינטראקטיבית ופינת ליטוף ברחובות",
+      src: COUPONS_IMAGES.coupon_animal_farm.src,
+      srcset: COUPONS_IMAGES.coupon_animal_farm.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_animal_farm.alt,
     },
   },
   {
@@ -96,38 +98,52 @@ const couponsData: CouponItem[] = [
     validity: "בהזמנה מראש בלבד",
     code: "TILI-SPA-44",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_spa_center.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_spa_center.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_spa_center.png-wvc-sizes",
-      alt: "מתחם ספא ורוגע נפרד ויוקרתי באשדוד",
+      src: COUPONS_IMAGES.coupon_spa_center.src,
+      srcset: COUPONS_IMAGES.coupon_spa_center.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_spa_center.alt,
     },
   },
   {
     id: "coupon-5",
     name: "מסעדה לדוגמה ב׳",
     city: "אשדוד",
-    deal: "מנה ראשונה מתנה",
-    validity: "בהזמנת שתי עיקריות",
+    deal: "15% הנחה למשפחות",
+    validity: "חל בימים ראשונים עד חמישי",
     code: "TILI-FISH-55",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_b.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_b.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_b.png-wvc-sizes",
-      alt: "מסעדת דגים איכותית בכשרות מהודרת מול המרינה",
+      src: COUPONS_IMAGES.coupon_restaurant_b.src,
+      srcset: COUPONS_IMAGES.coupon_restaurant_b.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_restaurant_b.alt,
     },
   },
   {
     id: "coupon-6",
     name: "יקב בוטיק לדוגמה",
     city: "בית שמש",
-    deal: 'טעימות יין זוגיות ב-60 ש"ח',
-    validity: "למבוגרים מעל גיל 18",
+    deal: "בקבוק יין שי",
+    validity: "בתיאום מראש בלבד",
     code: "TILI-WINE-66",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_winery_tasting.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_winery_tasting.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_winery_tasting.png-wvc-sizes",
-      alt: "סיור טעימות ומרתף חביות יין ביקב בוטיק כשר",
+      src: COUPONS_IMAGES.coupon_winery_tasting.src,
+      srcset: COUPONS_IMAGES.coupon_winery_tasting.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_winery_tasting.alt,
+    },
+  },
+  {
+    id: "coupon-7",
+    name: "חזקה משפחתית בלעדית",
+    city: "בבחירתכם",
+    deal: "הנחה מיוחדת לחברי VIP",
+    validity: "בתוקף כל השנה",
+    code: "TILI-VIP-77",
+    image: {
+      src: COUPONS_IMAGES.coupon_family_deal.src,
+      srcset: COUPONS_IMAGES.coupon_family_deal.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_family_deal.alt,
     },
   },
 ];
@@ -163,6 +179,9 @@ export default function HotCoupons() {
   const [selectedCoupon, setSelectedCoupon] = useState<CouponItem | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
 
+  // Preload all coupon images
+  useImagePreloader(couponsData.map((coupon) => coupon.image.src));
+
   const bannerItem: CouponItem = {
     id: "coupon-featured-deal",
     name: "דיל השבוע למשפחה — בית שמש",
@@ -171,10 +190,10 @@ export default function HotCoupons() {
     validity: "תוקף ההטבה: עד סוף החודש הנוכחי",
     code: "TILI-WEEK-40",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/featured_family_deal.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/featured_family_deal.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/featured_family_deal.png-wvc-sizes",
-      alt: "חבילת בילוי משפחתית מלאה ואטרקציות בבית שמש",
+      src: COUPONS_IMAGES.coupon_family_deal.src,
+      srcset: COUPONS_IMAGES.coupon_family_deal.src,
+      sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
+      alt: COUPONS_IMAGES.coupon_family_deal.alt,
     },
   };
 
@@ -222,14 +241,14 @@ export default function HotCoupons() {
         <div className="mt-8 overflow-hidden rounded-xl border border-secondary/40 bg-card shadow-sm">
           <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
             <div className="relative min-h-[220px] lg:col-span-5">
-              <img
+              <ImageWithFallback
                 src={bannerItem.image.src}
-                data-wvc-srcset={bannerItem.image.srcset}
-                data-wvc-sizes={bannerItem.image.sizes}
                 alt={bannerItem.image.alt}
+                className="h-full w-full"
+                objectFit="cover"
+                fallbackColor="primary"
+                sizes={bannerItem.image.sizes}
                 loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
               />
               <div className="absolute top-4 right-4">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground shadow-sm">
@@ -313,14 +332,14 @@ export default function HotCoupons() {
               <SwiperSlide key={item.id} data-index={i} className="h-auto">
                 <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-card p-0 transition-all duration-200 hover:-translate-y-1 hover:border-secondary/70 hover:shadow-md">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-                    <img
+                    <ImageWithFallback
                       src={item.image.src}
-                      data-wvc-srcset={item.image.srcset}
-                      data-wvc-sizes={item.image.sizes}
                       alt={item.image.alt}
+                      className="h-full w-full transition-transform duration-300 group-hover:scale-105"
+                      objectFit="cover"
+                      fallbackColor="primary"
+                      sizes={item.image.sizes}
                       loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     {/* Gold Ribbon discount tag pinned to top right */}
                     <div className="absolute top-3 right-3 z-10">

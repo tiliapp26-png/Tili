@@ -6,34 +6,23 @@
 
 import { useState, useEffect } from "react";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
-import { AlertCircle, Loader2, ArrowLeft } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
+import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
+import { LOGIN_CAROUSEL_IMAGES } from "@/lib/images/imageConfig";
 
 type AuthError = "missing_config" | "auth_failed" | "network_error" | null;
 
-// Visual showcase images (sourced from Tili's existing image URLs)
-const SHOWCASE_IMAGES = [
-  {
-    src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_a_interior.webp",
-    headline: "מסעדות כשרות למהדרין",
-    caption: "חוויות אוכל עשירות וטעימות בערים שלכם",
-  },
-  {
-    src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_b_marina.png",
-    headline: "פנאי למשפחות ולזוגות",
-    caption: "אטרקציות וחוויות מותאמות לכל גיל",
-  },
-  {
-    src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_c_patio.png",
-    headline: "קופונים בלעדיים וחסכונות",
-    caption: "הנחות מיוחדות רק לחברים ב-Tili",
-  },
-];
+// Visual showcase images (high-resolution, modest, culturally-respectful)
+const SHOWCASE_IMAGES = LOGIN_CAROUSEL_IMAGES;
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<AuthError>(null);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Preload carousel images
+  useImagePreloader(SHOWCASE_IMAGES.map((img) => img.src));
 
   // Check for Supabase configuration on mount
   useEffect(() => {
@@ -114,14 +103,20 @@ export default function LoginPage() {
           {/* Showcase Image with Fade Transition */}
           <div className="absolute inset-0">
             {SHOWCASE_IMAGES.map((img, idx) => (
-              <img
+              <div
                 key={idx}
-                src={img.src}
-                alt={img.headline}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                className={`absolute inset-0 transition-opacity duration-1000 ${
                   idx === currentImageIndex ? "opacity-100" : "opacity-0"
                 }`}
-              />
+              >
+                <ImageWithFallback
+                  src={img.src}
+                  alt={img.alt}
+                  className="h-full w-full"
+                  objectFit="cover"
+                  fallbackColor="primary"
+                />
+              </div>
             ))}
             
             {/* Dark Gradient Overlay */}
@@ -342,10 +337,12 @@ export default function LoginPage() {
 
         {/* Mobile Image Showcase (Mobile Only) */}
         <div className="lg:hidden relative h-48 bg-gradient-to-br from-primary to-primary/80 overflow-hidden">
-          <img
+          <ImageWithFallback
             src={currentImage.src}
-            alt={currentImage.headline}
-            className="absolute inset-0 w-full h-full object-cover"
+            alt={currentImage.alt}
+            className="h-full w-full"
+            objectFit="cover"
+            fallbackColor="primary"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/40 to-primary/20" />
           

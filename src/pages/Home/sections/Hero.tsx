@@ -1,11 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { Compass, Sparkles, Utensils, Baby, Mountain, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/common/Link";
+import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
+import { HERO_BACKGROUND_IMAGE } from "@/lib/images/imageConfig";
 
 export default function Hero() {
+  // Preload hero image
+  useImagePreloader([HERO_BACKGROUND_IMAGE.src]);
+
   const quickCategories = [
     { label: "מסעדות כשרות", icon: Utensils, category: "restaurants" },
     { label: "ילדים ומשפחות", icon: Baby, category: "family" },
@@ -116,13 +121,14 @@ export default function Hero() {
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-2xl overflow-hidden border border-border/80 bg-muted shadow-md group">
               <div className="aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src="https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/family_nature_walk_judean_hills.png"
-                  data-wvc-srcset="https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/family_nature_walk_judean_hills.png-wvc-srcset"
-                  data-wvc-sizes="https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/family_nature_walk_judean_hills.png-wvc-sizes"
-                  alt="משפחה דתית מטיילת בנופי הטבע הירוקים של בית שמש"
+                <ImageWithFallback
+                  src={HERO_BACKGROUND_IMAGE.src}
+                  alt={HERO_BACKGROUND_IMAGE.alt}
+                  className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  objectFit="cover"
+                  fallbackColor="primary"
+                  sizes={HERO_BACKGROUND_IMAGE.sizes}
                   loading="eager"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>
 

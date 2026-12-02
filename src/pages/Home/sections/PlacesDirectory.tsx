@@ -33,6 +33,8 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
+import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
+import { PLACES_IMAGES } from "@/lib/images/imageConfig";
 
 interface PlaceItem {
   id: string;
@@ -71,10 +73,10 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "חלל ישיבה פנימי מרווח וממוזג",
     code: "BS-MEAT-101",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_a_interior.webp",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_a_interior.webp-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_a_interior.webp-wvc-sizes",
-      alt: "חלל ישיבה פנימי מרווח וממוזג במסעדה לדוגמה א׳",
+      src: PLACES_IMAGES.restaurant_a_interior.src,
+      srcset: PLACES_IMAGES.restaurant_a_interior.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.restaurant_a_interior.alt,
     },
     initialRating: 5,
   },
@@ -92,10 +94,10 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "מרפסת ישיבה מול הגלים והמרינה",
     code: "ASH-FISH-202",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_b_marina.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_b_marina.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_b_marina.png-wvc-sizes",
-      alt: "מרפסת ישיבה מול המרינה במסעדה לדוגמה ב׳",
+      src: PLACES_IMAGES.restaurant_b_marina.src,
+      srcset: PLACES_IMAGES.restaurant_b_marina.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.restaurant_b_marina.alt,
     },
     initialRating: 5,
   },
@@ -113,10 +115,10 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "הכניסה הראשית וחצר הישיבה",
     code: "REH-DAIRY-303",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_c_patio.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_c_patio.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/restaurant_c_patio.png-wvc-sizes",
-      alt: "הכניסה הראשית וחצר הישיבה במסעדה לדוגמה ג׳",
+      src: PLACES_IMAGES.restaurant_c_patio.src,
+      srcset: PLACES_IMAGES.restaurant_c_patio.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.restaurant_c_patio.alt,
     },
     initialRating: 4,
   },
@@ -134,10 +136,10 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "אזור פעילות ייעודי לפעוטות",
     code: "BS-PLAY-404",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/play_park_toddlers.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/play_park_toddlers.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/play_park_toddlers.png-wvc-sizes",
-      alt: "אזור פעילות ייעודי לפעוטות בפארק המשחקים",
+      src: PLACES_IMAGES.family_playpark.src,
+      srcset: PLACES_IMAGES.family_playpark.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.family_playpark.alt,
     },
     initialRating: 5,
   },
@@ -152,34 +154,34 @@ const PLACES_DATA: PlaceItem[] = [
     accessible: false,
     accessText: "נגישות חלקית",
     deal: "שקית האכלה חינם לכל ילד",
-    caption: "מתחם ליטוף והאכלת עיזים",
+    caption: "מתחם ליטוף והאכלת בעלי חיים",
     code: "REH-FARM-505",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/animal_farm_goats.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/animal_farm_goats.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/animal_farm_goats.png-wvc-sizes",
-      alt: "מתחם ליטוף והאכלת בעלי חיים בחוות חיות",
+      src: PLACES_IMAGES.animal_farm.src,
+      srcset: PLACES_IMAGES.animal_farm.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.animal_farm.alt,
     },
     initialRating: 4,
   },
   {
     id: "card-6",
-    category: "family",
-    name: "מוזיאון ילדים לדוגמה",
-    city: "אשדוד",
-    desc: "תערוכות אינטראקטיביות, מדע חווייתי וסדנאות יצירה מודרכות המתאימות לכל המשפחה.",
-    kashrut: "מתאים לימי בין הזמנים / חול המועד",
-    shabbat: "סגור בשבת",
+    category: "nature",
+    name: "טיול בטבע לדוגמה",
+    city: "בית שמש",
+    desc: "מסלול טיול קל וטוב משפחתי עם נופים של הר יהודה, טבע ירוק וחווית היקה של הטבע הישראלי.",
+    kashrut: "בטבע",
+    shabbat: "אתר טבע פתוח",
     accessible: true,
-    accessText: "נגיש מלא",
-    deal: "כרטיס משפחתי משולב בהנחה",
-    caption: "אולם התערוכות המרכזי",
-    code: "ASH-MUSEUM-606",
+    accessText: "נגישות חלקית",
+    deal: "מדריך טיול חינם לקבוצות",
+    caption: "נוף פנורמי של הרי יהודה",
+    code: "BS-NATURE-606",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/children_museum_hall.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/children_museum_hall.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/children_museum_hall.png-wvc-sizes",
-      alt: "אולם התערוכות המרכזי במוזיאון הילדים באשדוד",
+      src: PLACES_IMAGES.nature_hiking.src,
+      srcset: PLACES_IMAGES.nature_hiking.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.nature_hiking.alt,
     },
     initialRating: 5,
   },
@@ -188,7 +190,7 @@ const PLACES_DATA: PlaceItem[] = [
     category: "adults",
     name: "מרכז ספא לדוגמה",
     city: "אשדוד",
-    desc: "מתחם בריאות, ספא ובריכה באווירה שקטה ומפנקת למבוגרים וזוגות בתיאום מראש בלבד.",
+    desc: "מתחם בריאות, ספא וטיפולים באווירה שקטה ומפנקת למבוגרים וזוגות בתיאום מראש בלבד.",
     kashrut: "שעות רחצה נפרדות / ימי זוגות",
     shabbat: "שומר שבת",
     accessible: true,
@@ -197,10 +199,10 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "מתחם הבריכה והרוגע",
     code: "ASH-SPA-707",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/wellness_center_pool.webp",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/wellness_center_pool.webp-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/wellness_center_pool.webp-wvc-sizes",
-      alt: "מתחם הבריכה והספא למבוגרים באשדוד",
+      src: PLACES_IMAGES.spa_wellness.src,
+      srcset: PLACES_IMAGES.spa_wellness.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.spa_wellness.alt,
     },
     initialRating: 4,
   },
@@ -215,13 +217,13 @@ const PLACES_DATA: PlaceItem[] = [
     accessible: false,
     accessText: "נגישות חלקית",
     deal: "בקבוק יין שי ברכישת סיור",
-    caption: "חדר החביות וטעימות היין",
+    caption: "טעימות יין עם אווירה עלומה",
     code: "BS-WINE-808",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/boutique_winery_barrels.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/boutique_winery_barrels.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/boutique_winery_barrels.png-wvc-sizes",
-      alt: "חדר החביות וטעימות היין ביקב בוטיק בבית שמש",
+      src: "https://images.unsplash.com/photo-1510812431401-2d17e0862ad0?w=800&h=600&fit=crop&q=85",
+      srcset: "https://images.unsplash.com/photo-1510812431401-2d17e0862ad0?w=800&h=600&fit=crop&q=85",
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: "טעימות יין כשרות בעיצוב עלום בחוות יין בוטיק",
     },
     initialRating: 5,
   },
@@ -230,19 +232,19 @@ const PLACES_DATA: PlaceItem[] = [
     category: "adults",
     name: "גלריה לדוגמה",
     city: "רחובות",
-    desc: "גלריית אמנות יהודית עכשווית ותערוכות מתחלפות של יוצרים מקומיים באווירה תרבותית.",
+    desc: "גלריית אמנות יהודית עכשווית ותערוכות מתחלפות של יוצרים מקומיים באווירה תרבותית צנועה.",
     kashrut: "אווירה צנועה ומכבדת",
     shabbat: "שומר שבת",
     accessible: true,
     accessText: "נגיש מלא",
     deal: "כניסה 1+1 למבקרים",
-    caption: "אולם הגלריה והמיצגים",
+    caption: "אולם הגלריה והמיצגים התרבותיים",
     code: "REH-ART-909",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/art_gallery_exhibition.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/art_gallery_exhibition.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/art_gallery_exhibition.png-wvc-sizes",
-      alt: "אולם הגלריה והתערוכות ברחובות",
+      src: "https://images.unsplash.com/photo-1578301978162-7aae4d755742?w=800&h=600&fit=crop&q=85",
+      srcset: "https://images.unsplash.com/photo-1578301978162-7aae4d755742?w=800&h=600&fit=crop&q=85",
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: "גלריית אמנות יהודית עכשווית עם תערוכות מתחלפות",
     },
     initialRating: 4,
   },
@@ -321,6 +323,9 @@ export default function PlacesDirectory() {
   );
 
   const accessibilityInputId = useId();
+
+  // Preload all place images
+  useImagePreloader(PLACES_DATA.map((place) => place.image.src));
 
   // Check sessionStorage for pre-selected category from Hero quick filters
   useEffect(() => {
@@ -505,14 +510,14 @@ export default function PlacesDirectory() {
                 {/* Photo Cell (16:10 aspect ratio) */}
                 <div className="relative overflow-hidden bg-muted">
                   <AspectRatio ratio={16 / 10}>
-                    <img
+                    <ImageWithFallback
                       src={place.image.src}
-                      data-wvc-srcset={place.image.srcset}
-                      data-wvc-sizes={place.image.sizes}
                       alt={place.image.alt}
+                      className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
+                      objectFit="cover"
+                      fallbackColor="primary"
+                      sizes={place.image.sizes}
                       loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </AspectRatio>
 

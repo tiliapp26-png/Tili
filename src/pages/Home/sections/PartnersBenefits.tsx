@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
+import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
+import { BUSINESS_OWNER_IMAGE } from "@/lib/images/imageConfig";
 
 interface BenefitItem {
   id: string;
@@ -39,6 +41,9 @@ export default function PartnersBenefits() {
     threshold: 0.15,
     once: true,
   });
+
+  // Preload business owner image
+  useImagePreloader([BUSINESS_OWNER_IMAGE.src]);
 
   return (
     <section
@@ -139,14 +144,14 @@ export default function PartnersBenefits() {
 
               {/* Photo card */}
               <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-xl border border-border bg-card shadow-md">
-                <img
-                  src="https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/business_owner_welcoming_family.webp"
-                  data-wvc-srcset="https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/business_owner_welcoming_family.webp-wvc-srcset"
-                  data-wvc-sizes="https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/business_owner_welcoming_family.webp-wvc-sizes"
-                  alt="בעל עסק מקומי מקבל בחיוך משפחה דתית בכניסה למקום"
+                <ImageWithFallback
+                  src={BUSINESS_OWNER_IMAGE.src}
+                  alt={BUSINESS_OWNER_IMAGE.alt}
+                  className="h-full w-full transition-transform duration-700 ease-out hover:scale-105"
+                  objectFit="cover"
+                  fallbackColor="primary"
+                  sizes={BUSINESS_OWNER_IMAGE.sizes}
                   loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
                 />
               </div>
             </div>
