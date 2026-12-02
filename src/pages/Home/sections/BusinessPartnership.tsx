@@ -16,7 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { submitBusinessForm, type BusinessSubmission } from "@/lib/services/formSubmission";
 
 export default function BusinessPartnership() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -89,33 +89,21 @@ export default function BusinessPartnership() {
     setIsSubmitting(true);
 
     try {
-      // Send email via Formspree (replace with your Formspree endpoint)
-      // For now, we'll simulate a successful submission with client-side confirmation
-      const response = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          businessName,
-          contactName,
-          phone,
-          email,
-          businessType,
-          city,
-          dealOffer,
-          _subject: "Tili - בקשת הצטרפות עסק חדש",
-          _replyto: email,
-        }),
-      }).catch(() => {
-        // If Formspree endpoint is not configured, use client-side confirmation
-        return { ok: true };
-      });
+      // Use new form submission service
+      const submission: BusinessSubmission = {
+        businessName,
+        contactName,
+        phone,
+        email,
+        businessType: (businessType as BusinessSubmission["businessType"]) || "other",
+        city: (city as BusinessSubmission["city"]) || "bet_shemesh",
+        dealOffer,
+      };
 
-      if (response.ok) {
-        setFormSuccessMessage(
-          "תודה רבה! פנייתכם התקבלה בהצלחה. צוות Tili ייצור עמכם קשר בהקדם דרך הטלפון או הדוא״ל שסיפקתם."
-        );
+      const result = await submitBusinessForm(submission);
+
+      if (result.success) {
+        setFormSuccessMessage(result.message);
         setBusinessName("");
         setContactName("");
         setPhone("");
@@ -125,9 +113,7 @@ export default function BusinessPartnership() {
         setDealOffer("");
         setFieldErrors({});
       } else {
-        setGeneralError(
-          "חלה שגיאה בשליחת הטופס. אנא ודאו את הפרטים ונסו שוב."
-        );
+        setGeneralError(result.message);
       }
     } catch (err: any) {
       setGeneralError(
