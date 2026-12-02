@@ -7,36 +7,38 @@
 
 /**
  * Login Page Carousel Images
- * 3 rotating showcase images
+ * 3 rotating showcase images - topic-driven, lifestyle editorial
+ * No food/dining imagery; focused on planning, discovery, and value
  */
 export const LOGIN_CAROUSEL_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1555939594-58d7cb561f1f?w=1920&h=1200&fit=crop&q=85",
-    headline: "מסעדות כשרות למהדרין",
-    caption: "חוויות אוכל עשירות וטעימות בערים שלכם",
-    alt: "משפחה דתית יושבת לארוחה כשרה באווירה חמה וקיבוצית",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1200&fit=crop&q=85",
+    headline: "תכננו את היום שלכם בחכמה",
+    caption: "משפחות בוחרות אתרים מהימנים עם Tili",
+    alt: "אישה צעירה יושבת ליד שולחן עבודה בתאורה חמה, כותבת בפנקס תכנון ודורשת את הערכים הדתיים שלה",
   },
   {
-    src: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1920&h=1200&fit=crop&q=85",
-    headline: "פנאי למשפחות ולזוגות",
-    caption: "אטרקציות וחוויות מותאמות לכל גיל",
-    alt: "ארוחת ערב משפחתית עם ירקות טריים ופרי עם אווירה חגיגית",
+    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&h=1200&fit=crop&q=85",
+    headline: "בילוי משפחתי מעניין וכשר",
+    caption: "גלו פעילויות ואטרקציות שמתאימות לערכים שלכם",
+    alt: "משפחה בביתם יושבת בחגיגיות וביאחדות, תוך בחינת אפשרויות בילוי וטיול",
   },
   {
-    src: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1920&h=1200&fit=crop&q=85",
-    headline: "קופונים בלעדיים וחסכונות",
-    caption: "הנחות מיוחדות רק לחברים ב-Tili",
-    alt: "משפחה יושבת בגן עם שולחן מעץ וארוחה טעימה בטבע",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1200&fit=crop&q=85",
+    headline: "חסכנו ונהנו עם קופונים בלעדיים",
+    caption: "הנחות מיוחדות וטובות ממש בשבילכם",
+    alt: "ידיים מוצנעות מארגנות קופונים ותכניות בחכמה על שולחן עבודה מסודר",
   },
 ];
 
 /**
  * Hero Section Background Image
- * Large landscape image of natural/cultural scene
+ * Editorial community composition showing warm, authentic discovery experience
+ * Modestly dressed, diverse group in meaningful conversation/planning
  */
 export const HERO_BACKGROUND_IMAGE = {
-  src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop&q=85",
-  alt: "נוף טבעי של הרים וטבע ישראלי עם משפחה בטיול",
+  src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&h=1080&fit=crop&q=85",
+  alt: "קבוצה מגוונת של אנשים מוצנעים בשיחה חמה ותכנון משותף בחלל מודרני וידידותי",
   sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
 };
 
