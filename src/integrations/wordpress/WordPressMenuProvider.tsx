@@ -8,7 +8,7 @@ import React, {
     useRef
 } from 'react';
 
-import { cn, decodeHtmlEntities } from "../../lib/utils"
+import { cn, decodeHtmlEntities } from "@/lib/utils"
 
 
 // Types for menu structure

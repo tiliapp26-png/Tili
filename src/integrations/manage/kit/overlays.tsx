@@ -7,7 +7,7 @@
 import { t } from "../i18n";
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 import { Button } from "./controls";
 import {
   AlertDialog,

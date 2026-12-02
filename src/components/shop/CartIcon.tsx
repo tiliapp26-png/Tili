@@ -7,9 +7,9 @@ import {
   ShoppingCart,
   type LucideIcon,
 } from "lucide-react";
-import { cn } from "../../lib/utils";
-import { Link } from "../common/Link";
-import { Button } from "../ui/button";
+import { cn } from "@/lib/utils";
+import { Link } from "@/components/common/Link";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -17,12 +17,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "../ui/sheet";
+} from "@/components/ui/sheet";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../ui/popover";
+} from "@/components/ui/popover";
 import {
   type CartItemCountDisplay,
   type CartItemView,
@@ -31,7 +31,7 @@ import {
   fetchWooUrls,
   fetchCartView,
   shouldShowCartItemCount,
-} from "../../integrations/wordpress/cartUtils";
+} from "@/integrations/wordpress/cartUtils";
 
 declare global {
   interface Window {

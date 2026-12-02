@@ -8,7 +8,7 @@ import { t, tn } from "../i18n";
 import { Check, ChevronDown, Lock } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 import { Popover } from "./overlays";
 
 /* --------------------------------------------------------------- MultiSelect */

@@ -1,0 +1,461 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Check,
+  MapPin,
+  Sparkles,
+  Tag,
+  Ticket,
+} from "lucide-react";
+import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import { A11y, Navigation } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/a11y";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+interface CouponItem {
+  id: string;
+  name: string;
+  city: string;
+  deal: string;
+  validity: string;
+  code: string;
+  image: {
+    src: string;
+    srcset: string;
+    sizes: string;
+    alt: string;
+  };
+}
+
+const couponsData: CouponItem[] = [
+  {
+    id: "coupon-1",
+    name: "פארק משחקים לדוגמה",
+    city: "בית שמש",
+    deal: "1+1 בכניסה",
+    validity: "בתוקף עד 31.12",
+    code: "TILI-PLAY-11",
+    image: {
+      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_playpark.png",
+      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_playpark.png-wvc-srcset",
+      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_playpark.png-wvc-sizes",
+      alt: "מתחם משחקים ופארק אתגרים לילדים ומשפחות",
+    },
+  },
+  {
+    id: "coupon-2",
+    name: "מסעדה לדוגמה א׳",
+    city: "בית שמש",
+    deal: "20% הנחה למשפחה",
+    validity: "תקף בימים א׳-ה׳",
+    code: "TILI-MEAT-22",
+    image: {
+      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_a.png",
+      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_a.png-wvc-srcset",
+      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_a.png-wvc-sizes",
+      alt: "מסעדה בשרית כשרה למהדרין עם שולחן ערוך למשפחה",
+    },
+  },
+  {
+    id: "coupon-3",
+    name: "חוות חיות לדוגמה",
+    city: "רחובות",
+    deal: "כרטיס ילד שני חינם",
+    validity: "בתוקף עד סוף החודש",
+    code: "TILI-FARM-33",
+    image: {
+      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_animal_farm.webp",
+      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_animal_farm.webp-wvc-srcset",
+      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_animal_farm.webp-wvc-sizes",
+      alt: "חוות חיות אינטראקטיבית ופינת ליטוף ברחובות",
+    },
+  },
+  {
+    id: "coupon-4",
+    name: "מרכז ספא לדוגמה",
+    city: "אשדוד",
+    deal: '50 ש"ח הנחה לטיפול',
+    validity: "בהזמנה מראש בלבד",
+    code: "TILI-SPA-44",
+    image: {
+      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_spa_center.png",
+      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_spa_center.png-wvc-srcset",
+      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_spa_center.png-wvc-sizes",
+      alt: "מתחם ספא ורוגע נפרד ויוקרתי באשדוד",
+    },
+  },
+  {
+    id: "coupon-5",
+    name: "מסעדה לדוגמה ב׳",
+    city: "אשדוד",
+    deal: "מנה ראשונה מתנה",
+    validity: "בהזמנת שתי עיקריות",
+    code: "TILI-FISH-55",
+    image: {
+      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_b.png",
+      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_b.png-wvc-srcset",
+      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_restaurant_b.png-wvc-sizes",
+      alt: "מסעדת דגים איכותית בכשרות מהודרת מול המרינה",
+    },
+  },
+  {
+    id: "coupon-6",
+    name: "יקב בוטיק לדוגמה",
+    city: "בית שמש",
+    deal: 'טעימות יין זוגיות ב-60 ש"ח',
+    validity: "למבוגרים מעל גיל 18",
+    code: "TILI-WINE-66",
+    image: {
+      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_winery_tasting.png",
+      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_winery_tasting.png-wvc-srcset",
+      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/coupon_winery_tasting.png-wvc-sizes",
+      alt: "סיור טעימות ומרתף חביות יין ביקב בוטיק כשר",
+    },
+  },
+];
+
+function CarouselControls() {
+  const swiper = useSwiper();
+
+  return (
+    <div className="flex items-center gap-2">
+      <Button
+        variant="outline"
+        size="icon"
+        className="size-9 rounded-full border-border bg-card text-foreground hover:bg-muted"
+        aria-label="לקופון הבא"
+        onClick={() => swiper.slideNext()}
+      >
+        <ChevronRight className="size-4" />
+      </Button>
+      <Button
+        variant="outline"
+        size="icon"
+        className="size-9 rounded-full border-border bg-card text-foreground hover:bg-muted"
+        aria-label="לקופון הקודם"
+        onClick={() => swiper.slidePrev()}
+      >
+        <ChevronLeft className="size-4" />
+      </Button>
+    </div>
+  );
+}
+
+export default function HotCoupons() {
+  const [selectedCoupon, setSelectedCoupon] = useState<CouponItem | null>(null);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const bannerItem: CouponItem = {
+    id: "coupon-featured-deal",
+    name: "דיל השבוע למשפחה — בית שמש",
+    city: "בית שמש",
+    deal: "40% הנחה",
+    validity: "תוקף ההטבה: עד סוף החודש הנוכחי",
+    code: "TILI-WEEK-40",
+    image: {
+      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/featured_family_deal.png",
+      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/featured_family_deal.png-wvc-srcset",
+      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/featured_family_deal.png-wvc-sizes",
+      alt: "חבילת בילוי משפחתית מלאה ואטרקציות בבית שמש",
+    },
+  };
+
+  const handleOpenDialog = (item: CouponItem) => {
+    setSelectedCoupon(item);
+    setCopiedCode(false);
+  };
+
+  const handleCopyCode = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2400);
+    } catch {
+      // Fallback if clipboard API is restricted
+      setCopiedCode(true);
+    }
+  };
+
+  return (
+    <section
+      id="קופונים-חמים"
+      data-nav="light"
+      dir="rtl"
+      className="relative overflow-x-clip border-t border-border bg-background py-16 text-foreground md:py-24"
+    >
+      <div className="mx-auto max-w-[960px] px-4 sm:px-6">
+        {/* Section Header */}
+        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-semibold text-primary">
+              <Sparkles className="size-3.5 text-secondary" />
+              <span>חיסכון לכל המשפחה</span>
+            </div>
+            <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              קופונים חמים שאסור לפספס
+            </h2>
+            <p className="mt-2 max-w-2xl text-base text-muted-foreground sm:text-lg">
+              הטבות בלעדיות שנבדקו ואושרו עבור גולשי Tili — פשוט מציגים בבית העסק ונהנים מהנחה במקום.
+            </p>
+          </div>
+        </div>
+
+        {/* Featured Weekly Deal Banner */}
+        <div className="mt-8 overflow-hidden rounded-xl border border-secondary/40 bg-card shadow-sm">
+          <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+            <div className="relative min-h-[220px] lg:col-span-5">
+              <img
+                src={bannerItem.image.src}
+                data-wvc-srcset={bannerItem.image.srcset}
+                data-wvc-sizes={bannerItem.image.sizes}
+                alt={bannerItem.image.alt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute top-4 right-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground shadow-sm">
+                  <Tag className="size-3.5" />
+                  <span>דיל השבוע למשפחה</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between p-6 lg:col-span-7 sm:p-8">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                  <MapPin className="size-3.5 text-primary" />
+                  <span>{bannerItem.city}</span>
+                  <span className="text-border">•</span>
+                  <span>בד&quot;ץ מהדרין</span>
+                </div>
+                <h3 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">
+                  חבילת בילוי משפחתית מלאה בבית שמש ב-40% הנחה
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  כניסה משולבת לפארק האתגרים, ארוחת צהריים משפחתית בכשרות בד&quot;ץ מהדרין ופעילות יצירה לילדים — הכל בשובר אחד מרוכז.
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-4">
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Calendar className="size-4 text-primary" />
+                  <span>תוקף ההטבה: עד סוף החודש הנוכחי</span>
+                </div>
+                <Button
+                  onClick={() => handleOpenDialog(bannerItem)}
+                  className="rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-secondary/90 shadow-sm"
+                >
+                  <Ticket className="size-4" />
+                  <span>למימוש ההטבה המרכזית</span>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Carousel Section Intro with custom Swiper nav buttons */}
+        <div className="mt-12 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Ticket className="size-5 text-primary" />
+            <span className="font-serif text-xl font-bold text-foreground">
+              עוד קופונים שווים באזורכם
+            </span>
+          </div>
+        </div>
+
+        {/* Edge-peeking Horizontal Swiper Rail */}
+        <div className="mt-6 -mx-4 px-4 sm:-mx-6 sm:px-6">
+          <Swiper
+            modules={[Navigation, A11y]}
+            slidesPerView={1.15}
+            spaceBetween={18}
+            grabCursor
+            breakpoints={{
+              540: {
+                slidesPerView: 2.1,
+                spaceBetween: 18,
+              },
+              768: {
+                slidesPerView: 2.6,
+                spaceBetween: 20,
+              },
+              1024: {
+                slidesPerView: 3.1,
+                spaceBetween: 22,
+              },
+            }}
+            a11y={{
+              prevSlideMessage: "הקופון הקודם",
+              nextSlideMessage: "הקופון הבא",
+            }}
+            className="pb-4"
+          >
+            {couponsData.map((item, i) => (
+              <SwiperSlide key={item.id} data-index={i} className="h-auto">
+                <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-card p-0 transition-all duration-200 hover:-translate-y-1 hover:border-secondary/70 hover:shadow-md">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                    <img
+                      src={item.image.src}
+                      data-wvc-srcset={item.image.srcset}
+                      data-wvc-sizes={item.image.sizes}
+                      alt={item.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {/* Gold Ribbon discount tag pinned to top right */}
+                    <div className="absolute top-3 right-3 z-10">
+                      <Badge
+                        variant="secondary"
+                        className="rounded-full bg-secondary font-bold text-secondary-foreground shadow-xs"
+                      >
+                        {item.deal}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  <CardContent className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <MapPin className="size-3.5 text-primary" />
+                        <span>{item.city}</span>
+                      </div>
+                      <h4 className="mt-1.5 font-serif text-lg font-bold text-foreground">
+                        {item.name}
+                      </h4>
+                    </div>
+
+                    <div className="mt-4 border-t border-border/60 pt-3">
+                      <div className="mb-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <Calendar className="size-3.5 text-primary" />
+                        <span>{item.validity}</span>
+                      </div>
+                      <Button
+                        onClick={() => handleOpenDialog(item)}
+                        variant="default"
+                        className="w-full rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90"
+                      >
+                        <Ticket className="size-4" />
+                        <span>קבלת קופון</span>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </SwiperSlide>
+            ))}
+
+            {/* Custom Bottom Slider Controls */}
+            <div className="mt-6 flex justify-center">
+              <CarouselControls />
+            </div>
+          </Swiper>
+        </div>
+      </div>
+
+      {/* Accessible Voucher Dialog */}
+      <Dialog
+        open={Boolean(selectedCoupon)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedCoupon(null);
+            setCopiedCode(false);
+          }
+        }}
+      >
+        <DialogContent
+          className="max-w-md border-border bg-card p-6 text-card-foreground text-right"
+          dir="rtl"
+        >
+          {selectedCoupon && (
+            <>
+              <DialogHeader className="text-right sm:text-right">
+                <div className="mb-1 inline-flex w-fit items-center gap-1 rounded-full bg-secondary/20 px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
+                  <Tag className="size-3 text-secondary" />
+                  <span>קופון בלעדי לקהילת Tili</span>
+                </div>
+                <DialogTitle className="font-serif text-2xl font-bold text-foreground">
+                  {selectedCoupon.deal}
+                </DialogTitle>
+                <DialogDescription className="text-sm text-muted-foreground">
+                  עבור {selectedCoupon.name} • {selectedCoupon.city}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="my-3 space-y-4">
+                {/* Code Box */}
+                <div className="rounded-lg border-2 border-dashed border-secondary/60 bg-muted/50 p-4 text-center">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    הציגו את הקוד הבא בקופה / בעת ההזמנה:
+                  </span>
+                  <div className="mt-2 flex items-center justify-center gap-3">
+                    <span className="font-mono text-2xl font-bold tracking-widest text-primary">
+                      {selectedCoupon.code}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleCopyCode(selectedCoupon.code)}
+                      className="rounded-md border-border bg-card hover:bg-muted"
+                      aria-label="העתקת קוד קופון"
+                    >
+                      {copiedCode ? (
+                        <>
+                          <Check className="size-4 text-primary" />
+                          <span className="text-xs">הועתק</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="size-4" />
+                          <span className="text-xs">העתק</span>
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Validity terms */}
+                <div className="rounded-md bg-background p-3 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-1.5 font-medium text-foreground">
+                    <Calendar className="size-3.5 text-primary" />
+                    <span>{selectedCoupon.validity}</span>
+                  </div>
+                  <p className="mt-1">
+                    אין כפל מבצעים והנחות. ההטבה באחריות בית העסק בלבד ובכפוף לזמינות המלאי.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-2 flex justify-end">
+                <Button
+                  onClick={() => setSelectedCoupon(null)}
+                  className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  הבנתי, תודה!
+                </Button>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}

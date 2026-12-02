@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib/utils";
 import type { EcommerceProduct, EcommerceProductVariation, EcommerceVariationAttributeSelection } from "./types";
 import {
 	fetchProductVariations,
@@ -20,8 +20,8 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "../../components/ui/select";
-import { Label } from "../../components/ui/label";
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
 import { Loader } from "lucide-react";
 
 export interface ProductVariationSelectorProps {

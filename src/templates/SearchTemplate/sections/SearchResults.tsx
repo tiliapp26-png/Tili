@@ -1,181 +1,165 @@
-"use client";
-
 import React from "react";
-import { Search, MapPin, ArrowRight, ArrowLeft, Frown } from "lucide-react";
-import { Link } from "../../../components/common/Link";
-import { Button } from "../../../components/ui/button";
-import { Card, CardContent } from "../../../components/ui/card";
-import { PostsProvider, usePosts } from "../../../integrations/wordpress/WordPressPostsProvider";
-import { WP_Query } from "../../../integrations/wordpress/wp_query";
+import { ArrowLeft, ChevronLeft, ChevronRight, FileQuestion, Search } from "lucide-react";
+import { Link } from "@/components/common/Link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { PostsProvider, usePosts } from "@/integrations/wordpress/WordPressPostsProvider";
+import { WP_Query } from "@/integrations/wordpress/wp_query";
 
-declare const wvcClient: {
-  getCurrentWPQueryParams: () => Record<string, any>;
-};
+declare global {
+  interface Window {
+    wvcClient?: {
+      getCurrentWPQueryParams: () => Record<string, any>;
+    };
+  }
+}
 
-function SearchConsumer() {
-  const { posts, loading, error, refetch, hasNext, hasPrev, nextPage, prevPage, currentPage, totalPages, total, query } = usePosts();
-  
-  const searchTerm = (typeof query?.s === "string" && query.s.trim().length > 0)
-    ? query.s
-    : "";
+function SearchResultsContent() {
+  const { posts, loading, error, refetch, hasNext, hasPrev, nextPage, prevPage, query } = usePosts();
+  const searchTerm = typeof query?.s === "string" ? query.s : "";
 
   return (
     <div className="w-full">
-      {/* Header with Search Query */}
-      <div className="mb-10 pb-6 border-b border-border flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-primary text-sm font-medium mb-2">
-            <Search className="size-4" aria-hidden="true" />
-            <span>תוצאות חיפוש</span>
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-            {searchTerm ? (
-              <>
-                תוצאות עבור: <span className="text-primary font-extrabold">"{searchTerm}"</span>
-              </>
-            ) : (
-              "כל התוצאות"
-            )}
-          </h1>
+      <div className="mb-10 text-right">
+        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-primary">
+          <Search className="size-3.5" aria-hidden="true" />
+          <span>חיפוש באתר</span>
         </div>
-        {!loading && total > 0 && (
-          <p className="text-sm text-muted-foreground tabular-nums">
-            נמצאו {total} תוצאות
-          </p>
-        )}
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          {searchTerm ? (
+            <>
+              תוצאות חיפוש עבור: <span className="text-primary font-bold">"{searchTerm}"</span>
+            </>
+          ) : (
+            "תוצאות חיפוש"
+          )}
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+          מדריך הבילויים, האטרקציות, המסעדות והקופונים הכשרים
+        </p>
       </div>
 
-      {/* Loading State */}
       {loading && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[...Array(6)].map((_, i) => (
-            <Card key={i} className="overflow-hidden border border-border shadow-xs animate-pulse">
-              <div className="aspect-[16/10] bg-muted" />
-              <CardContent className="p-5 flex flex-col gap-3">
-                <div className="h-6 bg-muted rounded-md w-3/4" />
-                <div className="h-4 bg-muted rounded-md w-full" />
-                <div className="h-4 bg-muted rounded-md w-2/3" />
-              </CardContent>
-            </Card>
+            <div
+              key={i}
+              data-index={i}
+              className="flex flex-col overflow-hidden rounded-xl border border-border bg-card p-4 shadow-xs"
+            >
+              <div className="aspect-[16/10] w-full animate-pulse rounded-lg bg-muted" />
+              <div className="mt-4 h-5 w-3/4 animate-pulse rounded bg-muted" />
+              <div className="mt-2.5 h-4 w-full animate-pulse rounded bg-muted/60" />
+              <div className="mt-1.5 h-4 w-2/3 animate-pulse rounded bg-muted/60" />
+            </div>
           ))}
         </div>
       )}
 
-      {/* Error State */}
-      {!loading && error && (
-        <div className="rounded-lg border border-border bg-card p-8 text-center max-w-lg mx-auto">
-          <p className="text-foreground font-medium mb-3">אירעה שגיאה בטעינת התוצאות</p>
-          <Button variant="outline" onClick={() => refetch()}>
-            נסה שוב
+      {error && !loading && (
+        <div className="rounded-xl border border-border bg-card p-8 text-center shadow-xs">
+          <p className="text-base font-medium text-foreground">חלה שגיאה בטעינת תוצאות החיפוש.</p>
+          <p className="mt-1 text-sm text-muted-foreground">אנא נסו לרענן את העמוד או לחפש שנית.</p>
+          <Button variant="outline" className="mt-4" onClick={() => refetch()}>
+            טען מחדש
           </Button>
         </div>
       )}
 
-      {/* Empty State */}
       {!loading && !error && posts.length === 0 && (
-        <div className="rounded-xl border border-border bg-card py-16 px-6 text-center max-w-md mx-auto my-8">
-          <div className="size-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-4 text-muted-foreground">
-            <Frown className="size-6" aria-hidden="true" />
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-6 py-16 text-center shadow-xs">
+          <div className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
+            <FileQuestion className="size-7" aria-hidden="true" />
           </div>
-          <h2 className="text-xl font-semibold text-foreground mb-2">לא נמצאו תוצאות</h2>
-          <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-            לא מצאנו מקומות או מסלולים התואמים לחיפוש שלך. כדאי לנסות מונח חיפוש אחר או לחזור לדף הבית.
+          <h2 className="mt-4 text-xl font-bold text-foreground">לא נמצאו תוצאות מתאימות</h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            {searchTerm
+              ? `לא מצאנו פריטים או מדריכים התואמים את הביטוי "${searchTerm}". כדאי לבדוק את איות המילים או לנסות לחפש במונחים כלליים יותר.`
+              : "לא צוין ביטוי חיפוש או שלא נמצאו פריטים תואמים. נסו להזין מילת מפתח אחרת."}
           </p>
-          <Button asChild variant="default">
-            <Link to="/">חזרה לדף הבית</Link>
-          </Button>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Button asChild variant="default">
+              <Link to="/">חזרה לדף הבית</Link>
+            </Button>
+          </div>
         </div>
       )}
 
-      {/* Results Grid */}
       {!loading && !error && posts.length > 0 && (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
-            {posts.map((post, i) => {
-              const postUrl = post.link || "#";
-              return (
-                <Card
-                  key={post.id}
-                  data-index={i}
-                  className="group overflow-hidden border border-border bg-card hover:shadow-md transition-shadow flex flex-col justify-between"
-                >
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <Card
+                key={post.id}
+                data-index={i}
+                className="group flex flex-col overflow-hidden border border-border bg-card transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+              >
+                {post.featuredImage && (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                    <img
+                      src={post.featuredImage}
+                      alt={post.title || "תמונת תוצאת חיפוש"}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+                <CardContent className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    {post.featuredImage && (
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-muted">
-                        <img
-                          src={post.featuredImage}
-                          alt={post.title || "תמונת תוצאה"}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover group-hover:scale-102 transition-transform duration-300"
-                        />
-                      </div>
-                    )}
-                    <CardContent className="p-5">
-                      {post.categories && post.categories.length > 0 && (
-                        <div className="flex items-center gap-1.5 text-xs text-primary font-medium mb-2.5">
-                          <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-                          <span>{post.categories[0].name}</span>
-                        </div>
-                      )}
-                      <h2 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
-                        <Link to={postUrl} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+                    <h3 className="text-lg font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
+                      {post.link ? (
+                        <Link to={post.link} className="hover:underline">
                           {post.title}
                         </Link>
-                      </h2>
-                      {post.excerpt && (
-                        <p className="mt-2 text-sm text-muted-foreground line-clamp-3 leading-relaxed">
-                          {post.excerpt.replace(/<[^>]+>/g, "")}
-                        </p>
+                      ) : (
+                        post.title
                       )}
-                    </CardContent>
+                    </h3>
+                    {post.excerpt && (
+                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                        {post.excerpt.replace(/<[^>]+>/g, "")}
+                      </p>
+                    )}
                   </div>
-                  <div className="p-5 pt-0 border-t border-border/50 mt-4 flex items-center justify-between">
-                    <Button asChild variant="link" className="p-0 h-auto font-medium text-sm">
-                      <Link to={postUrl}>
-                        לפרטים נוספים
-                        <ArrowLeft className="size-4 mr-1 rtl:rotate-0" aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  </div>
-                </Card>
-              );
-            })}
+                  {post.link && (
+                    <div className="mt-5 border-t border-border pt-4">
+                      <Button asChild variant="link" className="h-auto p-0 text-primary font-medium">
+                        <Link to={post.link} className="inline-flex items-center gap-1.5 text-sm">
+                          <span>לצפייה בפרטים</span>
+                          <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
           </div>
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <nav
-              role="navigation"
-              aria-label="ניווט בין עמודים"
-              className="mt-12 pt-6 border-t border-border flex items-center justify-between gap-4"
-            >
+          {(hasNext || hasPrev) && (
+            <div className="mt-12 flex items-center justify-center gap-4">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => prevPage()}
                 disabled={!hasPrev}
-                aria-label="לעמוד הקודם"
+                className="gap-1.5"
               >
-                <ArrowRight className="size-4 ml-1" aria-hidden="true" />
-                הקודם
+                <ChevronRight className="size-4" aria-hidden="true" />
+                <span>הקודם</span>
               </Button>
-
-              <span className="text-sm text-muted-foreground tabular-nums">
-                עמוד {currentPage || 1} מתוך {totalPages}
-              </span>
-
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => nextPage()}
                 disabled={!hasNext}
-                aria-label="לעמוד הבא"
+                className="gap-1.5"
               >
-                הבא
-                <ArrowLeft className="size-4 mr-1" aria-hidden="true" />
+                <span>הבא</span>
+                <ChevronLeft className="size-4" aria-hidden="true" />
               </Button>
-            </nav>
+            </div>
           )}
         </>
       )}
@@ -184,9 +168,11 @@ function SearchConsumer() {
 }
 
 export default function SearchResults() {
-  const current_wp_query_params = typeof window !== "undefined" && typeof wvcClient !== "undefined"
-    ? wvcClient.getCurrentWPQueryParams()
-    : {};
+  const current_wp_query_params =
+    typeof window !== "undefined" && window.wvcClient
+      ? window.wvcClient.getCurrentWPQueryParams()
+      : {};
+
   const wp_query = new WP_Query(current_wp_query_params);
 
   return (
@@ -194,11 +180,11 @@ export default function SearchResults() {
       id="search-template-section"
       data-nav="light"
       dir="rtl"
-      className="bg-background text-foreground py-12 md:py-16 px-4 md:px-6 lg:px-8 min-h-[70vh] flex flex-col justify-start"
+      className="relative overflow-x-clip bg-background py-16 text-foreground sm:py-20"
     >
-      <div className="mx-auto w-full max-w-[1240px]">
+      <div className="mx-auto max-w-[960px] px-4 sm:px-6">
         <PostsProvider wp_query={wp_query}>
-          <SearchConsumer />
+          <SearchResultsContent />
         </PostsProvider>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { decodeHtmlEntities } from "../../lib/utils";
+import { decodeHtmlEntities } from "@/lib/utils";
 
 export type CartItemCountDisplay = "always" | "only-if-items" | "never";
 export type CartLayout = "drawer" | "popup";

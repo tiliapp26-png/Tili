@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState, useCallback, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 
-import { cn, decodeHtmlEntities } from "../../lib/utils";
+import { cn, decodeHtmlEntities } from "@/lib/utils";
 import { WP_Query } from "./wp_query";
 import { useEcommerceProducts } from "./WordPressEcommerceProductsContext";
 import {
@@ -16,19 +16,19 @@ import {
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "../../components/ui/select";
-import { Checkbox } from "../../components/ui/checkbox";
-import { Label } from "../../components/ui/label";
-import { RadioGroup, RadioGroupItem } from "../../components/ui/radio-group";
-import { Input } from "../../components/ui/input";
-import { Button } from "../../components/ui/button";
-import { Badge } from "../../components/ui/badge";
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
     Accordion,
     AccordionItem,
     AccordionTrigger,
     AccordionContent,
-} from "../../components/ui/accordion";
+} from "@/components/ui/accordion";
 
 declare global {
     const wvcClient: any;

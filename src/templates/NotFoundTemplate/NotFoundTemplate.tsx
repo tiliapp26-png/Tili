@@ -1,8 +1,7 @@
 import "./NotFoundTemplate.module.css"
+import Header from "@/reusable_sections/Header"
 import NotFound from "./sections/NotFound"
-import Header from "../../reusable_sections/Header";
-import Footer from "../../reusable_sections/Footer";
-
+import Footer from "@/reusable_sections/Footer"
 
 export default function NotFoundTemplatePage() {
 

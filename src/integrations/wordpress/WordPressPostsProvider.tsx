@@ -7,7 +7,7 @@ import React, {
     useState,
 } from "react";
 
-import { cn, decodeHtmlEntities } from "../../lib/utils"
+import { cn, decodeHtmlEntities } from "@/lib/utils"
 import type { Term, Author, Post } from "./types";
 import { DEFAULT_CPT_EMBEDS, DEFAULT_CPT_FIELDS, DEFAULT_POST_EMBEDS, DEFAULT_POST_FIELDS, DEFAULT_SEARCH_EMBEDS } from "./types";
 import { WP_Query, type WP_Query_Vars } from "./wp_query";

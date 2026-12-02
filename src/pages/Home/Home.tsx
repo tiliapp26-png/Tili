@@ -1,20 +1,24 @@
 import "./Home.module.css"
-import Header from "../../reusable_sections/Header"
-import CityFilters from "./sections/CityFilters"
-import PlaceListings from "./sections/PlaceListings"
-import SiteRating from "./sections/SiteRating"
-import SiteFeedback from "./sections/SiteFeedback"
-import Footer from "../../reusable_sections/Footer"
+import Header from "@/reusable_sections/Header"
+import Hero from "./sections/Hero"
+import PlacesDirectory from "./sections/PlacesDirectory"
+import HotCoupons from "./sections/HotCoupons"
+import PartnersBenefits from "./sections/PartnersBenefits"
+import BusinessPartnership from "./sections/BusinessPartnership"
+import Faq from "./sections/Faq"
+import Footer from "@/reusable_sections/Footer"
 
 export default function HomePage() {
 
   return (
     <div>
       <Header />
-      <CityFilters />
-      <PlaceListings />
-      <SiteRating />
-      <SiteFeedback />
+      <Hero />
+      <PlacesDirectory />
+      <HotCoupons />
+      <PartnersBenefits />
+      <BusinessPartnership />
+      <Faq />
       <Footer />
     </div>
   )

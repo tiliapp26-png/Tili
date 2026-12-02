@@ -12,8 +12,8 @@ import {
   type FieldValues,
 } from "react-hook-form"
 
-import { cn } from "../../lib/utils"
-import { Label } from "./label"
+import { cn } from "@/lib/utils"
+import { Label } from "@/components/ui/label"
 
 // Form component for UI styling only. There is no form state provider: a form is
 // presentation until it is rewired to the wvc-forms plugin's REST API.

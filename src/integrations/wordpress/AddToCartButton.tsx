@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
-import { cn } from "../../lib/utils";
-import { Button } from "../../components/ui/button";
-import { Link } from "../../components/common/Link";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/components/common/Link";
 import { Loader } from "lucide-react";
 import type { EcommerceProduct } from "./types";
 import { isExternalProduct, isVariableProduct } from "./ecommerceProductUtils";
