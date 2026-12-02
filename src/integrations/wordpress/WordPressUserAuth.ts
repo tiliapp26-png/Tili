@@ -16,6 +16,11 @@ declare global {
     };
 }
 
+const getWvcClient = () => {
+  if (typeof window === 'undefined') return null;
+  return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
+
 // ── Data structures ──────────────────────────────────────────────────────────
 
 /**
@@ -138,7 +143,11 @@ export class WordPressUserAuth {
      */
     public async register(data: RegisterData): Promise<AuthResult<RegisterResponse>> {
         try {
-            const response = await wvcClient.register_user(data) as any;
+            const client = getWvcClient();
+            if (!client?.register_user) {
+                return this.toError("WordPress bridge not available");
+            }
+            const response = await client.register_user(data) as any;
             if (!response.success) {
                 return this.toError(response.error);
             }
@@ -162,7 +171,11 @@ export class WordPressUserAuth {
         remember: boolean = false
     ): Promise<AuthResult<LoginResponse>> {
         try {
-            const response = await wvcClient.login_user(username, password, remember) as any;
+            const client = getWvcClient();
+            if (!client?.login_user) {
+                return this.toError("WordPress bridge not available");
+            }
+            const response = await client.login_user(username, password, remember) as any;
             if (!response.success) {
                 return this.toError(response.error);
             }
@@ -177,7 +190,11 @@ export class WordPressUserAuth {
      */
     public async logout(): Promise<AuthResult<void>> {
         try {
-            const response = await wvcClient.logout_user() as any;
+            const client = getWvcClient();
+            if (!client?.logout_user) {
+                return this.toError("WordPress bridge not available");
+            }
+            const response = await client.logout_user() as any;
             if (!response.success) {
                 return this.toError(response.error);
             }
@@ -194,7 +211,11 @@ export class WordPressUserAuth {
      */
     public async getCurrentUser(): Promise<AuthResult<CurrentUser>> {
         try {
-            const response = await wvcClient.get_logged_in_user() as any;
+            const client = getWvcClient();
+            if (!client?.get_logged_in_user) {
+                return this.toError("WordPress bridge not available");
+            }
+            const response = await client.get_logged_in_user() as any;
             if (!response.success) {
                 return this.toError(response.error);
             }

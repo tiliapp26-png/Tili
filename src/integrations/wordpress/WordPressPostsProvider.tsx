@@ -16,6 +16,11 @@ declare global {
     const wvcClient: any;
 }
 
+const getWvcClient = () => {
+  if (typeof window === 'undefined') return null;
+  return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
+
 type QueryParams = Record<string, any>;
 
 const hasNonEmptyQueryValue = (value: unknown): boolean => {
@@ -380,7 +385,16 @@ const WordPressPostsProvider = ({
 
         // Use get_wp_query_results instead of getPosts
         // post_type is already in wp_query.query_vars
-        return wvcClient.get_wp_query_results(
+        const client = getWvcClient();
+        if (!client?.get_wp_query_results) {
+            handleError('WordPress bridge not available');
+            if (generation === fetchGenerationRef.current) {
+                setLoading(false);
+            }
+            return Promise.resolve();
+        }
+
+        return client.get_wp_query_results(
             queryToUse.toJSON(),
             {
                 embeds: usedEmbeds,

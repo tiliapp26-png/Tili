@@ -12,8 +12,10 @@ import { MenuProvider, useMenu } from "@/integrations/wordpress/WordPressMenuPro
 import { WvcLogo } from "@/integrations/wordpress/WvcLogo";
 
 declare const wvcClient: any;
-const getWvcClient = () =>
-  typeof wvcClient !== "undefined" ? wvcClient : (window as any).wvcClient;
+const getWvcClient = () => {
+  if (typeof window === 'undefined') return null;
+  return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
 
 interface MenuItem {
   id: string;

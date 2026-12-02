@@ -6,6 +6,12 @@ import React, {
     useState,
 } from "react";
 
+declare const wvcClient: any;
+const getWvcClient = () => {
+  if (typeof window === 'undefined') return null;
+  return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
+
 export interface ShopBreadcrumbLink {
     title: string;
     href: string;
@@ -63,7 +69,8 @@ export const ShopBreadcrumbsProvider = ({
             setLoading(true);
 
             // If the WordPress bridge client is not available, do not render any breadcrumbs.
-            if (!wvcClient) {
+            const client = getWvcClient();
+            if (!client) {
                 setLinks([]);
                 setLoading(false);
                 return;
@@ -71,8 +78,8 @@ export const ShopBreadcrumbsProvider = ({
 
             let rawLinks: any = [];
 
-            if (typeof wvcClient.get_breadcrumbs === "function") {
-                rawLinks = await wvcClient.get_breadcrumbs();
+            if (typeof client.get_breadcrumbs === "function") {
+                rawLinks = await client.get_breadcrumbs();
             }
 
             const normalized: ShopBreadcrumbLink[] = Array.isArray(rawLinks)
@@ -87,9 +94,9 @@ export const ShopBreadcrumbsProvider = ({
             // as a single "Shop" breadcrumb item when possible.
             if (
                 finalLinks.length === 0 &&
-                typeof wvcClient.get_shop_url === "function"
+                typeof client.get_shop_url === "function"
             ) {
-                const shopUrl = wvcClient.get_shop_url();
+                const shopUrl = client.get_shop_url();
                 if (shopUrl) {
                     finalLinks = [
                         {

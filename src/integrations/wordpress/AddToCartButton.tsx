@@ -11,6 +11,11 @@ declare global {
 	const wvcClient: any;
 }
 
+const getWvcClient = () => {
+	if (typeof window === 'undefined') return null;
+	return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
+
 export interface AddToCartButtonProps extends React.HTMLAttributes<HTMLDivElement> {
 	productId: number | string;
 	/** When provided without variationId, variable products show a "Choose variant" link to the product page. */
@@ -126,10 +131,11 @@ export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
 		setSuccessMessage(null);
 
 		try {
-			if (wvcClient?.cart?.addToCart) {
+			const client = getWvcClient();
+			if (client?.cart?.addToCart) {
 				const cartProductId =
 					variationId != null ? Number(variationId) : Number(productId);
-				const response = await wvcClient.cart.addToCart({
+				const response = await client.cart.addToCart({
 					id: cartProductId,
 					quantity,
 				});
@@ -142,8 +148,8 @@ export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
 					setError(response?.message || "Failed to add product to cart");
 				}
 			} else {
-				console.error("wvcClient.cart.addToCart is not available");
-				setError("Cart functionality unavailable");
+				console.warn("wvcClient.cart.addToCart is not available");
+				setError("Cart functionality unavailable in this environment");
 			}
 		} catch (err: any) {
 			console.error("Add to cart error:", err);
