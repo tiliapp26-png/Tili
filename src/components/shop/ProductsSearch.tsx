@@ -5,6 +5,8 @@ import * as React from "react";
 import { Input } from "../ui/input";
 import { WP_Query } from "@/integrations/wordpress/wp_query";
 
+declare const wvcClient: any;
+
 interface ProductsSearchProps {
   value: string;
   onChange: (value: string) => void;

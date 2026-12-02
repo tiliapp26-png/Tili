@@ -10,6 +10,11 @@ import React, {
 
 import { cn, decodeHtmlEntities } from "@/lib/utils"
 
+declare const wvcClient: any;
+const getWvcClient = () => {
+  if (typeof window === 'undefined') return null;
+  return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
 
 // Types for menu structure
 interface MenuItem {
@@ -135,7 +140,12 @@ const loadMenuItems = (menuId: string): Promise<MenuItem[]> => {
     if (pending) return pending;
 
     const cacheAtRequest = menuCache;
-    const request = wvcClient
+    const client = getWvcClient();
+    if (!client?.getMenuItems) {
+        return Promise.reject(new Error('WordPress bridge not available'));
+    }
+
+    const request = client
         .getMenuItems({ menuId: parseInt(menuId) })
         .then((data: any[]) => {
             const items: MenuItem[] = data.map(createMenuItem);

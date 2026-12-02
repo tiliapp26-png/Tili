@@ -17,6 +17,10 @@ declare global {
     const wvcClient: any;
 }
 
+const getWvcClient = () => {
+  if (typeof window === 'undefined') return null;
+  return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
 
 type TermQueryParams = Record<string, any>;
 
@@ -282,7 +286,16 @@ const WordPressEcommerceTermsProvider = ({
 
         // Use get_wp_term_query_results
         // taxonomy is already in wp_term_query.query_vars (from getCurrentWPTermQueryParams() or prop)
-        return wvcClient?.get_wp_term_query_results?.(
+        const client = getWvcClient();
+        if (!client?.get_wp_term_query_results) {
+            handleError('WordPress bridge not available');
+            if (generation === fetchGenerationRef.current) {
+                setLoading(false);
+            }
+            return Promise.resolve();
+        }
+
+        return client.get_wp_term_query_results(
             queryToUse.toJSON(),
             {
                 embeds: usedEmbeds,

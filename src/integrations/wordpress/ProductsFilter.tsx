@@ -34,6 +34,11 @@ declare global {
     const wvcClient: any;
 }
 
+const getWvcClient = () => {
+  if (typeof window === 'undefined') return null;
+  return typeof wvcClient !== 'undefined' ? wvcClient : (window as any).wvcClient;
+};
+
 // ─── Template types ─────────────────────────────────────────────────
 
 /**
@@ -928,7 +933,14 @@ export const ProductsFilter: React.FC<ProductsFilterProps> = ({
         // Track this fetch's generation so stale responses are ignored.
         const generation = ++fetchGeneration.current;
 
-        wvcClient
+        const client = getWvcClient();
+        if (!client?.get_product_filters) {
+            setFiltersLoading(false);
+            setFiltersError('WordPress bridge not available');
+            return;
+        }
+
+        client
             .get_product_filters(snapshot)
             .then((res: EcommerceProductsFilter) => {
                 if (generation !== fetchGeneration.current) return;
