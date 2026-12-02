@@ -25,7 +25,6 @@ import {
   useMenu,
   type MenuItem,
 } from "@/integrations/wordpress/WordPressMenuProvider";
-import { WvcLogo } from "@/integrations/wordpress/WvcLogo";
 
 function RecursiveSubmenu({ items }: { items: MenuItem[] }) {
   return (
@@ -253,7 +252,7 @@ export default function Header() {
             className="flex items-center outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg py-1"
             aria-label="דף הבית של טילי"
           >
-            <WvcLogo className="h-12 sm:h-14 w-auto" />
+            <span className="font-serif font-bold text-xl text-primary">Tili</span>
           </Link>
 
           {/* Signature Mehadrin & Jewish Leisure Tag */}
@@ -305,7 +304,7 @@ export default function Header() {
               <DrawerContent className="bg-background text-foreground border-t border-border px-4 pb-8 pt-3 max-h-[85vh]">
                 <DrawerHeader className="text-right border-b border-border/80 pb-4">
                   <div className="flex items-center justify-between">
-                    <WvcLogo className="h-10 w-auto" />
+                    <span className="font-serif font-bold text-lg text-primary">Tili</span>
                     <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-border bg-card text-xs text-primary font-medium">
                       <Sparkles className="size-3 text-secondary" aria-hidden="true" />
                       <span>טיולים, מסעדות ואטרקציות לפי עיר</span>
