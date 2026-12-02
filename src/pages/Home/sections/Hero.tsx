@@ -7,11 +7,21 @@ import { Link } from "@/components/common/Link";
 
 export default function Hero() {
   const quickCategories = [
-    { label: "מסעדות כשרות", icon: Utensils, to: "#directory" },
-    { label: "ילדים ומשפחות", icon: Baby, to: "#directory" },
-    { label: "מבוגרים וזוגות", icon: Users, to: "#directory" },
-    { label: "טיולי טבע", icon: Mountain, to: "#directory" },
+    { label: "מסעדות כשרות", icon: Utensils, category: "restaurants" },
+    { label: "ילדים ומשפחות", icon: Baby, category: "family" },
+    { label: "מבוגרים וזוגות", icon: Users, category: "adults" },
+    { label: "טיולי טבע", icon: Mountain, category: "nature" },
   ];
+
+  const handleCategoryClick = (category: string) => {
+    // Store the selected category in sessionStorage for the PlacesDirectory to pick up
+    sessionStorage.setItem("tili_selected_category", category);
+    // Smooth scroll to directory
+    const el = document.getElementById("ספריית-מקומות");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <section
@@ -49,26 +59,28 @@ export default function Hero() {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-200 fill-mode-forwards">
               <Button
-                asChild
+                onClick={() => {
+                  const el = document.getElementById("ספריית-מקומות");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
                 size="lg"
                 className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-7 h-12 text-base font-medium shadow-sm transition-transform active:scale-[0.98]"
               >
-                <Link to="#directory">
-                  <Compass className="size-5 ml-1.5" aria-hidden="true" />
-                  גלו מקומות בסביבה
-                </Link>
+                <Compass className="size-5 ml-1.5" aria-hidden="true" />
+                גלו מקומות בסביבה
               </Button>
 
               <Button
-                asChild
+                onClick={() => {
+                  const el = document.getElementById("קופונים-חמים");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
                 variant="outline"
                 size="lg"
                 className="rounded-full border-border bg-card/80 hover:bg-card text-foreground px-6 h-12 text-base font-medium shadow-2xs hover:border-primary/40 transition-all active:scale-[0.98]"
               >
-                <Link to="#coupons">
-                  <Sparkles className="size-4 ml-1.5 text-secondary" aria-hidden="true" />
-                  לקופוני השבוע
-                </Link>
+                <Sparkles className="size-4 ml-1.5 text-secondary" aria-hidden="true" />
+                לקופוני השבוע
               </Button>
             </div>
 
@@ -84,15 +96,16 @@ export default function Hero() {
                 {quickCategories.map((item, i) => {
                   const Icon = item.icon;
                   return (
-                    <Link
+                    <button
                       key={item.label}
                       data-index={i}
-                      to={item.to}
+                      type="button"
+                      onClick={() => handleCategoryClick(item.category)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground bg-card hover:text-primary rounded-full border border-border hover:border-primary shadow-2xs transition-all hover:-translate-y-0.5"
                     >
                       <Icon className="size-3.5 text-primary shrink-0" aria-hidden="true" />
                       <span>{item.label}</span>
-                    </Link>
+                    </button>
                   );
                 })}
               </div>

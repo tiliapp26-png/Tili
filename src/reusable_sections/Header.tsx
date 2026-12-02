@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { Link } from "@/components/common/Link";
 import { Menu, PlusCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuthMenuButton } from "@/components/auth/AuthMenuButton";
+import { BusinessSignupModal } from "@/components/modals/BusinessSignupModal";
 import {
   Drawer,
   DrawerClose,
@@ -171,6 +173,7 @@ function MobileMenuConsumer({ onClose }: { onClose: () => void }) {
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [businessModalOpen, setBusinessModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -273,19 +276,19 @@ export default function Header() {
           </MenuProvider>
         </div>
 
-        {/* Left Flank: Gold Merchant Button & Mobile Drawer Trigger */}
+        {/* Left Flank: Auth Menu, Merchant Button & Mobile Drawer Trigger */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <AuthMenuButton />
+
           <Button
-            asChild
+            onClick={() => setBusinessModalOpen(true)}
             variant="secondary"
             className="rounded-full font-medium px-3.5 sm:px-6 py-2 shadow-xs transition-colors hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary min-h-9 pointer-coarse:min-h-11"
           >
-            <Link to="#merchants" className="flex items-center gap-1.5">
-              <PlusCircle className="size-4 shrink-0 text-secondary-foreground" aria-hidden="true" />
-              <span className="text-xs sm:text-sm font-semibold text-secondary-foreground">
-                פרסם את העסק שלך
-              </span>
-            </Link>
+            <PlusCircle className="size-4 shrink-0 text-secondary-foreground" aria-hidden="true" />
+            <span className="text-xs sm:text-sm font-semibold text-secondary-foreground">
+              פרסם את העסק שלך
+            </span>
           </Button>
 
           {/* Mobile Drawer Navigation */}
@@ -321,18 +324,15 @@ export default function Header() {
 
                 <div className="pt-2 border-t border-border/80 flex flex-col gap-2">
                   <Button
-                    asChild
+                    onClick={() => {
+                      setBusinessModalOpen(true);
+                      setMobileOpen(false);
+                    }}
                     variant="secondary"
                     className="w-full rounded-full py-2.5 text-sm font-bold text-secondary-foreground"
                   >
-                    <Link
-                      to="#merchants"
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-center gap-2"
-                    >
-                      <PlusCircle className="size-4 shrink-0" aria-hidden="true" />
-                      <span>פרסם את העסק שלך</span>
-                    </Link>
+                    <PlusCircle className="size-4 shrink-0" aria-hidden="true" />
+                    <span>פרסם את העסק שלך</span>
                   </Button>
                 </div>
               </DrawerContent>
@@ -340,6 +340,9 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {/* Business Signup Modal */}
+      <BusinessSignupModal open={businessModalOpen} onOpenChange={setBusinessModalOpen} />
     </section>
   );
 }

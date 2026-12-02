@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AuthProvider } from "@/lib/auth/authContext";
 import HomePage from "./pages/Home/Home"
 import SearchTemplatePage from "./templates/SearchTemplate/SearchTemplate"
 import NotFoundTemplatePage from "./templates/NotFoundTemplate/NotFoundTemplate"
@@ -23,11 +24,13 @@ function AppRoutes() {
 
 function App() {
     return (
-        <Router>
-            <div className="app">
-                <AppRoutes />
-            </div>
-        </Router>
+        <AuthProvider>
+            <Router>
+                <div className="app">
+                    <AppRoutes />
+                </div>
+            </Router>
+        </AuthProvider>
     );
 }
 

@@ -322,6 +322,15 @@ export default function PlacesDirectory() {
 
   const accessibilityInputId = useId();
 
+  // Check sessionStorage for pre-selected category from Hero quick filters
+  useEffect(() => {
+    const selectedCategory = sessionStorage.getItem("tili_selected_category");
+    if (selectedCategory) {
+      setActiveCategory(selectedCategory);
+      sessionStorage.removeItem("tili_selected_category");
+    }
+  }, []);
+
   const handleRating = (id: string, newRate: number) => {
     setRatings((prev) => ({ ...prev, [id]: newRate }));
   };
