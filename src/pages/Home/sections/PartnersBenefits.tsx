@@ -151,7 +151,13 @@ export default function PartnersBenefits() {
                   objectFit="cover"
                   fallbackColor="primary"
                   sizes={BUSINESS_OWNER_IMAGE.sizes}
+                  // Performance: Low priority (below-fold)
                   loading="lazy"
+                  fetchPriority="low"
+                  decoding="async"
+                  width={800}
+                  height={1000}
+                  aspectRatio="4/5"
                 />
               </div>
             </div>

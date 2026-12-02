@@ -128,7 +128,14 @@ export default function Hero() {
                   objectFit="cover"
                   fallbackColor="primary"
                   sizes={HERO_BACKGROUND_IMAGE.sizes}
+                  // Performance: High priority for hero (above-fold)
+                  priority={true}
+                  fetchPriority="high"
                   loading="eager"
+                  decoding="async"
+                  width={1920}
+                  height={1080}
+                  aspectRatio="16/9"
                 />
               </div>
 

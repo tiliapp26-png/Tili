@@ -33,7 +33,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
+import { ImageWithFallback, useImagePreloader, useLazyImageLoad } from "@/components/ui/ImageWithFallback";
 import { PLACES_IMAGES } from "@/lib/images/imageConfig";
 
 interface PlaceItem {
@@ -323,9 +323,10 @@ export default function PlacesDirectory() {
   );
 
   const accessibilityInputId = useId();
+  const directorySectionRef = useRef<HTMLDivElement>(null);
 
-  // Preload all place images
-  useImagePreloader(PLACES_DATA.map((place) => place.image.src));
+  // Preload all place images but use lazy loading for below-fold gallery
+  useLazyImageLoad(directorySectionRef, PLACES_DATA.map((place) => place.image.src));
 
   // Check sessionStorage for pre-selected category from Hero quick filters
   useEffect(() => {
@@ -358,6 +359,7 @@ export default function PlacesDirectory() {
       id="ספריית-מקומות"
       data-nav="light"
       dir="rtl"
+      ref={directorySectionRef}
       className="relative bg-background text-foreground py-16 md:py-20 overflow-x-clip"
     >
       <div className="max-w-[960px] mx-auto px-4 sm:px-6">
@@ -517,7 +519,13 @@ export default function PlacesDirectory() {
                       objectFit="cover"
                       fallbackColor="primary"
                       sizes={place.image.sizes}
+                      // Performance: Low priority for gallery (below-fold)
                       loading="lazy"
+                      fetchPriority="low"
+                      decoding="async"
+                      width={800}
+                      height={500}
+                      aspectRatio="16/10"
                     />
                   </AspectRatio>
 

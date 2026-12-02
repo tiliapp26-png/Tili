@@ -21,7 +21,7 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // Preload carousel images
+  // Preload carousel images with high priority (above-fold)
   useImagePreloader(SHOWCASE_IMAGES.map((img) => img.src));
 
   // Check for Supabase configuration on mount
@@ -115,6 +115,13 @@ export default function LoginPage() {
                   className="h-full w-full"
                   objectFit="cover"
                   fallbackColor="primary"
+                  // Performance: High priority for carousel on login (above-fold)
+                  priority={true}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  width={1920}
+                  height={1200}
                 />
               </div>
             ))}

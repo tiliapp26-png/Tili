@@ -21,6 +21,15 @@ interface ImageWithFallbackProps {
   sizes?: string;
   loading?: "lazy" | "eager";
   decoding?: "async" | "sync";
+  // Performance optimization props
+  fetchPriority?: "high" | "low" | "auto";
+  priority?: boolean;
+  width?: number;
+  height?: number;
+  aspectRatio?: string;
+  placeholderSrc?: string;
+  placeholderColor?: string;
+  onLoadingComplete?: () => void;
 }
 
 export function ImageWithFallback({
@@ -35,21 +44,37 @@ export function ImageWithFallback({
   sizes,
   loading = "lazy",
   decoding = "async",
+  fetchPriority = "auto",
+  priority = false,
+  width,
+  height,
+  aspectRatio,
+  placeholderSrc,
+  placeholderColor,
+  onLoadingComplete,
 }: ImageWithFallbackProps) {
   const [imageState, setImageState] = useState<"loading" | "loaded" | "error">(
     "loading"
   );
   const [imageSrc, setImageSrc] = useState(src);
+  const [showPlaceholder, setShowPlaceholder] = useState(!!placeholderSrc);
+
+  // Auto-set loading priority
+  const finalLoading = priority ? "eager" : loading;
+  const finalFetchPriority = priority ? "high" : fetchPriority;
 
   // Reset state when src changes
   useEffect(() => {
     setImageState("loading");
     setImageSrc(src);
-  }, [src]);
+    setShowPlaceholder(!!placeholderSrc);
+  }, [src, placeholderSrc]);
 
   const handleLoad = () => {
     setImageState("loaded");
+    setShowPlaceholder(false);
     onLoad?.();
+    onLoadingComplete?.();
   };
 
   const handleError = () => {
@@ -65,21 +90,76 @@ export function ImageWithFallback({
         ? FALLBACK_COLORS.secondary
         : FALLBACK_COLORS.background;
 
+  // Build style object for explicit dimensions
+  const imgStyle: React.CSSProperties = {
+    objectFit,
+    objectPosition,
+    ...(width && { width }),
+    ...(height && { height }),
+  };
+
   // If image loaded successfully, show it
-  if (imageState === "loaded") {
+  if (imageState === "loaded" && !showPlaceholder) {
     return (
       <img
         src={imageSrc}
         alt={alt}
         className={className}
-        style={{
-          objectFit,
-          objectPosition,
-        }}
+        style={imgStyle}
         sizes={sizes}
-        loading={loading}
+        loading={finalLoading}
         decoding={decoding}
+        fetchPriority={finalFetchPriority}
+        width={width}
+        height={height}
       />
+    );
+  }
+
+  // Show placeholder while loading
+  if (showPlaceholder && placeholderSrc) {
+    return (
+      <div className={className} style={{ position: "relative" }}>
+        {/* Placeholder image */}
+        <img
+          src={placeholderSrc}
+          alt=""
+          aria-hidden="true"
+          className={className}
+          style={{
+            ...imgStyle,
+            filter: "blur(10px)",
+            position: "absolute",
+            inset: 0,
+          }}
+          decoding="async"
+        />
+
+        {/* Hidden main image to handle loading */}
+        <img
+          src={imageSrc}
+          alt={alt}
+          onLoad={handleLoad}
+          onError={handleError}
+          style={{ display: "none" }}
+          loading={finalLoading}
+          decoding={decoding}
+          fetchPriority={finalFetchPriority}
+        />
+
+        {/* Fallback gradient + content */}
+        <div
+          className={className}
+          style={{
+            backgroundColor: placeholderColor || fallbackBgColor,
+            backgroundImage: `linear-gradient(135deg, ${placeholderColor || fallbackBgColor}, hsl(0 0% 100% / 0.1))`,
+            position: "absolute",
+            inset: 0,
+          }}
+          role="img"
+          aria-label={`תמונה: ${alt} (טוענת...)`}
+        />
+      </div>
     );
   }
 
@@ -90,6 +170,7 @@ export function ImageWithFallback({
       style={{
         backgroundColor: fallbackBgColor,
         backgroundImage: `linear-gradient(135deg, ${fallbackBgColor}, hsl(0 0% 100% / 0.1))`,
+        ...(aspectRatio && { aspectRatio }),
       }}
       role="img"
       aria-label={`תמונה: ${alt} (טוענת...)`}
@@ -101,8 +182,9 @@ export function ImageWithFallback({
         onLoad={handleLoad}
         onError={handleError}
         style={{ display: "none" }}
-        loading={loading}
+        loading={finalLoading}
         decoding={decoding}
+        fetchPriority={finalFetchPriority}
       />
 
       {/* Loading skeleton or placeholder content */}
@@ -156,4 +238,61 @@ export function useImagePreloader(urls: string[]) {
       // Silently handle errors - images will fallback if needed
     });
   }, [urls]);
+}
+
+/**
+ * Smart Preloading Hook
+ * Load images only if they're likely to be needed
+ */
+export function useSmartImagePreload(
+  urls: string[],
+  options?: { priority?: "high" | "low"; delay?: number }
+) {
+  useEffect(() => {
+    const { priority = "low", delay = 0 } = options || {};
+
+    const timer = setTimeout(() => {
+      if (priority === "high") {
+        // High priority: start immediately
+        preloadImages(urls);
+      } else {
+        // Low priority: use requestIdleCallback if available
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(() => preloadImages(urls));
+        } else {
+          // Fallback for browsers without requestIdleCallback
+          setTimeout(() => preloadImages(urls), 1000);
+        }
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [urls, options]);
+}
+
+/**
+ * Lazy Load Hook Using Intersection Observer
+ * Only preload images when they're about to enter viewport
+ */
+export function useLazyImageLoad(ref: React.RefObject<HTMLElement>, urls: string[]) {
+  useEffect(() => {
+    if (!ref.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // User is about to scroll to this section
+            preloadImages(urls);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "100px" } // Start loading 100px before entering viewport
+    );
+
+    observer.observe(ref.current);
+
+    return () => observer.disconnect();
+  }, [ref, urls]);
 }

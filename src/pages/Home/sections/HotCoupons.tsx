@@ -29,7 +29,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
+import { ImageWithFallback, useImagePreloader, useSmartImagePreload } from "@/components/ui/ImageWithFallback";
 import { COUPONS_IMAGES } from "@/lib/images/imageConfig";
 
 interface CouponItem {
@@ -179,8 +179,16 @@ export default function HotCoupons() {
   const [selectedCoupon, setSelectedCoupon] = useState<CouponItem | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
 
-  // Preload all coupon images
-  useImagePreloader(couponsData.map((coupon) => coupon.image.src));
+  // Performance: Only preload first 2 coupons (visible in carousel)
+  // Load rest with low priority (idle time)
+  const visibleCoupons = couponsData.slice(0, 2);
+  const restCoupons = couponsData.slice(2);
+
+  useImagePreloader(visibleCoupons.map((coupon) => coupon.image.src));
+  useSmartImagePreload(restCoupons.map((coupon) => coupon.image.src), {
+    priority: "low",
+    delay: 2000,
+  });
 
   const bannerItem: CouponItem = {
     id: "coupon-featured-deal",
@@ -248,7 +256,12 @@ export default function HotCoupons() {
                 objectFit="cover"
                 fallbackColor="primary"
                 sizes={bannerItem.image.sizes}
+                // Performance: Moderate priority (above-fold banner)
+                fetchPriority="auto"
                 loading="lazy"
+                decoding="async"
+                width={1000}
+                height={400}
               />
               <div className="absolute top-4 right-4">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground shadow-sm">
@@ -339,7 +352,13 @@ export default function HotCoupons() {
                       objectFit="cover"
                       fallbackColor="primary"
                       sizes={item.image.sizes}
+                      // Performance: Low priority for carousel items
                       loading="lazy"
+                      fetchPriority="low"
+                      decoding="async"
+                      width={400}
+                      height={320}
+                      aspectRatio="16/10"
                     />
                     {/* Gold Ribbon discount tag pinned to top right */}
                     <div className="absolute top-3 right-3 z-10">
