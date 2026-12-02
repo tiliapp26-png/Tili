@@ -7,38 +7,40 @@
 
 /**
  * Login Page Carousel Images
- * 3 rotating showcase images - topic-driven, lifestyle editorial
- * No food/dining imagery; focused on planning, discovery, and value
+ * 3 rotating showcase images - calm, trustworthy, modest visual identity
+ * Warm lighting, authentic moments, meaningful context
+ * No food/dining imagery; focused on planning, connection, and value
  */
 export const LOGIN_CAROUSEL_IMAGES = [
   {
     src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1200&fit=crop&q=85",
     headline: "תכננו את היום שלכם בחכמה",
     caption: "משפחות בוחרות אתרים מהימנים עם Tili",
-    alt: "אישה צעירה יושבת ליד שולחן עבודה בתאורה חמה, כותבת בפנקס תכנון ודורשת את הערכים הדתיים שלה",
+    alt: "אישה צעירה מוצנעת יושבת בעבודה מסודרת בתאורה חמה, מתמקדת בתכנון משפחתי בתודעה וקלילות",
   },
   {
     src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&h=1200&fit=crop&q=85",
     headline: "בילוי משפחתי מעניין וכשר",
     caption: "גלו פעילויות ואטרקציות שמתאימות לערכים שלכם",
-    alt: "משפחה בביתם יושבת בחגיגיות וביאחדות, תוך בחינת אפשרויות בילוי וטיול",
+    alt: "משפחה מוצנעת של דורות שונים בחיבור אמיתי וחם, בתאורה עדינה וטבעית המשדרת ביטחון",
   },
   {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1200&fit=crop&q=85",
+    src: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1920&h=1200&fit=crop&q=85",
     headline: "חסכנו ונהנו עם קופונים בלעדיים",
     caption: "הנחות מיוחדות וטובות ממש בשבילכם",
-    alt: "ידיים מוצנעות מארגנות קופונים ותכניות בחכמה על שולחן עבודה מסודר",
+    alt: "אדם מוצנע מסקרן אתר משומר ומתוכנן בתלווי אור חם, המשדר ניהול מהימן וערך משפחתי",
   },
 ];
 
 /**
  * Hero Section Background Image
- * Editorial community composition showing warm, authentic discovery experience
- * Modestly dressed, diverse group in meaningful conversation/planning
+ * Calm, trustworthy anchor showing warm, authentic community connection
+ * Modestly dressed, diverse group in meaningful conversation/collaboration
+ * Warm lighting, organized, purpose-driven aesthetic
  */
 export const HERO_BACKGROUND_IMAGE = {
-  src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&h=1080&fit=crop&q=85",
-  alt: "קבוצה מגוונת של אנשים מוצנעים בשיחה חמה ותכנון משותף בחלל מודרני וידידותי",
+  src: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&h=1080&fit=crop&q=85",
+  alt: "קבוצה מגוונת של אנשים מוצנעים בחיבור מהימן בחלל מודרני וחום, שמשדרת שיתוף פעולה וביטחון",
   sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
 };
 
