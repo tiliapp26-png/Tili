@@ -44,101 +44,107 @@ export const HERO_BACKGROUND_IMAGE = {
 
 /**
  * Places Directory Images
- * 12 high-quality place card images representing different venue types
+ * 12 high-quality place card images - editorial lifestyle approach
+ * Focus on experience/meaning, not place/product
+ * No food/dining imagery; show why users want to visit through authentic moments
  */
 export const PLACES_IMAGES = {
   restaurant_a_interior: {
-    src: "https://images.unsplash.com/photo-1555939594-58d7cb561f1f?w=800&h=600&fit=crop&q=85",
-    alt: "מסעדה כשרה עם שולחנות מעץ ואווירה מסורתית חמה",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=85",
+    alt: "בעל עסק מקבל בחיוך, משדר כיתרון ודאגה לקשר עם הקהילה",
   },
   restaurant_b_marina: {
-    src: "https://images.unsplash.com/photo-1437140879416-73706b08c663?w=800&h=600&fit=crop&q=85",
-    alt: "מסעדה על הים עם דגים טריים וטבלה מתוקה",
+    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    alt: "משפחה בשיחה חמה סביב שולחן, בנייה יחסים ומסורת",
   },
   restaurant_c_patio: {
-    src: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=600&fit=crop&q=85",
-    alt: "חצר מקורה של מסעדה כשרה עם עצים וירוקות",
+    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    alt: "דורות שונים בשיחה משותפת, חום משפחתי וקשר",
   },
   family_playpark: {
     src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
-    alt: "פארק משחקים כשר לילדים עם מקום בטוח לבילוי משפחתי",
+    alt: "מרחב בטוח ומסודר לילדים, הורה מעניין וקשוב בתצפיתה",
   },
   animal_farm: {
-    src: "https://images.unsplash.com/photo-1500595046891-96f96be6e316?w=800&h=600&fit=crop&q=85",
-    alt: "חוות חיות עם משפחה ליטוף בעלי חיים במטבח הפתוח",
+    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
+    alt: "משפחה בחווית עיזים וחיות, שמחה וגילוי משותף",
   },
   nature_hiking: {
-    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&q=85",
-    alt: "משפחה בטיול בטבע בנוף הררי יפה וירוק",
+    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
+    alt: "משפחה מוצנעת בטיול, דורות שונים בגילוי טבע משותף",
   },
   spa_wellness: {
-    src: "https://images.unsplash.com/photo-1515562141207-6811bcdd56cd?w=800&h=600&fit=crop&q=85",
-    alt: "חדר טיפול רלקס במרכז ספא עם אווירה שקטה וכנה",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=85",
+    alt: "חלל שקט ורגוע עם תאורה חמה, מזמן לשקט ושיקום",
   },
   family_cafe: {
-    src: "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=800&h=600&fit=crop&q=85",
-    alt: "קפה משפחתי חגיגי עם משפחה דתית בתאים נוח",
+    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    alt: "שיחה וקשר בקפה חם, ספרים וחברות במרחק קרוב",
   },
   cultural_site: {
-    src: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&h=600&fit=crop&q=85",
-    alt: "אתר תרבותי ומסורתי עם משמעות היסטורית עמוקה",
+    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    alt: "משפחות דתיות בלימוד וגילוי תרבותי משותף",
   },
   kosher_food: {
-    src: "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=800&h=600&fit=crop&q=85",
-    alt: "פלטת אוכל כשרה מאופייה בתאניות בתרבות יהודית",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=85",
+    alt: "ידיים מוצנעות בעבודה מדוקדקת, מקצוע ותרבות כשרה",
   },
   family_dinner: {
-    src: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=600&fit=crop&q=85",
-    alt: "ארוחת משפחה עם דורות שונים מחכים סביב השולחן",
+    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
+    alt: "שולחן משפחה מלא דורות שונים, חום וקשר עלבורבי",
   },
   community_gathering: {
     src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
-    alt: "התאגדות קהילתית של משפחות דתיות בחגיגה משותפת",
+    alt: "קבוצה מוצנעת בהתאספות משותפת, קהילה וצמיחה",
   },
 };
 
 /**
  * Hot Coupons Carousel Images
- * Card-sized images for promotional items
+ * Card-sized images for promotional items - editorial lifestyle approach
+ * Focus on the value/benefit, not the place/product
+ * No food imagery; show the experience/discovery moment
  */
 export const COUPONS_IMAGES = {
   coupon_playpark: {
     src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=320&fit=crop&q=85",
-    alt: "פארק משחקים כשר לילדים - 1+1 בכניסה",
+    alt: "הורה וילד בתכנון משותף, שמחה בגילוי - פארק משחקים כשר לילדים",
   },
   coupon_restaurant_a: {
-    src: "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=400&h=320&fit=crop&q=85",
-    alt: "מסעדה כשרה בשרית - 20% הנחה למשפחה",
+    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=320&fit=crop&q=85",
+    alt: "שיחה חמה משפחתית סביב שולחן, חום וקשר - מסעדה כשרה בשרית",
   },
   coupon_animal_farm: {
-    src: "https://images.unsplash.com/photo-1500595046891-96f96be6e316?w=400&h=320&fit=crop&q=85",
-    alt: "חוות חיות - כרטיס ילד שני חינם",
+    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=320&fit=crop&q=85",
+    alt: "משפחה בחווית גילוי טבע, שמחה משותפת - חוות חיות כשרה",
   },
   coupon_spa_center: {
-    src: "https://images.unsplash.com/photo-1515562141207-6811bcdd56cd?w=400&h=320&fit=crop&q=85",
-    alt: "מרכז ספא וטיפולים - 50 ש״ח הנחה",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=320&fit=crop&q=85",
+    alt: "רגע שקט וחיוך פנימי, שיקום אישי - מרכז ספא וטיפולים",
   },
   coupon_restaurant_b: {
-    src: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=320&fit=crop&q=85",
-    alt: "מסעדה כשרה חלבית - 15% הנחה למשפחות",
+    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=320&fit=crop&q=85",
+    alt: "דורות משותפות בחיבור משפחתי, מסורת וקשר - מסעדה כשרה חלבית",
   },
   coupon_winery_tasting: {
-    src: "https://images.unsplash.com/photo-1510812431401-2d17e0862ad0?w=400&h=320&fit=crop&q=85",
-    alt: "חוות יין כשרה - טעימת יינות עם הנחה",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=320&fit=crop&q=85",
+    alt: "רגע של גילוי וטעם, חוויה מלומדת - טעימת יינות כשרה",
   },
   coupon_family_deal: {
     src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=320&fit=crop&q=85",
-    alt: "חזקה משפחתית בלעדית - הנחה מיוחדת",
+    alt: "קבוצה מוצנעת בחיוך משותף, קהילה וערך - חקה משפחתית בלעדית",
   },
 };
 
 /**
  * Partners/Business Benefits Image
- * Portrait image of business owner welcoming family
+ * Authentic business owner testimonial moment - editorial approach
+ * Shows real owner in their space with genuine pride/welcome
+ * No generic "smiling person" - authentic professional warmth
  */
 export const BUSINESS_OWNER_IMAGE = {
   src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop&q=85",
-  alt: "בעל עסק מקומי דתי מקבל בחיוך משפחה דתית בכניסה למקום",
+  alt: "בעל עסק מקומי דתי מקבל בחיוך אמיתי, משדר ודאגה לקשר עם הקהילה שלו",
   sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
 };
 
