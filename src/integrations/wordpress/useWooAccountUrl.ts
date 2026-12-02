@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { fetchWooUrls } from "@/integrations/wordpress/cartUtils";
+import { fetchWooUrls } from "./cartUtils";
 
 /** Resolved My Account URL; defaults to /my-account until fetchWooUrls completes. */
 export function useWooAccountUrl(): string {

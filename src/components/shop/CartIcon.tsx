@@ -1,3 +1,4 @@
+"use client";
 
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
@@ -6,9 +7,9 @@ import {
   ShoppingCart,
   type LucideIcon,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Link } from "@/components/common/Link";
-import { Button } from "@/components/ui/button";
+import { cn } from "../../lib/utils";
+import { Link } from "../common/Link";
+import { Button } from "../ui/button";
 import {
   Sheet,
   SheetContent,
@@ -16,12 +17,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
+} from "../ui/sheet";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "../ui/popover";
 import {
   type CartItemCountDisplay,
   type CartItemView,
@@ -30,7 +31,7 @@ import {
   fetchWooUrls,
   fetchCartView,
   shouldShowCartItemCount,
-} from "@/integrations/wordpress/cartUtils";
+} from "../../integrations/wordpress/cartUtils";
 
 declare global {
   interface Window {

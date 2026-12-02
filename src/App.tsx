@@ -4,13 +4,10 @@ import HomePage from './pages/Home/Home';
 import NotFoundTemplatePage from './templates/NotFoundTemplate/NotFoundTemplate';
 import SearchTemplatePage from './templates/SearchTemplate/SearchTemplate';
 import SinglePostTemplatePage from './templates/SinglePostTemplate/SinglePostTemplate';
-import { WordPressTemplateBuilder } from './pages/WordPressTemplateBuilder';
-import { ModernLandingPage } from './components/ModernLandingPage';
-import Test from './pages/Test/Test';
 
 function AppRoutes() {
   const location = useLocation();
-  const owned = new Set(["404", "home", "homepage", "post", "search", "wordpress-templates", "landing", "test"]);
+  const owned = new Set(["404", "home", "homepage", "post", "search"]);
   const segment = (location.pathname.split('/')[1] || '').toLowerCase();
   return (
     <Routes key={owned.has(segment) ? segment : '/'}>
@@ -20,16 +17,13 @@ function AppRoutes() {
       <Route path="/search/:query" element={<SearchTemplatePage />} />
       <Route path="/post/post/:post_id" element={<SinglePostTemplatePage />} />
       <Route path="/home" element={<HomePage />} />
-      <Route path="/wordpress-templates" element={<WordPressTemplateBuilder />} />
-      <Route path="/landing" element={<ModernLandingPage />} />
-      <Route path="/test" element={<Test />} />
     </Routes>
   );
 }
 
 function App() {
   return (
-    <Router basename="/Tili">
+    <Router>
       <AppRoutes />
     </Router>
   );

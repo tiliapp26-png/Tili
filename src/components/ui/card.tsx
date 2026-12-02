@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cn } from "../../lib/utils"
 
 function hasImg(node: React.ReactNode): boolean {
   if (node == null || node === false) return false

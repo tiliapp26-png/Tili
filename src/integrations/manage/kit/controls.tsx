@@ -7,7 +7,7 @@ import { t } from "../i18n";
 import { Check, Copy as CopyIcon, Eye, EyeOff, Loader2 } from "lucide-react";
 import { forwardRef, useId, useState } from "react";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "../../../lib/utils";
 import { buttonVariants } from "./ui/button";
 import { Input as ShadInput } from "./ui/input";
 import { Switch } from "./ui/switch";

@@ -1,53 +1,112 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { MapPin } from "lucide-react";
+import { Link } from "../components/common/Link";
+import { Separator } from "../components/ui/separator";
+import { MenuProvider, useMenu } from "../integrations/wordpress/WordPressMenuProvider";
+import { WvcLogo } from "../integrations/wordpress/WvcLogo";
+
+interface NavItem {
+  id: string;
+  label: string;
+  href?: string;
+  children?: NavItem[];
+}
+
+const fallbackNavItems: NavItem[] = [
+  { id: "places", label: "מקומות", href: "#places" },
+  { id: "rate", label: "דירוג האתר", href: "#rate" },
+  { id: "feedback", label: "משוב", href: "#feedback" },
+];
+
+function FooterNavConsumer() {
+  const { menuItems, loading } = useMenu();
+
+  const itemsToRender: NavItem[] =
+    !loading && menuItems && menuItems.length > 0 ? (menuItems as NavItem[]) : fallbackNavItems;
+
+  const renderRecursive = (items: NavItem[], level = 0): React.ReactNode => (
+    <ul
+      role="list"
+      className={
+        level === 0
+          ? "flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-start"
+          : "mt-1 flex flex-col gap-1 pr-3"
+      }
+    >
+      {items.map((item, index) => {
+        const hasChildren = Boolean(item.children && item.children.length > 0);
+        return (
+          <li key={item.id} data-index={index} className="inline-flex flex-col">
+            <Link
+              to={item.href || "#"}
+              className="text-sm font-medium text-muted-foreground transition-all duration-180 hover:text-foreground hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+            >
+              {item.label}
+            </Link>
+            {hasChildren && renderRecursive(item.children!, level + 1)}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <nav aria-label="ניווט תחתון" className="flex items-center">
+      {renderRecursive(itemsToRender)}
+    </nav>
+  );
+}
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-card border-t border-border mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground mb-4">טילי</h3>
-            <p className="text-sm text-muted-foreground">
-              פלטפורמה מקיפה לתכנון טיולים, מסעדות ואטרקציות בישראל
+    <footer
+      id="footer"
+      data-nav="light"
+      dir="rtl"
+      className="relative w-full bg-background text-foreground border-t border-border overflow-x-clip"
+    >
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-8 md:py-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          {/* Brand & tagline */}
+          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-right">
+            <div className="flex items-center gap-2">
+              <Link
+                to="/"
+                className="inline-flex items-center rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Tili דף הבית"
+              >
+                <WvcLogo kind="full" className="h-12 w-auto" />
+              </Link>
+              <span className="inline-flex items-center text-primary" aria-hidden="true">
+                <MapPin className="size-4 shrink-0 text-primary" />
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground font-normal">
+              טיולים, מסעדות ואטרקציות לפי עיר
             </p>
           </div>
-          
-          <div>
-            <h4 className="text-sm font-semibold text-foreground mb-4">ניווט</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/Tili/" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  בית
-                </Link>
-              </li>
-              <li>
-                <Link to="/Tili/search/all" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  חיפוש
-                </Link>
-              </li>
-              <li>
-                <a href="#about" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  עלינו
-                </a>
-              </li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-sm font-semibold text-foreground mb-4">צור קשר</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>📧 info@tili.co.il</li>
-              <li>📱 +972-50-123-4567</li>
-              <li>📍 תל אביב, ישראל</li>
-            </ul>
+
+          {/* Section links */}
+          <div className="flex justify-center md:justify-end">
+            <MenuProvider menu_id="17" className="w-full md:w-auto">
+              <FooterNavConsumer />
+            </MenuProvider>
           </div>
         </div>
-        
-        <div className="border-t border-border pt-8">
-          <p className="text-center text-xs text-muted-foreground">
-            © 2026 טילי - כל הזכויות שמורות | <a href="#privacy" className="hover:text-primary transition-colors">מדיניות פרטיות</a> | <a href="#terms" className="hover:text-primary transition-colors">תנאי שימוש</a>
+
+        <Separator className="my-6 bg-border" />
+
+        {/* Legal & copyright */}
+        <div className="flex flex-col items-center justify-between gap-3 text-center text-xs text-muted-foreground sm:flex-row sm:text-right">
+          <p>
+            © {currentYear} Tili. כל הזכויות שמורות. מדריך טיולים נגיש למשפחות וזוגות.
           </p>
+          <div className="flex items-center gap-1.5 text-muted-foreground/80">
+            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+            <span>תוכן ומידע מקומי בישראל</span>
+          </div>
         </div>
       </div>
     </footer>

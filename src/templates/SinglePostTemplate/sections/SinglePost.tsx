@@ -1,154 +1,297 @@
+"use client";
+
 import React from "react";
-import { useParams, Link } from "react-router-dom";
+import {
+  Calendar,
+  Clock,
+  MapPin,
+  Share2,
+  Bookmark,
+  ChevronRight,
+  User,
+} from "lucide-react";
+import { Link } from "../../../components/common/Link";
+import { Button } from "../../../components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
+import { Separator } from "../../../components/ui/separator";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "../../../components/ui/breadcrumb";
+import {
+  PostsProvider,
+  usePosts,
+} from "../../../integrations/wordpress/WordPressPostsProvider";
+import { WP_Query } from "../../../integrations/wordpress/wp_query";
 
-export default function SinglePost() {
-  const { post_id } = useParams();
+declare const wvcClient: {
+  getCurrentWPQueryParams: () => Record<string, unknown>;
+};
 
-  const mockPosts: Record<string, any> = {
-    "1": { 
-      title: "פיצה דל מונדו", 
-      city: "תל אביב", 
-      category: "מסעדות", 
-      rating: 4.5, 
-      description: "מסעדת פיצה איטלקית מדהימה בלב תל אביב, עם אווירה חמה וודוד.",
-      phone: "03-123456",
-      hours: "10:00 - 22:00",
-      price: "₪₪₪"
-    },
-    "2": { 
-      title: "אנטריקוט", 
-      city: "תל אביב", 
-      category: "מסעדות", 
-      rating: 4.8, 
-      description: "מסעדת בשרים עם אווירה יוקרתית וסגנון אירופאי קלאסי.",
-      phone: "03-654321",
-      hours: "12:00 - 23:30",
-      price: "₪₪₪₪"
-    },
-    "3": { 
-      title: "סן סיטי", 
-      city: "ירושלים", 
-      category: "אטרקציות", 
-      rating: 4.2, 
-      description: "פארק קניות ובידור למשפחות עם קולנוע וטיילת.",
-      phone: "02-555666",
-      hours: "10:00 - 22:00",
-      price: "₪₪"
-    },
-    "4": { 
-      title: "טיול בנחל קדרון", 
-      city: "ירושלים", 
-      category: "טבע", 
-      rating: 4.6, 
-      description: "טיול קנוניה משומר בנחל קדרון עם נופים יוקרתיים ומים קרים.",
-      phone: "02-888999",
-      hours: "08:00 - 17:00",
-      price: "₪₪"
-    },
-  };
+function SinglePostContent() {
+  const { posts, loading, error, refetch } = usePosts();
 
-  const post = mockPosts[post_id || ""] || {
-    title: "פוסט לא נמצא",
-    city: "לא ידוע",
-    category: "לא ידוע",
-    rating: 0,
-    description: "הפוסט שחיפשת לא קיים בבסיס הנתונים",
-    phone: "N/A",
-    hours: "N/A",
-    price: "N/A"
-  };
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-12 md:px-6">
+        <div className="h-4 w-32 animate-pulse rounded bg-muted" />
+        <div className="mt-4 h-10 w-3/4 animate-pulse rounded bg-muted" />
+        <div className="mt-6 flex gap-4">
+          <div className="h-5 w-24 animate-pulse rounded bg-muted" />
+          <div className="h-5 w-24 animate-pulse rounded bg-muted" />
+        </div>
+        <div className="mt-8 aspect-[16/10] w-full animate-pulse rounded-lg bg-muted" />
+        <div className="mt-8 space-y-4">
+          <div className="h-4 w-full animate-pulse rounded bg-muted" />
+          <div className="h-4 w-5/6 animate-pulse rounded bg-muted" />
+          <div className="h-4 w-4/6 animate-pulse rounded bg-muted" />
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
+        <p className="text-base text-destructive">
+          לא ניתן היה לטעון את הפוסט המבוקש.
+        </p>
+        <Button
+          onClick={() => refetch()}
+          variant="outline"
+          className="mt-4"
+        >
+          נסה שוב
+        </Button>
+      </div>
+    );
+  }
+
+  const post = posts?.[0];
+
+  if (!post) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
+        <h2 className="text-xl font-semibold text-foreground">
+          הפוסט לא נמצא
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          ייתכן שהתוכן הוסר או שהכתובת שונתה.
+        </p>
+        <div className="mt-6">
+          <Button asChild variant="default">
+            <Link to="/HomePage">חזרה למדריך הראשי</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const formattedDate = post.date
+    ? new Date(post.date).toLocaleDateString("he-IL", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
+
+  const authorName = post.author?.name || "צוות טילי";
+  const authorAvatar =
+    post.author?.avatar?.["96"] ||
+    post.author?.avatar?.["48"] ||
+    post.author?.avatar?.["24"] ||
+    "";
 
   return (
-    <article className="min-h-screen bg-background text-foreground" dir="rtl">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        {/* Header */}
-        <div className="bg-card border border-border rounded-lg p-8 mb-12 shadow-sm">
-          <h1 className="text-4xl font-bold text-foreground mb-6">{post.title}</h1>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-            <div>
-              <p className="text-xs text-muted-foreground font-medium mb-2">📍 עיר</p>
-              <p className="text-lg font-semibold text-foreground">{post.city}</p>
+    <article className="mx-auto max-w-4xl px-4 py-10 md:px-6 md:py-16">
+      {/* Breadcrumbs */}
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link to="/HomePage">דף הבית</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator>
+            <ChevronRight className="size-3.5 rotate-180" />
+          </BreadcrumbSeparator>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{post.title || "פרטי מסלול"}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      {/* Categories & Badges */}
+      {post.categories && post.categories.length > 0 && (
+        <div className="mb-4 flex flex-wrap gap-2">
+          {post.categories.map((cat, i) => (
+            <span
+              key={cat.id || i}
+              data-index={i}
+              className="inline-flex items-center gap-1 rounded bg-muted px-2.5 py-1 text-xs font-medium text-foreground"
+            >
+              <MapPin className="size-3 text-primary" aria-hidden="true" />
+              {cat.name}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Prominent Title */}
+      <h1 className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
+        {post.title}
+      </h1>
+
+      {/* Post Metadata Strip */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2">
+            <Avatar className="size-8 border border-border">
+              {authorAvatar ? (
+                <AvatarImage src={authorAvatar} alt={authorName} />
+              ) : null}
+              <AvatarFallback className="bg-muted text-xs text-foreground">
+                <User className="size-4" />
+              </AvatarFallback>
+            </Avatar>
+            <span className="font-medium text-foreground">{authorName}</span>
+          </div>
+
+          {formattedDate && (
+            <div className="flex items-center gap-1.5">
+              <Calendar className="size-4 text-muted-foreground" aria-hidden="true" />
+              <time dateTime={post.date}>{formattedDate}</time>
             </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium mb-2">🏷️ קטגוריה</p>
-              <p className="text-lg font-semibold text-foreground">{post.category}</p>
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium mb-2">⭐ דירוג</p>
-              <p className="text-lg font-semibold text-primary">
-                {post.rating}/5
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium mb-2">💰 טווח מחירים</p>
-              <p className="text-lg font-semibold text-foreground">{post.price}</p>
-            </div>
+          )}
+
+          <div className="flex items-center gap-1.5">
+            <Clock className="size-4 text-muted-foreground" aria-hidden="true" />
+            <span>4 דקות קריאה</span>
           </div>
         </div>
 
-        {/* Description */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-foreground mb-4">תיאור</h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            {post.description}
-          </p>
-        </section>
-
-        {/* Details */}
-        <section className="bg-card border border-border rounded-lg p-8 mb-12">
-          <h2 className="text-2xl font-semibold text-foreground mb-6">פרטים נוספים</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div>
-              <p className="text-sm text-muted-foreground font-medium mb-2">📱 טלפון</p>
-              <p className="text-foreground font-semibold">{post.phone}</p>
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground font-medium mb-2">🕐 שעות פתיחה</p>
-              <p className="text-foreground font-semibold">{post.hours}</p>
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground font-medium mb-2">🌐 טווח מחירים</p>
-              <p className="text-foreground font-semibold">{post.price}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Reviews */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-foreground mb-6">💬 ביקורות מהקהילה</h2>
-          <div className="space-y-4">
-            <div className="bg-card border border-border rounded-lg p-6">
-              <div className="flex justify-between items-start mb-3">
-                <p className="font-semibold text-foreground">משה כהן</p>
-                <span className="text-primary font-bold">⭐⭐⭐⭐⭐</span>
-              </div>
-              <p className="text-muted-foreground">
-                אתר מדהים! מאוד מומלץ וחוזר שוב!
-              </p>
-            </div>
-            <div className="bg-card border border-border rounded-lg p-6">
-              <div className="flex justify-between items-start mb-3">
-                <p className="font-semibold text-foreground">שרה לוי</p>
-                <span className="text-primary font-bold">⭐⭐⭐⭐</span>
-              </div>
-              <p className="text-muted-foreground">
-                טוב מאוד, שווה בהחלט ביקור. ממלא המלצה לחברים!
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Back Button */}
-        <div className="flex justify-center pt-8 border-t border-border">
-          <Link 
-            to="/Tili"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-1.5 text-xs text-foreground"
+            onClick={() => {
+              if (typeof navigator !== "undefined" && navigator.share) {
+                navigator.share({
+                  title: post.title,
+                  url: window.location.href,
+                }).catch(() => {});
+              }
+            }}
           >
-            ← חזור לעמוד הבית
-          </Link>
+            <Share2 className="size-3.5" aria-hidden="true" />
+            <span>שיתוף</span>
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-1.5 text-xs text-foreground"
+            aria-label="שמור מקום למועדפים"
+          >
+            <Bookmark className="size-3.5" aria-hidden="true" />
+            <span>שמור</span>
+          </Button>
+        </div>
+      </div>
+
+      {/* Featured Image */}
+      {post.featuredImage && (
+        <div className="mt-8 overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+          <div className="relative aspect-[16/10] w-full">
+            <img
+              src={post.featuredImage}
+              alt={post.title || "תמונת המקום או המסלול"}
+              className="h-full w-full object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <div className="mt-10">
+        {post.content ? (
+          <div
+            className="prose prose-neutral max-w-none text-base leading-relaxed text-foreground [&_h2]:mt-8 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mb-6 [&_p]:text-foreground [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:pr-6 [&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:pr-6 [&_li]:mb-2 [&_a]:text-primary [&_a]:underline hover:[&_a]:text-primary/80"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+        ) : post.excerpt ? (
+          <div
+            className="prose prose-neutral max-w-none text-base leading-relaxed text-foreground"
+            dangerouslySetInnerHTML={{ __html: post.excerpt }}
+          />
+        ) : (
+          <p className="text-base leading-relaxed text-muted-foreground">
+            תוכן הפוסט יתפרסם בקרוב. מומלץ לבקר שוב לקבלת עדכונים ומידע נגיש
+            מפורט על המקום.
+          </p>
+        )}
+      </div>
+
+      {/* Author Box */}
+      <Separator className="my-12" />
+
+      <div className="flex flex-col gap-5 rounded-lg border border-border bg-card p-6 shadow-xs sm:flex-row sm:items-center">
+        <Avatar className="size-16 shrink-0 border border-border">
+          {authorAvatar ? (
+            <AvatarImage src={authorAvatar} alt={authorName} />
+          ) : null}
+          <AvatarFallback className="bg-muted text-base font-medium text-foreground">
+            {authorName.slice(0, 2)}
+          </AvatarFallback>
+        </Avatar>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-primary">נכתב על ידי</span>
+          </div>
+          <h3 className="mt-1 text-lg font-semibold text-foreground">
+            {authorName}
+          </h3>
+          <p className="mt-1 text-sm leading-normal text-muted-foreground">
+            מדריכי ומבקרי התיירות של טילי בודקים ומתעדים מסלולים, מסעדות נגישות
+            ומקומות בילוי מומלצים למשפחות ולזוגות ברחבי ישראל.
+          </p>
+        </div>
+
+        <div className="shrink-0">
+          <Button asChild variant="secondary" size="sm">
+            <Link to="/HomePage">לכל ההמלצות</Link>
+          </Button>
         </div>
       </div>
     </article>
+  );
+}
+
+export default function SinglePost() {
+  const currentWPQueryParams =
+    typeof wvcClient !== "undefined"
+      ? wvcClient.getCurrentWPQueryParams()
+      : { post_type: "post" };
+
+  const wp_query = new WP_Query(currentWPQueryParams);
+
+  return (
+    <section
+      id="single-post-template-section"
+      data-nav="light"
+      dir="rtl"
+      className="relative min-h-[50vh] bg-background text-foreground"
+    >
+      <PostsProvider wp_query={wp_query}>
+        <SinglePostContent />
+      </PostsProvider>
+    </section>
   );
 }
