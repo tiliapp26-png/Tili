@@ -143,7 +143,7 @@ export default function PartnersBenefits() {
               />
 
               {/* Photo card */}
-              <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-xl border border-border bg-card shadow-md">
+              <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-2xl border border-border/60 bg-card shadow-lg">
                 <ImageWithFallback
                   src={BUSINESS_OWNER_IMAGE.src}
                   alt={BUSINESS_OWNER_IMAGE.alt}
@@ -151,7 +151,6 @@ export default function PartnersBenefits() {
                   objectFit="cover"
                   fallbackColor="primary"
                   sizes={BUSINESS_OWNER_IMAGE.sizes}
-                  // Performance: Low priority (below-fold)
                   loading="lazy"
                   fetchPriority="low"
                   decoding="async"

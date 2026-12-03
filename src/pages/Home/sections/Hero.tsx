@@ -33,13 +33,20 @@ export default function Hero() {
       id="אזור-פתיחה"
       data-nav="light"
       dir="rtl"
-      className="relative overflow-x-clip bg-background text-foreground pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-border/70"
+      className="relative overflow-x-clip bg-background text-foreground pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-border/70"
     >
+      {/* Soft organic blob shape in background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-32 w-[520px] h-[520px] rounded-full opacity-20"
+        style={{ background: "radial-gradient(circle, hsl(157 49% 55%) 0%, transparent 70%)" }}
+      />
+
       <div className="mx-auto max-w-[960px] px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Text Stack: 6 Columns */}
           <div className="lg:col-span-6 flex flex-col justify-center z-10">
-            {/* Chotam Mehadrin Eyebrow Badge */}
+            {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card shadow-2xs w-fit mb-5 animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-forwards">
               <span
                 aria-hidden="true"
@@ -50,7 +57,7 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* Headline at Display scale with two-tone treatment */}
+            {/* Headline */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif tracking-tight leading-[1.18] text-balance mb-4 animate-in fade-in slide-in-from-bottom-3 duration-600 fill-mode-forwards">
               <span className="text-foreground">נופשים, מבלים וחוסכים — </span>
               <span className="text-primary block mt-1">בערים שלכם ובכשרות למהדרין</span>
@@ -94,10 +101,7 @@ export default function Hero() {
               <span className="block text-xs font-medium text-muted-foreground mb-2.5">
                 חיפוש מהיר:
               </span>
-              <div
-                role="list"
-                className="flex flex-wrap items-center gap-2"
-              >
+              <div role="list" className="flex flex-wrap items-center gap-2">
                 {quickCategories.map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -117,31 +121,36 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Photo Slot: 6 Columns */}
+          {/* Photo Slot: 6 Columns — rounded-3xl, taller, organic feel */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-2xl overflow-hidden border border-border/80 bg-muted shadow-md group">
-              <div className="aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/10] w-full overflow-hidden">
+            {/* Offset decorative border frame */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-primary/20"
+            />
+            <div className="relative rounded-3xl overflow-hidden border border-border/60 bg-muted shadow-lg group">
+              {/* 4:3 for warm, magazine-style crop matching the reference design */}
+              <div className="aspect-[4/3] w-full overflow-hidden">
                 <ImageWithFallback
                   src={HERO_BACKGROUND_IMAGE.src}
                   alt={HERO_BACKGROUND_IMAGE.alt}
                   className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   objectFit="cover"
+                  objectPosition="center 30%"
                   fallbackColor="primary"
                   sizes={HERO_BACKGROUND_IMAGE.sizes}
-                  // Performance: High priority for hero (above-fold)
                   priority={true}
                   fetchPriority="high"
                   loading="eager"
                   decoding="async"
-                  width={1920}
-                  height={1080}
-                  aspectRatio="16/9"
+                  width={1200}
+                  height={900}
                 />
               </div>
 
-              {/* Verified Family Leisure Badge overlay */}
-              <div className="absolute bottom-3.5 right-3.5 bg-card/95 backdrop-blur-xs border border-border/70 rounded-xl px-3.5 py-2 shadow-sm flex items-center gap-2.5 pointer-events-none">
-                <span className="size-2 rounded-full bg-secondary shrink-0" aria-hidden="true" />
+              {/* Floating info badge */}
+              <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm border border-border/50 rounded-2xl px-4 py-2.5 shadow-md flex items-center gap-2.5 pointer-events-none">
+                <span className="size-2.5 rounded-full bg-secondary shrink-0" aria-hidden="true" />
                 <div className="text-right">
                   <p className="text-xs font-semibold text-foreground leading-tight">
                     בילוי איכותי ומשתלם למשפחה הדתית

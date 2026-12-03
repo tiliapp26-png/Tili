@@ -246,9 +246,9 @@ export default function HotCoupons() {
         </div>
 
         {/* Featured Weekly Deal Banner */}
-        <div className="mt-8 overflow-hidden rounded-xl border border-secondary/40 bg-card shadow-sm">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-secondary/30 bg-card shadow-md">
           <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-            <div className="relative min-h-[220px] lg:col-span-5">
+            <div className="relative min-h-[220px] lg:col-span-5 overflow-hidden">
               <ImageWithFallback
                 src={bannerItem.image.src}
                 alt={bannerItem.image.alt}
@@ -256,7 +256,6 @@ export default function HotCoupons() {
                 objectFit="cover"
                 fallbackColor="primary"
                 sizes={bannerItem.image.sizes}
-                // Performance: Moderate priority (above-fold banner)
                 fetchPriority="auto"
                 loading="lazy"
                 decoding="async"
@@ -343,22 +342,21 @@ export default function HotCoupons() {
           >
             {couponsData.map((item, i) => (
               <SwiperSlide key={item.id} data-index={i} className="h-auto">
-                <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-card p-0 transition-all duration-200 hover:-translate-y-1 hover:border-secondary/70 hover:shadow-md">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-card p-0 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-lg">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
                     <ImageWithFallback
                       src={item.image.src}
                       alt={item.image.alt}
-                      className="h-full w-full transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full transition-transform duration-500 group-hover:scale-105"
                       objectFit="cover"
                       fallbackColor="primary"
                       sizes={item.image.sizes}
-                      // Performance: Low priority for carousel items
                       loading="lazy"
                       fetchPriority="low"
                       decoding="async"
                       width={400}
-                      height={320}
-                      aspectRatio="16/10"
+                      height={225}
+                      aspectRatio="16/9"
                     />
                     {/* Gold Ribbon discount tag pinned to top right */}
                     <div className="absolute top-3 right-3 z-10">

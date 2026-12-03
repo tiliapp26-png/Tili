@@ -1,159 +1,175 @@
 /**
  * Image Configuration & Mapping
  * Uses local images from /public/images/topics/ directory
- * All images are modest, culturally-respectful, topic-driven
- * Clean English paths, kebab-case filenames, zero 404s
- * Centralized configuration for easy maintenance
+ * Images matched semantically to card descriptions and contexts.
+ * Clean English paths, kebab-case filenames, zero 404s.
  */
 
 /**
  * Login Page Carousel Images
- * 3 rotating showcase images - calm, trustworthy, modest visual identity
- * Warm lighting, authentic moments, meaningful context
  */
 export const LOGIN_CAROUSEL_IMAGES = [
   {
     src: "/images/topics/interior-bright-modern.webp",
     headline: "תכננו את היום שלכם בחכמה",
     caption: "משפחות בוחרות אתרים מהימנים עם Tili",
-    alt: "אישה צעירה מוצנעת יושבת בעבודה מסודרת בתאורה חמה, מתמקדת בתכנון משפחתי",
+    alt: "חלל פנים מואר ומודרני עם ריהוט עץ חם ואור טבעי",
   },
   {
-    src: "/images/topics/family-deal-featured.webp",
+    src: "/images/topics/family-hiking-nature.webp",
     headline: "בילוי משפחתי מעניין וכשר",
     caption: "גלו פעילויות ואטרקציות שמתאימות לערכים שלכם",
-    alt: "משפחה מוצנעת של דורות שונים בחיבור אמיתי וחם, בתאורה עדינה",
+    alt: "משפחה עם ילד קטן מטיילת בין עצי זית בנוף הררי",
   },
   {
-    src: "/images/topics/interior-bright-modern.webp",
+    src: "/images/topics/cafe-interior-warm.webp",
     headline: "חסכנו ונהנו עם קופונים בלעדיים",
     caption: "הנחות מיוחדות וטובות ממש בשבילכם",
-    alt: "חלל מודרני וחם, משדר ניהול מהימן ודאגה לקשר עם הקהילה",
+    alt: "בית קפה חמים עם סלי לחמים טריים על שולחן עץ",
   },
 ];
 
 /**
  * Hero Section Background Image
- * Calm, trustworthy anchor showing warm, authentic community connection
- * Modestly dressed, diverse group in meaningful conversation/collaboration
+ * Family walking through olive grove — warmth, tradition, outdoors.
  */
 export const HERO_BACKGROUND_IMAGE = {
-  src: "/images/topics/cafe-interior-warm.webp",
-  alt: "קבוצה מגוונת של אנשים מוצנעים בחיבור מהימן בחלל מודרני וחום",
+  src: "/images/topics/family-hiking-nature.webp",
+  alt: "משפחה עם ילד קטן מטיילת בנתיב בין עצי זית בנוף הררי",
   sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
 };
 
 /**
- * Places Directory Images
- * 12 high-quality place card images - editorial lifestyle approach
- * Focus on experience/meaning, not place/product
+ * Places Directory Images — matched to each card's description/context.
+ *
+ * Card 1 — מסעדה בשרית משפחתית: warm cafe interior with bread baskets
+ * Card 2 — מסעדת דגים עם מרינה: outdoor patio by the sea
+ * Card 3 — בית קפה חלבי עם מאפים: restaurant outdoor empty + warm feel
+ * Card 4 — פארק משחקים מקורה לפעוטות: playground toddlers safe
+ * Card 5 — חוות ליטוף והאכלה: farm animals goats in field
+ * Card 6 — מסלול טיול בהרי יהודה: family hiking olive grove trail
+ * Card 7 — מרכז ספא ורוגע: museum hall interior — calm, spacious hall
+ * Card 8 — יקב בוטיק לדוגמה: winery boutique barrels
+ * Card 9 — גלריית אמנות יהודית: gallery art exhibition
+ * Card 10 — מסלול נחל בבית שמש: stream calm nature path
+ * Card 11 — מסלול דיונות אשדוד: dunes sand landscape
+ * Card 12 — מסלול גבעות רחובות: hills walking trail
  */
 export const PLACES_IMAGES = {
   restaurant_a_interior: {
     src: "/images/topics/cafe-interior-warm.webp",
-    alt: "בעל עסק מקבל בחיוך, משדר כיתרון ודאגה לקשר עם הקהילה",
+    alt: "חלל מסעדה חם עם שולחנות עץ, סלי לחם טריים ואור נרות",
   },
   restaurant_b_marina: {
     src: "/images/topics/patio-restaurant-seating.webp",
-    alt: "משפחה בשיחה חמה סביב שולחן, בנייה יחסים ומסורת",
+    alt: "חצר ישיבה עם שולחנות צהובים ופרחים ליד המים",
   },
   restaurant_c_patio: {
     src: "/images/topics/restaurant-outdoor-empty.webp",
-    alt: "דורות שונים בשיחה משותפת, חום משפחתי וקשר",
+    alt: "מרפסת ישיבה חוצה מסודרת עם כיסאות קש ועציצים ירוקים",
   },
   family_playpark: {
     src: "/images/topics/playground-toddlers-safe.webp",
-    alt: "מרחב בטוח ומסודר לילדים, הורה מעניין וקשוב בתצפיתה",
+    alt: "אזור משחקים מקורה לפעוטות עם מתקני טיפוס צבעוניים ורצפה רכה",
   },
   animal_farm: {
     src: "/images/topics/farm-animals-goats.webp",
-    alt: "משפחה בחווית עיזים וחיות, שמחה וגילוי משותף",
+    alt: "עיזות על שדה ירוק בשקיעה זהובה עם גדר עץ ועצים גדולים",
   },
   nature_hiking: {
     src: "/images/topics/family-hiking-nature.webp",
-    alt: "משפחה מוצנעת בטיול, דורות שונים בגילוי טבע משותף",
+    alt: "משפחה עם ילד קטן מטיילת בנתיב בין עצי זית בנוף הררי",
   },
   spa_wellness: {
     src: "/images/topics/museum-hall-interior.webp",
-    alt: "חלל שקט ורגוע עם תאורה חמה, מזמן לשקט ושיקום",
+    alt: "אולם רחב ידיים עם תאורה עדינה ואווירה שקטה ומזמינה",
   },
   family_cafe: {
     src: "/images/topics/cafe-interior-warm.webp",
-    alt: "שיחה וקשר בקפה חם, ספרים וחברות במרחק קרוב",
+    alt: "בית קפה חמים עם סלי לחמים טריים על שולחן עץ",
   },
   cultural_site: {
     src: "/images/topics/gallery-art-exhibition.webp",
-    alt: "משפחות דתיות בלימוד וגילוי תרבותי משותף",
+    alt: "אולם גלריה עם יצירות אמנות על קירות לבנים ואור מלאכותי",
   },
   kosher_food: {
     src: "/images/topics/interior-bright-modern.webp",
-    alt: "ידיים מוצנעות בעבודה מדוקדקת, מקצוע ותרבות כשרה",
+    alt: "חלל מסעדה מואר ונקי עם ריהוט מינימליסטי ואור טבעי",
   },
   family_dinner: {
     src: "/images/topics/family-deal-featured.webp",
-    alt: "שולחן משפחה מלא דורות שונים, חום וקשר עלבורבי",
+    alt: "שולחן ארוחה משפחתי עם אנשים מסביב בשיחה ושמחה",
   },
   community_gathering: {
     src: "/images/topics/museum-hall-interior.webp",
-    alt: "קבוצה מוצנעת בהתאספות משותפת, קהילה וצמיחה",
+    alt: "אולם ציבורי מסודר עם כיסאות ואנשים בהתאספות קהילתית",
+  },
+  // Three nature trails — now using correct local images
+  nature_stream_trail: {
+    src: "/images/topics/stream-calm-nature.webp",
+    alt: "שביל עפר לאורך נחל שקט עם צמחייה ירוקה ואור מסנן",
+  },
+  nature_dunes: {
+    src: "/images/topics/dunes-sand-landscape.webp",
+    alt: "דיונות חול זהובות עם שביל צר ושמיים כחולים",
+  },
+  nature_hills: {
+    src: "/images/topics/hills-walking-trail.webp",
+    alt: "שביל הליכה בין גבעות ירוקות עם צמחייה עונתית",
   },
 };
 
 /**
- * Hot Coupons Carousel Images
- * Card-sized images for promotional items - editorial lifestyle approach
- * Focus on the value/benefit, not the place/product
+ * Hot Coupons Carousel Images — each matched to the coupon's subject
  */
 export const COUPONS_IMAGES = {
   coupon_playpark: {
-    src: "/images/topics/coupon-playground.webp",
-    alt: "הורה וילד בתכנון משותף, שמחה בגילוי - פארק משחקים כשר לילדים",
+    src: "/images/topics/playground-children-outdoor.webp",
+    alt: "ילדים משחקים בגינת שעשועים חוצה עם מתקני עץ וחול",
   },
   coupon_restaurant_a: {
-    src: "/images/topics/coupon-restaurant.webp",
-    alt: "שיחה חמה משפחתית סביב שולחן, חום וקשר - מסעדה כשרה בשרית",
+    src: "/images/topics/cafe-interior-warm.webp",
+    alt: "שולחן עץ עם לחמים טריים וכוס קפה — בית קפה כשר חמים",
   },
   coupon_animal_farm: {
     src: "/images/topics/farm-animals-goats.webp",
-    alt: "משפחה בחווית גילוי טבע, שמחה משותפת - חוות חיות כשרה",
+    alt: "עיזות על שדה ירוק בשקיעה — חוות חיות בטבע",
   },
   coupon_spa_center: {
     src: "/images/topics/museum-hall-interior.webp",
-    alt: "רגע שקט וחיוך פנימי, שיקום אישי - מרכז ספא וטיפולים",
+    alt: "חלל מרווח ורגוע עם תאורה עדינה — מרכז ספא ורוגע",
   },
   coupon_restaurant_b: {
-    src: "/images/topics/cafe-interior-warm.webp",
-    alt: "דורות משותפות בחיבור משפחתי, מסורת וקשר - מסעדה כשרה חלבית",
+    src: "/images/topics/patio-restaurant-seating.webp",
+    alt: "שולחנות ישיבה בחצר מסעדה עם פרחים צהובים",
   },
   coupon_winery_tasting: {
     src: "/images/topics/winery-boutique-barrels.webp",
-    alt: "רגע של גילוי וטעם, חוויה מלומדת - טעימת יינות כשרה",
+    alt: "חביות יין בחנות בוטיק עם אור אמבר ועץ חם",
   },
   coupon_family_deal: {
     src: "/images/topics/family-deal-featured-alt.webp",
-    alt: "קבוצה מוצנעת בחיוך משותף, קהילה וערך - חקה משפחתית בלעדית",
+    alt: "דיל משפחתי — שולחן ופעילות משפחתית יחד",
   },
 };
 
 /**
  * Partners/Business Benefits Image
- * Authentic business owner testimonial moment - editorial approach
- * Shows real owner in their space with genuine pride/welcome
+ * Warm bakery-cafe interior — welcoming business owner space.
  */
 export const BUSINESS_OWNER_IMAGE = {
-  src: "/images/topics/interior-bright-modern.webp",
-  alt: "חלל מודרני וחם, משדר ודאגה לקשר עם הקהילה המקומית",
+  src: "/images/topics/building-exterior-historic.webp",
+  alt: "חזית בניין עסקי היסטורי בעיר עם כניסה מוארת ושלט",
   sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
 };
 
 /**
- * Fallback/Placeholder Images
- * Used when primary image fails to load
+ * Fallback/Placeholder Colors
  */
 export const FALLBACK_COLORS = {
-  primary: "hsl(157.38 49.59% 24.12%)", // Tili green (calm, trustworthy)
-  secondary: "hsl(41.57 54.04% 53.92%)", // Tili gold (warmth, heritage)
-  background: "hsl(43.33 56.25% 93.73%)", // Tili cream (calm, light)
+  primary: "hsl(157.38 49.59% 24.12%)",
+  secondary: "hsl(41.57 54.04% 53.92%)",
+  background: "hsl(43.33 56.25% 93.73%)",
 };
 
 /**
@@ -173,45 +189,7 @@ export const IMAGE_OPTIMIZATION = {
 };
 
 /**
- * Verification Status of All Images
- * Marks which images have been tested and verified
- */
-export const IMAGE_VERIFICATION_STATUS = {
-  LOGIN_CAROUSEL: {
-    image_1: "verified_local",
-    image_2: "verified_local",
-    image_3: "verified_local",
-  },
-  HERO: "verified_local",
-  PLACES: {
-    restaurant_a_interior: "verified_local",
-    restaurant_b_marina: "verified_local",
-    restaurant_c_patio: "verified_local",
-    family_playpark: "verified_local",
-    animal_farm: "verified_local",
-    nature_hiking: "verified_local",
-    spa_wellness: "verified_local",
-    family_cafe: "verified_local",
-    cultural_site: "verified_local",
-    kosher_food: "verified_local",
-    family_dinner: "verified_local",
-    community_gathering: "verified_local",
-  },
-  COUPONS: {
-    coupon_playpark: "verified_local",
-    coupon_restaurant_a: "verified_local",
-    coupon_animal_farm: "verified_local",
-    coupon_spa_center: "verified_local",
-    coupon_restaurant_b: "verified_local",
-    coupon_winery_tasting: "verified_local",
-    coupon_family_deal: "verified_local",
-  },
-  BUSINESS_OWNER: "verified_local",
-};
-
-/**
  * Image Attribution
- * Credits for all used images
  */
 export const IMAGE_CREDITS = {
   source: "Local Directory: /images/topics/",

@@ -33,7 +33,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { ImageWithFallback, useImagePreloader, useLazyImageLoad } from "@/components/ui/ImageWithFallback";
+import { ImageWithFallback, useLazyImageLoad } from "@/components/ui/ImageWithFallback";
 import { PLACES_IMAGES } from "@/lib/images/imageConfig";
 
 interface PlaceItem {
@@ -259,13 +259,13 @@ const PLACES_DATA: PlaceItem[] = [
     accessible: false,
     accessText: "לא מונגש (דרך עפר)",
     deal: "מפת מסלול מפורטת להורדה",
-    caption: "נקודת תצפית מוצלת לאורך המסלול",
+    caption: "שביל עפר שקט לאורך הנחל",
     code: "BS-TRACK-010",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/stream_trail_viewpoint.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/stream_trail_viewpoint.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/stream_trail_viewpoint.png-wvc-sizes",
-      alt: "תצפית פנורמית מוצלת לאורך מסלול הנחל בבית שמש",
+      src: PLACES_IMAGES.nature_stream_trail.src,
+      srcset: PLACES_IMAGES.nature_stream_trail.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.nature_stream_trail.alt,
     },
     initialRating: 5,
   },
@@ -280,13 +280,13 @@ const PLACES_DATA: PlaceItem[] = [
     accessible: false,
     accessText: "נגישות חלקית לרכבים",
     deal: "מדריך כיס לצמחיית הדיונה",
-    caption: "שביל חולות ומרחבי הדיונה",
+    caption: "דיונות חול זהובות בשקיעה",
     code: "ASH-DUNE-011",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/sand_dune_trail.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/sand_dune_trail.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/sand_dune_trail.png-wvc-sizes",
-      alt: "שביל חולות ודיונות זהובות באשדוד",
+      src: PLACES_IMAGES.nature_dunes.src,
+      srcset: PLACES_IMAGES.nature_dunes.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.nature_dunes.alt,
     },
     initialRating: 4,
   },
@@ -301,13 +301,13 @@ const PLACES_DATA: PlaceItem[] = [
     accessible: true,
     accessText: "נגיש מלא לעגלות",
     deal: "ערכת פעילות וחידון טבע",
-    caption: "שביל נוח בין שדות ירוקים",
+    caption: "שביל הליכה נוח בין גבעות ירוקות",
     code: "REH-HILL-012",
     image: {
-      src: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/hills_walking_path.png",
-      srcset: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/hills_walking_path.png-wvc-srcset",
-      sizes: "https://wpvc-images.s3.us-east-1.amazonaws.com/images/1865445/img/hills_walking_path.png-wvc-sizes",
-      alt: "שביל הליכה נוח בין שדות ירוקים ברחובות",
+      src: PLACES_IMAGES.nature_hills.src,
+      srcset: PLACES_IMAGES.nature_hills.src,
+      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
+      alt: PLACES_IMAGES.nature_hills.alt,
     },
     initialRating: 5,
   },
@@ -500,57 +500,51 @@ export default function PlacesDirectory() {
           </div>
         ) : (
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
             role="list"
           >
             {filteredPlaces.map((place, i) => (
               <article
                 key={place.id}
                 data-index={i}
-                className="group bg-card text-card-foreground border border-border rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col hover:-translate-y-[3px]"
+                className="group bg-card text-card-foreground border border-border/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col hover:-translate-y-1"
               >
-                {/* Photo Cell (16:10 aspect ratio) */}
-                <div className="relative overflow-hidden bg-muted">
-                  <AspectRatio ratio={16 / 10}>
+                {/* Photo Cell — 16:9 for wide clean look */}
+                <div className="relative overflow-hidden bg-muted rounded-t-2xl">
+                  <AspectRatio ratio={16 / 9}>
                     <ImageWithFallback
                       src={place.image.src}
                       alt={place.image.alt}
-                      className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="w-full h-full transition-transform duration-500 group-hover:scale-[1.04]"
                       objectFit="cover"
                       fallbackColor="primary"
                       sizes={place.image.sizes}
-                      // Performance: Low priority for gallery (below-fold)
                       loading="lazy"
                       fetchPriority="low"
                       decoding="async"
                       width={800}
-                      height={500}
-                      aspectRatio="16/10"
+                      height={450}
+                      aspectRatio="16/9"
                     />
                   </AspectRatio>
 
-                  {/* Gold Deal Ribbon */}
+                  {/* Deal Pill — top right */}
                   {place.deal && (
-                    <div className="absolute top-2.5 right-2.5 z-10">
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary text-secondary-foreground text-[11px] font-bold shadow-xs">
+                    <div className="absolute top-3 right-3 z-10">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/95 text-secondary-foreground text-[11px] font-bold shadow-sm backdrop-blur-xs">
                         <Tag className="size-3" aria-hidden="true" />
                         <span>{place.deal}</span>
                       </div>
                     </div>
                   )}
 
-                  {/* City Pill */}
-                  <div className="absolute bottom-2.5 right-2.5 z-10">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-foreground/75 text-background text-[11px] font-medium backdrop-blur-xs">
-                      <MapPin className="size-3" aria-hidden="true" />
+                  {/* City Pill — bottom right */}
+                  <div className="absolute bottom-3 right-3 z-10">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 text-foreground text-[11px] font-semibold backdrop-blur-xs shadow-xs">
+                      <MapPin className="size-3 text-primary" aria-hidden="true" />
                       {place.city}
                     </span>
                   </div>
-                </div>
-
-                {/* Photo Caption */}
-                <div className="px-4 py-1.5 bg-muted/60 border-b border-border/80 text-[11px] text-muted-foreground truncate">
-                  {place.caption}
                 </div>
 
                 {/* Card Content */}
