@@ -175,16 +175,18 @@ export function ImageWithFallback({
       role="img"
       aria-label={`תמונה: ${alt} (טוענת...)`}
     >
-      {/* Hidden image element to handle loading/error events */}
+      {/* Hidden image element to handle loading/error events.
+          Must use loading="eager" — browsers skip fetching display:none lazy images,
+          which causes onLoad to never fire and the spinner to hang forever. */}
       <img
         src={imageSrc}
         alt={alt}
         onLoad={handleLoad}
         onError={handleError}
         style={{ display: "none" }}
-        loading={finalLoading}
-        decoding={decoding}
-        fetchPriority={finalFetchPriority}
+        loading="eager"
+        decoding="async"
+        fetchPriority="auto"
       />
 
       {/* Loading skeleton or placeholder content */}
