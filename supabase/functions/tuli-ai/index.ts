@@ -104,7 +104,7 @@ Deno.serve(async (request) => {
     const item = message as { role: "user" | "model"; text: string };
     return { role: item.role, parts: [{ text: item.text.trim() }] };
   });
-  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash";
+  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash";
   const endpoint = new URL(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
   );
