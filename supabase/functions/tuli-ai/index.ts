@@ -136,6 +136,16 @@ Deno.serve(async (request) => {
     if (geminiResponse.status === 429) {
       return jsonResponse({ error: "הגענו למגבלת השימוש הזמנית של Gemini. נסו שוב מאוחר יותר." }, 429, origin);
     }
+    if ([400, 401, 403].includes(geminiResponse.status)) {
+      return jsonResponse({
+        error: "מפתח Gemini נדחה או שאין לו הרשאה. בדקו שהמפתח נוצר ב-Google AI Studio וש-GEMINI_API_KEY הוגדר נכון ב-Supabase.",
+      }, 502, origin);
+    }
+    if (geminiResponse.status === 404) {
+      return jsonResponse({
+        error: "מודל Gemini שהוגדר אינו זמין. יש לבדוק את הגדרת GEMINI_MODEL ב-Supabase.",
+      }, 502, origin);
+    }
     return jsonResponse({ error: "אירעה שגיאה בשירות Gemini. נסו שוב בעוד רגע." }, 502, origin);
   }
 
