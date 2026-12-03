@@ -12,13 +12,13 @@
  */
 export const LOGIN_CAROUSEL_IMAGES = [
   {
-    src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.png",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.webp",
     headline: "תכננו את היום שלכם בחכמה",
     caption: "משפחות בוחרות אתרים מהימנים עם Tili",
     alt: "אישה צעירה מוצנעת יושבת בעבודה מסודרת בתאורה חמה, מתמקדת בתכנון משפחתי",
   },
   {
-    src: "/תמונות_נושא/featured_family_deal.png",
+    src: "/תמונות_נושא/featured_family_deal.webp",
     headline: "בילוי משפחתי מעניין וכשר",
     caption: "גלו פעילויות ואטרקציות שמתאימות לערכים שלכם",
     alt: "משפחה מוצנעת של דורות שונים בחיבור אמיתי וחם, בתאורה עדינה",
@@ -37,7 +37,7 @@ export const LOGIN_CAROUSEL_IMAGES = [
  * Modestly dressed, diverse group in meaningful conversation/collaboration
  */
 export const HERO_BACKGROUND_IMAGE = {
-  src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
+  src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.webp",
   alt: "קבוצה מגוונת של אנשים מוצנעים בחיבור מהימן בחלל מודרני וחום",
   sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
 };
@@ -49,27 +49,27 @@ export const HERO_BACKGROUND_IMAGE = {
  */
 export const PLACES_IMAGES = {
   restaurant_a_interior: {
-    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.webp",
     alt: "בעל עסק מקבל בחיוך, משדר כיתרון ודאגה לקשר עם הקהילה",
   },
   restaurant_b_marina: {
-    src: "/תמונות_נושא/restaurant_c_patio.png",
+    src: "/תמונות_נושא/restaurant_c_patio.webp",
     alt: "משפחה בשיחה חמה סביב שולחן, בנייה יחסים ומסורת",
   },
   restaurant_c_patio: {
-    src: "/תמונות_נושא/photo-of-an-empty-outdoor-restaurant-ter-20c53a.png",
+    src: "/תמונות_נושא/photo-of-an-empty-outdoor-restaurant-ter-20c53a.webp",
     alt: "דורות שונים בשיחה משותפת, חום משפחתי וקשר",
   },
   family_playpark: {
-    src: "/תמונות_נושא/play_park_toddlers.png",
+    src: "/תמונות_נושא/play_park_toddlers.webp",
     alt: "מרחב בטוח ומסודר לילדים, הורה מעניין וקשוב בתצפיתה",
   },
   animal_farm: {
-    src: "/תמונות_נושא/animal_farm_goats.png",
+    src: "/תמונות_נושא/animal_farm_goats.webp",
     alt: "משפחה בחווית עיזים וחיות, שמחה וגילוי משותף",
   },
   nature_hiking: {
-    src: "/תמונות_נושא/family_nature_walk_judean_hills.png",
+    src: "/תמונות_נושא/family_nature_walk_judean_hills.webp",
     alt: "משפחה מוצנעת בטיול, דורות שונים בגילוי טבע משותף",
   },
   spa_wellness: {
@@ -77,23 +77,23 @@ export const PLACES_IMAGES = {
     alt: "חלל שקט ורגוע עם תאורה חמה, מזמן לשקט ושיקום",
   },
   family_cafe: {
-    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.webp",
     alt: "שיחה וקשר בקפה חם, ספרים וחברות במרחק קרוב",
   },
   cultural_site: {
-    src: "/תמונות_נושא/art_gallery_exhibition.png",
+    src: "/תמונות_נושא/art_gallery_exhibition.webp",
     alt: "משפחות דתיות בלימוד וגילוי תרבותי משותף",
   },
   kosher_food: {
-    src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.png",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.webp",
     alt: "ידיים מוצנעות בעבודה מדוקדקת, מקצוע ותרבות כשרה",
   },
   family_dinner: {
-    src: "/תמונות_נושא/featured_family_deal.png",
+    src: "/תמונות_נושא/featured_family_deal.webp",
     alt: "שולחן משפחה מלא דורות שונים, חום וקשר עלבורבי",
   },
   community_gathering: {
-    src: "/תמונות_נושא/children_museum_hall.png",
+    src: "/תמונות_נושא/children_museum_hall.webp",
     alt: "קבוצה מוצנעת בהתאספות משותפת, קהילה וצמיחה",
   },
 };
@@ -105,11 +105,11 @@ export const PLACES_IMAGES = {
  */
 export const COUPONS_IMAGES = {
   coupon_playpark: {
-    src: "/תמונות_נושא/coupon_playpark.png",
+    src: "/תמונות_נושא/coupon_playpark.webp",
     alt: "הורה וילד בתכנון משותף, שמחה בגילוי - פארק משחקים כשר לילדים",
   },
   coupon_restaurant_a: {
-    src: "/תמונות_נושא/coupon_restaurant_a.png",
+    src: "/תמונות_נושא/coupon_restaurant_a.webp",
     alt: "שיחה חמה משפחתית סביב שולחן, חום וקשר - מסעדה כשרה בשרית",
   },
   coupon_animal_farm: {
@@ -121,15 +121,15 @@ export const COUPONS_IMAGES = {
     alt: "רגע שקט וחיוך פנימי, שיקום אישי - מרכז ספא וטיפולים",
   },
   coupon_restaurant_b: {
-    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.webp",
     alt: "דורות משותפות בחיבור משפחתי, מסורת וקשר - מסעדה כשרה חלבית",
   },
   coupon_winery_tasting: {
-    src: "/תמונות_נושא/boutique_winery_barrels.png",
+    src: "/תמונות_נושא/boutique_winery_barrels.webp",
     alt: "רגע של גילוי וטעם, חוויה מלומדת - טעימת יינות כשרה",
   },
   coupon_family_deal: {
-    src: "/תמונות_נושא/featured_family_deal (1).png",
+    src: "/תמונות_נושא/featured_family_deal (1).webp",
     alt: "קבוצה מוצנעת בחיוך משותף, קהילה וערך - חקה משפחתית בלעדית",
   },
 };

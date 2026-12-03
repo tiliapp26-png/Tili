@@ -1,35 +1,42 @@
 :root, .light {
+  /* Pastel Aesthetic: Warm Cream, Soft Sand, Muted Sage, Warm Gold */
+  --cream: #FEF8F1;
+  --sand: #F5E8D8;
+  --sage: #A8B8A0;
+  --gold: #D4A87A;
+  --charcoal: #4A4A4A;
+  
   --background: hsl(43.33 56.25% 93.73%);
   --foreground: hsl(147.27 15.07% 14.31%);
-  --card: hsl(0 0% 100%);
+  --card: #FEF8F1;
   --card-foreground: hsl(147.27 15.07% 14.31%);
-  --popover: hsl(0 0% 100%);
+  --popover: #FEF8F1;
   --popover-foreground: hsl(147.27 15.07% 14.31%);
   --primary: hsl(157.38 49.59% 24.12%);
   --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(41.57 54.04% 53.92%);
   --secondary-foreground: hsl(147.27 15.07% 14.31%);
-  --muted: hsl(43 40% 90%);
+  --muted: #F5E8D8;
   --muted-foreground: hsl(150 10% 39%);
-  --accent: hsl(43 30% 86%);
+  --accent: #A8B8A0;
   --accent-foreground: hsl(147.27 15.07% 14.31%);
   --destructive: hsl(0 65% 45%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(43 25% 82%);
-  --input: hsl(43 25% 82%);
+  --border: #E8D9C8;
+  --input: #E8D9C8;
   --ring: hsl(157.38 49.59% 24.12%);
   --chart-1: hsl(157 49% 24%);
   --chart-2: hsl(41 54% 54%);
   --chart-3: hsl(150 25% 45%);
   --chart-4: hsl(30 35% 60%);
   --chart-5: hsl(0 40% 55%);
-  --sidebar: hsl(43 40% 90%);
+  --sidebar: #F5E8D8;
   --sidebar-foreground: hsl(147.27 15.07% 14.31%);
   --sidebar-primary: hsl(157.38 49.59% 24.12%);
   --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(43 30% 86%);
+  --sidebar-accent: #A8B8A0;
   --sidebar-accent-foreground: hsl(147.27 15.07% 14.31%);
-  --sidebar-border: hsl(43 25% 82%);
+  --sidebar-border: #E8D9C8;
   --sidebar-ring: hsl(157.38 49.59% 24.12%);
   --tw-prose-body: var(--foreground);
   --tw-prose-invert-body: var(--foreground);
@@ -58,37 +65,44 @@
 }
 
 .dark {
+  /* Pastel Aesthetic (Dark Mode): Darker Cream, Sage, Gold */
+  --cream: #2A2A24;
+  --sand: #3A3A30;
+  --sage: #8FA37D;
+  --gold: #E5C492;
+  --charcoal: #E8E8E0;
+  
   --background: hsl(147 22% 12%);
   --foreground: hsl(43 40% 94%);
-  --card: hsl(147 18% 18%);
+  --card: #3A3A30;
   --card-foreground: hsl(43 40% 94%);
-  --popover: hsl(147 18% 16%);
+  --popover: #2A2A24;
   --popover-foreground: hsl(43 40% 94%);
   --primary: hsl(157 45% 65%);
   --primary-foreground: hsl(147 22% 12%);
   --secondary: hsl(41.57 54.04% 53.92%);
   --secondary-foreground: hsl(147.27 15.07% 14.31%);
-  --muted: hsl(147 15% 22%);
+  --muted: #3A3A30;
   --muted-foreground: hsl(43 20% 70%);
-  --accent: hsl(147 15% 24%);
+  --accent: #8FA37D;
   --accent-foreground: hsl(43 40% 94%);
   --destructive: hsl(0 60% 60%);
   --destructive-foreground: hsl(147 22% 9%);
-  --border: hsl(147 15% 26%);
-  --input: hsl(147 15% 26%);
+  --border: #4A4A42;
+  --input: #4A4A42;
   --ring: hsl(157 45% 65%);
   --chart-1: hsl(157 45% 65%);
   --chart-2: hsl(41 50% 62%);
   --chart-3: hsl(150 25% 60%);
   --chart-4: hsl(30 35% 68%);
   --chart-5: hsl(0 40% 66%);
-  --sidebar: hsl(147 18% 18%);
+  --sidebar: #3A3A30;
   --sidebar-foreground: hsl(43 40% 94%);
   --sidebar-primary: hsl(157 45% 65%);
   --sidebar-primary-foreground: hsl(147 22% 12%);
-  --sidebar-accent: hsl(147 15% 24%);
+  --sidebar-accent: #8FA37D;
   --sidebar-accent-foreground: hsl(43 40% 94%);
-  --sidebar-border: hsl(147 15% 26%);
+  --sidebar-border: #4A4A42;
   --sidebar-ring: hsl(157 45% 65%);
   --tw-prose-body: var(--foreground);
   --tw-prose-invert-body: var(--foreground);
@@ -149,6 +163,13 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Pastel Color Palette */
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-charcoal: var(--charcoal);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
