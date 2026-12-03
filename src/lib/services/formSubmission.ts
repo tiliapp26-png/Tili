@@ -18,6 +18,8 @@ export interface BusinessSubmission {
     | "other";
   city: "bet_shemesh" | "ashdod" | "rehovot";
   dealOffer: string;
+  kashrut?: string;
+  tier?: string;
   timestamp?: string;
 }
 

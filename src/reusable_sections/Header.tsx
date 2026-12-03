@@ -79,7 +79,7 @@ function HeaderMenuConsumer() {
           { id: "1", label: "מקומות ובילויים", href: "#ספריית-מקומות" },
           { id: "2", label: "קופונים חמים", href: "#קופונים-חמים" },
           { id: "3", label: "לבעלי עסקים", href: "#הצטרפות-עסקים" },
-          { id: "4", label: "שאלות נפוצות", href: "#שאלות-נפוצות" },
+          { id: "4", label: "שאלות נפוצות", href: "#שאלות-נפוצות-וטיפים" },
         ];
 
   return (
@@ -164,7 +164,7 @@ function MobileMenuConsumer({ onClose }: { onClose: () => void }) {
           { id: "m1", label: "מקומות ובילויים", href: "#ספריית-מקומות" },
           { id: "m2", label: "קופונים חמים", href: "#קופונים-חמים" },
           { id: "m3", label: "לבעלי עסקים", href: "#הצטרפות-עסקים" },
-          { id: "m4", label: "שאלות נפוצות", href: "#שאלות-נפוצות" },
+          { id: "m4", label: "שאלות נפוצות", href: "#שאלות-נפוצות-וטיפים" },
         ];
 
   return <MobileMenuItemsList items={displayItems} onNavigate={onClose} />;

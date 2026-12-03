@@ -19,7 +19,7 @@ export function MobileBottomNav() {
     { key: "home", label: "ראשי", icon: Home, target: "top" },
     { key: "places", label: "מקומות", icon: MapPin, target: "ספריית-מקומות" },
     { key: "coupons", label: "קופונים", icon: Ticket, target: "קופונים-חמים" },
-    { key: "profile", label: "פרופיל", icon: User, target: "הצטרפות-עסקים" },
+    { key: "profile", label: "פרופיל", icon: User, target: "כותרת-עליונה" },
   ];
 
   return (
@@ -32,15 +32,17 @@ export function MobileBottomNav() {
         {items.map(({ key, label, icon: Icon, target }) => (
           <button
             key={key}
+            type="button"
             onClick={() => scrollTo(target, key)}
-            className={`flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl transition-colors ${
+            aria-current={active === key ? "page" : undefined}
+            className={`flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-xl px-3 py-1.5 transition-colors ${
               active === key
                 ? "text-primary"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Icon className={`size-5 ${active === key ? "stroke-[2.5]" : "stroke-2"}`} />
-            <span className="text-[10px] font-medium">{label}</span>
+            <Icon aria-hidden="true" className={`size-5 ${active === key ? "stroke-[2.5]" : "stroke-2"}`} />
+            <span className="text-sm font-medium">{label}</span>
           </button>
         ))}
       </div>

@@ -27,13 +27,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
 import {
   Building2,
   CheckCircle2,
   AlertCircle,
   Loader2,
   Star,
+  ChevronLeft,
+  ChevronRight,
+  Check,
 } from "lucide-react";
 import { submitBusinessFormSupabase } from "@/lib/services/businessSubmissionSupabase";
 import { useAuth } from "@/lib/auth/authContext";
@@ -44,8 +46,38 @@ interface BusinessSignupModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const SIGNUP_STEPS = [
+  "פרטי העסק",
+  "קטגוריה ומיקום",
+  "כשרות וחבילה",
+  "הטבה בלעדית",
+  "סיכום ושליחה",
+];
+
+const CATEGORY_LABELS: Record<BusinessSubmission["businessType"], string> = {
+  restaurant: "מסעדה / קפה",
+  attractions: "אטרקציות / בילויים",
+  accommodation: "צימר / אירוח",
+  farm: "חווה / אתר כפרי",
+  shop: "חנות / דוכן",
+  other: "אחר",
+};
+
+const CITY_LABELS: Record<BusinessSubmission["city"], string> = {
+  bet_shemesh: "בית שמש",
+  ashdod: "אשדוד",
+  rehovot: "רחובות",
+};
+
+const KASHRUT_LABELS: Record<string, string> = {
+  kosher: "כשר",
+  mehadrin: "כשר למהדרין",
+  "mehadrin-strict": "כשר למהדרין מהודרת",
+};
+
 export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalProps) {
   const { user } = useAuth();
+  const [step, setStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -77,8 +109,37 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
       setSuccessMessage(null);
       setFieldErrors({});
       setGeneralError(null);
+      setStep(0);
     }
   }, [open]);
+
+  const validateStep = (): boolean => {
+    const errors: Record<string, string> = {};
+
+    if (step === 0) {
+      if (!businessName.trim()) errors.businessName = "שם העסק הוא שדה חובה";
+      if (!ownerName.trim()) errors.ownerName = "שם בעל העסק הוא שדה חובה";
+      if (!phone.trim()) errors.phone = "מספר טלפון הוא שדה חובה";
+      else if (!/^[\d\-+()\s]{9,}$/.test(phone)) errors.phone = "מספר טלפון אינו חוקי";
+      if (!email.trim()) errors.email = "כתובת דוא״ל היא שדה חובה";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "כתובת דוא״ל אינה חוקית";
+    } else if (step === 1) {
+      if (!category) errors.category = "בחרו קטגוריה";
+      if (!city) errors.city = "בחרו עיר";
+    } else if (step === 2 && !kashrut) {
+      errors.kashrut = "בחרו רמת כשרות";
+    } else if (step === 3 && !couponOffer.trim()) {
+      errors.couponOffer = "ההטבה היא שדה חובה";
+    }
+
+    setFieldErrors((previous) => ({ ...previous, ...errors }));
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleNextStep = () => {
+    setGeneralError(null);
+    if (validateStep()) setStep((current) => Math.min(current + 1, SIGNUP_STEPS.length - 1));
+  };
 
   const validateForm = (): boolean => {
     const errors: Record<string, string> = {};
@@ -102,6 +163,11 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
     e.preventDefault();
     setGeneralError(null);
 
+    if (step < SIGNUP_STEPS.length - 1) {
+      handleNextStep();
+      return;
+    }
+
     if (!validateForm()) {
       setGeneralError("אנא בדקו את השדות המסומנים באדום");
       return;
@@ -118,6 +184,8 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
         businessType: (category as BusinessSubmission["businessType"]) || "other",
         city: (city as BusinessSubmission["city"]) || "bet_shemesh",
         dealOffer: couponOffer,
+        kashrut,
+        tier,
       };
 
       const result = await submitBusinessFormSupabase(submission, user?.id);
@@ -147,7 +215,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="sm:max-w-2xl bg-card text-card-foreground border-border max-h-[90vh] overflow-y-auto"
+        className="max-h-[90dvh] max-w-[calc(100vw-1.5rem)] overflow-y-auto border-border bg-background text-foreground sm:max-w-4xl"
         dir="rtl"
       >
         <DialogHeader className="text-right">
@@ -178,7 +246,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate>
             {generalError && (
               <div className="flex items-start gap-3 p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-sm text-destructive">
                 <AlertCircle className="size-4 mt-0.5 shrink-0" aria-hidden="true" />
@@ -186,8 +254,56 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
               </div>
             )}
 
-            {/* Business Info Row */}
-            <div className="space-y-3">
+            <div className="mb-5 flex items-center justify-between gap-2 md:hidden" aria-label="התקדמות בטופס">
+              {SIGNUP_STEPS.map((label, index) => (
+                <span
+                  key={label}
+                  aria-label={`שלב ${index + 1}: ${label}`}
+                  aria-current={index === step ? "step" : undefined}
+                  className={`h-1.5 flex-1 rounded-full ${index <= step ? "bg-primary" : "bg-muted"}`}
+                />
+              ))}
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-[210px_minmax(0,1fr)]">
+              <aside className="hidden rounded-2xl bg-muted/60 p-4 md:block">
+                <p className="mb-4 text-sm font-bold text-foreground">הצטרפות ל־Tili</p>
+                <ol className="space-y-2">
+                  {SIGNUP_STEPS.map((label, index) => (
+                    <li key={label}>
+                      <button
+                        type="button"
+                        disabled={index > step || isSubmitting}
+                        onClick={() => {
+                          if (index < step) setStep(index);
+                        }}
+                        aria-current={index === step ? "step" : undefined}
+                        className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-right text-sm transition-colors ${
+                          index === step
+                            ? "bg-primary text-primary-foreground"
+                            : index < step
+                              ? "text-primary hover:bg-background"
+                              : "cursor-default text-muted-foreground"
+                        }`}
+                      >
+                        <span className={`flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
+                          index === step
+                            ? "border-primary-foreground/50"
+                            : index < step
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border"
+                        }`}>
+                          {index < step ? <Check className="size-4" aria-hidden="true" /> : index + 1}
+                        </span>
+                        {label}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </aside>
+
+              <div className="min-w-0 space-y-5">
+            {step === 0 && <section className="space-y-3">
               <h3 className="text-sm font-semibold text-foreground">פרטי העסק</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
@@ -282,24 +398,27 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                   )}
                 </div>
               </div>
-            </div>
+            </section>}
 
             {/* Category & Location */}
-            <div className="space-y-3">
+            {step === 1 && <section className="space-y-3">
               <h3 className="text-sm font-semibold text-foreground">קטגוריה ומיקום</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor={categoryId} className="text-xs font-medium">
                     קטגוריה <span className="text-destructive">*</span>
                   </Label>
-                  <Select value={category} onValueChange={setCategory}>
-                    <SelectTrigger className="text-sm">
+                  <Select value={category} onValueChange={(value) => {
+                    setCategory(value);
+                    if (fieldErrors.category) setFieldErrors((previous) => ({ ...previous, category: "" }));
+                  }}>
+                    <SelectTrigger id={categoryId} className="text-sm">
                       <SelectValue placeholder="בחרו קטגוריה" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="restaurant">מסעדה / קפה</SelectItem>
                       <SelectItem value="attractions">אטרקציות / בילויים</SelectItem>
-                      <SelectItem value="accommodation">צימר / הקצאה</SelectItem>
+                      <SelectItem value="accommodation">צימר / אירוח</SelectItem>
                       <SelectItem value="farm">חווה / אתר כפרי</SelectItem>
                       <SelectItem value="shop">חנות / דוכן</SelectItem>
                       <SelectItem value="other">אחר</SelectItem>
@@ -314,8 +433,11 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                   <Label htmlFor={cityId} className="text-xs font-medium">
                     עיר <span className="text-destructive">*</span>
                   </Label>
-                  <Select value={city} onValueChange={setCity}>
-                    <SelectTrigger className="text-sm">
+                  <Select value={city} onValueChange={(value) => {
+                    setCity(value);
+                    if (fieldErrors.city) setFieldErrors((previous) => ({ ...previous, city: "" }));
+                  }}>
+                    <SelectTrigger id={cityId} className="text-sm">
                       <SelectValue placeholder="בחרו עיר" />
                     </SelectTrigger>
                     <SelectContent>
@@ -329,18 +451,21 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                   )}
                 </div>
               </div>
-            </div>
+            </section>}
 
             {/* Kashrut & Tier */}
-            <div className="space-y-3">
+            {step === 2 && <section className="space-y-3">
               <h3 className="text-sm font-semibold text-foreground">כשרות וחבילה</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor={kashruthId} className="text-xs font-medium">
                     רמת כשרות <span className="text-destructive">*</span>
                   </Label>
-                  <Select value={kashrut} onValueChange={setKashrut}>
-                    <SelectTrigger className="text-sm">
+                  <Select value={kashrut} onValueChange={(value) => {
+                    setKashrut(value);
+                    if (fieldErrors.kashrut) setFieldErrors((previous) => ({ ...previous, kashrut: "" }));
+                  }}>
+                    <SelectTrigger id={kashruthId} className="text-sm">
                       <SelectValue placeholder="בחרו רמה" />
                     </SelectTrigger>
                     <SelectContent>
@@ -356,29 +481,31 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
 
                 <div className="space-y-1.5">
                   <Label className="text-xs font-medium">חבילת רשימה</Label>
-                  <div className="flex items-center gap-2">
-                    <Badge
-                      variant={tier === "standard" ? "default" : "outline"}
-                      className="cursor-pointer text-xs py-1 px-2"
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      aria-pressed={tier === "standard"}
+                      className={`flex min-h-11 items-center rounded-full border px-4 text-sm ${tier === "standard" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
                       onClick={() => setTier("standard")}
                     >
                       סטנדרטי
-                    </Badge>
-                    <Badge
-                      variant={tier === "premium" ? "default" : "outline"}
-                      className="cursor-pointer text-xs py-1 px-2"
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={tier === "premium"}
+                      className={`flex min-h-11 items-center rounded-full border px-4 text-sm ${tier === "premium" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
                       onClick={() => setTier("premium")}
                     >
-                      <Star className="size-3 ml-1" aria-hidden="true" />
+                      <Star className="ml-1 size-4" aria-hidden="true" />
                       פרימיום
-                    </Badge>
+                    </button>
                   </div>
                 </div>
               </div>
-            </div>
+            </section>}
 
             {/* Coupon Offer */}
-            <div className="space-y-3">
+            {step === 3 && <section className="space-y-3">
               <h3 className="text-sm font-semibold text-foreground">הטבה בלעדית</h3>
               <div className="space-y-1.5">
                 <Label htmlFor={couponId} className="text-xs font-medium">
@@ -401,32 +528,47 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                   <p className="text-xs text-destructive">{fieldErrors.couponOffer}</p>
                 )}
               </div>
-            </div>
+            </section>}
 
-            <DialogFooter className="gap-2 sm:gap-3 flex-col-reverse sm:flex-row">
+            {step === 4 && (
+              <section className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
+                <h3 className="text-lg font-bold font-serif">בדקו את הפרטים לפני השליחה</h3>
+                <dl className="grid gap-3 text-sm sm:grid-cols-2">
+                  <div><dt className="text-muted-foreground">שם העסק</dt><dd className="font-semibold">{businessName}</dd></div>
+                  <div><dt className="text-muted-foreground">בעל העסק</dt><dd className="font-semibold">{ownerName}</dd></div>
+                  <div><dt className="text-muted-foreground">טלפון</dt><dd className="font-semibold" dir="ltr">{phone}</dd></div>
+                  <div><dt className="text-muted-foreground">דוא״ל</dt><dd className="font-semibold">{email}</dd></div>
+                  <div><dt className="text-muted-foreground">קטגוריה</dt><dd className="font-semibold">{CATEGORY_LABELS[category as BusinessSubmission["businessType"]] ?? category}</dd></div>
+                  <div><dt className="text-muted-foreground">עיר</dt><dd className="font-semibold">{CITY_LABELS[city as BusinessSubmission["city"]] ?? city}</dd></div>
+                  <div><dt className="text-muted-foreground">כשרות</dt><dd className="font-semibold">{KASHRUT_LABELS[kashrut] ?? kashrut}</dd></div>
+                  <div><dt className="text-muted-foreground">חבילה</dt><dd className="font-semibold">{tier === "premium" ? "פרימיום" : "סטנדרטי"}</dd></div>
+                  <div className="sm:col-span-2"><dt className="text-muted-foreground">ההטבה</dt><dd className="whitespace-pre-wrap font-semibold">{couponOffer}</dd></div>
+                </dl>
+              </section>
+            )}
+
+            <DialogFooter className="flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-between">
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => onOpenChange(false)}
-                className="rounded-full"
-              >
-                ביטול
-              </Button>
-              <Button
-                type="submit"
+                onClick={() => step === 0 ? onOpenChange(false) : setStep((current) => current - 1)}
                 disabled={isSubmitting}
-                className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
+                className="min-h-11 rounded-full"
               >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <Loader2 className="size-4 animate-spin" />
-                    שולח...
-                  </span>
-                ) : (
-                  "שלחו את הבקשה"
-                )}
+                {step === 0 ? "ביטול" : <><ChevronRight className="ml-1 size-4" />חזרה</>}
               </Button>
+              {step < SIGNUP_STEPS.length - 1 ? (
+                <Button type="button" onClick={handleNextStep} className="min-h-11 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+                  להמשך <ChevronLeft className="mr-1 size-4" />
+                </Button>
+              ) : (
+                <Button type="submit" disabled={isSubmitting} className="min-h-11 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+                  {isSubmitting ? <span className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" />שולח...</span> : "שלחו את הבקשה"}
+                </Button>
+              )}
             </DialogFooter>
+              </div>
+            </div>
           </form>
         )}
       </DialogContent>

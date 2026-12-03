@@ -147,8 +147,8 @@ export default function PartnersBenefits() {
                 <ImageWithFallback
                   src={BUSINESS_OWNER_IMAGE.src}
                   alt={BUSINESS_OWNER_IMAGE.alt}
-                  className="h-full w-full transition-transform duration-700 ease-out hover:scale-105"
-                  objectFit="cover"
+                  className="h-full w-full"
+                  objectFit="contain"
                   fallbackColor="primary"
                   sizes={BUSINESS_OWNER_IMAGE.sizes}
                   loading="lazy"

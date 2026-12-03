@@ -57,10 +57,10 @@ function FooterNavigation() {
 
   const fallbackLinks = [
     { label: "דף הבית", href: "/" },
-    { label: "ספריית המקומות", href: "#directory" },
-    { label: "קופונים חמים", href: "#coupons" },
-    { label: "הצטרפות עסקים", href: "#merchants" },
-    { label: "שאלות ותשובות", href: "#faq" },
+    { label: "ספריית המקומות", href: "#ספריית-מקומות" },
+    { label: "קופונים חמים", href: "#קופונים-חמים" },
+    { label: "הצטרפות עסקים", href: "#הצטרפות-עסקים" },
+    { label: "שאלות ותשובות", href: "#שאלות-נפוצות-וטיפים" },
   ];
 
   return (
