@@ -222,10 +222,10 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "טעימות יין עם אווירה עלומה",
     code: "BS-WINE-808",
     image: {
-      src: PLACES_IMAGES.spa_wellness.src,
-      srcset: PLACES_IMAGES.spa_wellness.src,
+      src: PLACES_IMAGES.winery_tasting.src,
+      srcset: PLACES_IMAGES.winery_tasting.src,
       sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: "טעימות יין כשרות בעיצוב עלום בחוות יין בוטיק",
+      alt: PLACES_IMAGES.winery_tasting.alt,
     },
     initialRating: 5,
   },

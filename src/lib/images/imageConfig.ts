@@ -84,6 +84,10 @@ export const PLACES_IMAGES = {
     src: "/images/topics/museum-hall-interior.webp",
     alt: "אולם רחב ידיים עם תאורה עדינה ואווירה שקטה ומזמינה",
   },
+  winery_tasting: {
+    src: "/images/topics/place-winery-illustration.svg",
+    alt: "איור של יקב בוטיק בין כרמים וחביות יין",
+  },
   family_cafe: {
     src: "/images/topics/place-family-cafe-illustration.svg",
     alt: "איור של בית קפה משפחתי מואר עם חלונות גדולים וצמחייה",
@@ -144,12 +148,12 @@ export const COUPONS_IMAGES = {
     alt: "זוג בעל עסק מכין ארוחה במטבח",
   },
   coupon_winery_tasting: {
-    src: "/images/topics/winery-boutique-barrels.webp",
-    alt: "חביות יין בחנות בוטיק עם אור אמבר ועץ חם",
+    src: "/images/topics/coupon-winery-illustration.svg",
+    alt: "איור של בקבוק יין וכוסות לחיים בהטבת יקב",
   },
   coupon_family_deal: {
-    src: "/images/topics/family-deal-featured-alt.webp",
-    alt: "דיל משפחתי — שולחן ופעילות משפחתית יחד",
+    src: "/images/topics/coupon-family-deal-illustration.svg",
+    alt: "איור משפחה נהנית מפיקניק משותף בטבע",
   },
 };
 

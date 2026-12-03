@@ -63,7 +63,7 @@ export default function LoginPage() {
       <div className="flex min-h-screen flex-col lg:h-screen lg:flex-row">
         <section
           aria-label="תמונות ומידע על Tili"
-          className="relative hidden min-h-0 w-1/2 overflow-hidden bg-gradient-to-br from-primary/90 to-primary/80 lg:flex"
+          className="relative order-last h-48 w-full overflow-hidden bg-gradient-to-br from-primary/90 to-primary/80 lg:order-first lg:flex lg:h-full lg:w-1/2"
         >
           <div className="absolute inset-0">
             {SHOWCASE_IMAGES.map((image, index) => (
@@ -93,7 +93,7 @@ export default function LoginPage() {
             <div className="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent" />
           </div>
 
-          <div className="relative z-10 flex h-full w-full flex-col justify-end p-8 text-white sm:p-12">
+          <div className="relative z-10 flex h-full w-full flex-col justify-end p-4 text-white sm:p-8 lg:p-12">
             <h2
               key={`headline-${currentImageIndex}`}
               className="mb-3 animate-in fade-in slide-in-from-bottom-4 font-serif text-3xl font-bold leading-tight duration-500 sm:text-4xl"
@@ -106,7 +106,7 @@ export default function LoginPage() {
             >
               {currentImage.caption}
             </p>
-            <div className="flex min-h-11 items-center gap-2">
+            <div className="hidden min-h-11 items-center gap-2 lg:flex">
               {SHOWCASE_IMAGES.map((image, index) => (
                 <button
                   key={image.src}
@@ -126,7 +126,7 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <section className="flex min-h-[calc(100dvh-12rem)] w-full flex-1 items-center justify-center bg-background px-4 py-8 lg:min-h-0 lg:w-1/2">
+        <section className="order-first flex min-h-[calc(100dvh-12rem)] w-full flex-1 items-center justify-center bg-background px-4 py-8 lg:order-last lg:min-h-0 lg:w-1/2">
           <div className="w-full max-w-sm">
             <header className="mb-8 text-center">
               <div className="mb-4 flex justify-center">
@@ -255,20 +255,6 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <section className="relative h-48 overflow-hidden bg-gradient-to-br from-primary to-primary/80 lg:hidden" aria-label="תמונת אווירה">
-          <ImageWithFallback
-            src={currentImage.src}
-            alt={currentImage.alt}
-            className="h-full w-full"
-            objectFit="cover"
-            fallbackColor="primary"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/40 to-primary/20" />
-          <div className="absolute inset-0 flex flex-col justify-end p-4 text-white">
-            <h2 className="mb-1 font-serif text-lg font-bold">{currentImage.headline}</h2>
-            <p className="line-clamp-2 text-xs text-white/90">{currentImage.caption}</p>
-          </div>
-        </section>
       </div>
     </main>
   );

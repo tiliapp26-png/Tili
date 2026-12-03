@@ -5,6 +5,11 @@ import {
   Send,
 } from "lucide-react";
 import {
+  FunctionsFetchError,
+  FunctionsHttpError,
+  FunctionsRelayError,
+} from "@supabase/supabase-js";
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -227,6 +232,38 @@ function AccessibilityWidget() {
 
 type ChatMessage = { role: "user" | "model"; text: string };
 
+async function getTuliErrorMessage(error: unknown): Promise<string> {
+  if (error instanceof FunctionsFetchError) {
+    return "לא הצלחנו להתחבר לפונקציית טולי AI. ייתכן שהיא עדיין לא נפרסה בפרויקט Supabase של האתר.";
+  }
+  if (error instanceof FunctionsRelayError) {
+    return "שרת Supabase לא הצליח להפעיל את טולי כרגע. נסו שוב בעוד רגע.";
+  }
+  if (error instanceof FunctionsHttpError) {
+    const response = error.context;
+    if (response instanceof Response) {
+      if (response.status === 404) {
+        return "פונקציית טולי AI אינה פרוסה בפרויקט Supabase של האתר.";
+      }
+      try {
+        const body: unknown = await response.clone().json();
+        if (
+          typeof body === "object" &&
+          body !== null &&
+          "error" in body &&
+          typeof body.error === "string"
+        ) {
+          return body.error;
+        }
+      } catch {
+        return "שירות טולי AI החזיר שגיאה. נסו שוב בעוד רגע.";
+      }
+    }
+    return "שירות טולי AI החזיר שגיאה. נסו שוב בעוד רגע.";
+  }
+  return error instanceof Error ? error.message : "לא הצלחנו להתחבר עכשיו. נסו שוב.";
+}
+
 function Mascot() {
   return (
     <svg className="tuli-mascot size-9" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -282,12 +319,12 @@ function TuliAIWidget() {
       const { data, error } = await supabase.functions.invoke<{ text: string }>("tuli-ai", {
         body: { messages: nextMessages.slice(1).slice(-12).map(({ role, text: message }) => ({ role, text: message })) },
       });
-      if (error) throw new Error(error.message);
+      if (error) throw error;
       if (!data?.text) throw new Error("לא התקבלה תשובה מטולי AI.");
       setMessages((current) => [...current, { role: "model", text: data.text }]);
     } catch (error) {
       console.error("Tuli AI request failed:", error);
-      setErrorMessage(error instanceof Error ? error.message : "לא הצלחנו להתחבר עכשיו. נסו שוב.");
+      setErrorMessage(await getTuliErrorMessage(error));
     } finally {
       setIsSending(false);
     }
