@@ -13,6 +13,13 @@ export interface SavedItem {
 }
 
 const STORAGE_KEY = "tili_saved_items";
+const SAVED_ITEMS_EVENT = "tili-saved-items-updated";
+
+function notifySavedItemsUpdated() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(SAVED_ITEMS_EVENT));
+  }
+}
 
 /**
  * Get all saved items from localStorage
@@ -20,7 +27,15 @@ const STORAGE_KEY = "tili_saved_items";
 export function getSavedItems(): SavedItem[] {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    if (!stored) return [];
+    const parsed: unknown = JSON.parse(stored);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is SavedItem =>
+        typeof item?.id === "string" &&
+        (item.type === "place" || item.type === "coupon") &&
+        typeof item.name === "string"
+    );
   } catch {
     return [];
   }
@@ -46,6 +61,7 @@ export function addSavedItem(id: string, type: SavedItemType, name: string): voi
       timestamp: Date.now(),
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    notifySavedItemsUpdated();
   }
 }
 
@@ -55,6 +71,7 @@ export function addSavedItem(id: string, type: SavedItemType, name: string): voi
 export function removeSavedItem(id: string): void {
   const items = getSavedItems().filter((item) => item.id !== id);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  notifySavedItemsUpdated();
 }
 
 /**
@@ -86,4 +103,14 @@ export function getSavedItemsByType(type: SavedItemType): SavedItem[] {
  */
 export function clearAllSavedItems(): void {
   localStorage.removeItem(STORAGE_KEY);
+  notifySavedItemsUpdated();
+}
+
+export function subscribeToSavedItems(listener: () => void): () => void {
+  window.addEventListener(SAVED_ITEMS_EVENT, listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    window.removeEventListener(SAVED_ITEMS_EVENT, listener);
+    window.removeEventListener("storage", listener);
+  };
 }

@@ -7,6 +7,7 @@
 "use client";
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth/authContext";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,10 +19,13 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 import { LogOut, User, Heart, Sparkles, LogIn } from "lucide-react";
+import { ProUpgradeModal } from "@/components/modals/ProUpgradeModal";
 
 export function AuthMenuButton() {
   const { user, signInWithGoogle, signOut, isDemoMode } = useAuth();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   if (!user) {
     return (
@@ -38,6 +42,7 @@ export function AuthMenuButton() {
   }
 
   return (
+    <>
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
         <Button
@@ -75,7 +80,7 @@ export function AuthMenuButton() {
 
         <DropdownMenuItem
           className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted"
-          onClick={() => { setIsOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+          onClick={() => { setIsOpen(false); navigate("/account"); }}
         >
           <User className="size-4 ml-2 text-primary" aria-hidden="true" />
           <span>{user.name}</span>
@@ -85,8 +90,7 @@ export function AuthMenuButton() {
           className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted"
           onClick={() => {
             setIsOpen(false);
-            const el = document.getElementById("ספריית-מקומות");
-            if (el) el.scrollIntoView({ behavior: "smooth" });
+            navigate("/saved");
           }}
         >
           <Heart className="size-4 ml-2 text-secondary" aria-hidden="true" />
@@ -98,8 +102,7 @@ export function AuthMenuButton() {
             className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted text-primary font-semibold"
             onClick={() => {
               setIsOpen(false);
-              const el = document.getElementById("הצטרפות-עסקים");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
+              setUpgradeOpen(true);
             }}
           >
             <Sparkles className="size-4 ml-2 text-secondary" aria-hidden="true" />
@@ -117,7 +120,7 @@ export function AuthMenuButton() {
 
         <DropdownMenuItem
           onClick={() => {
-            signOut();
+            void signOut();
             setIsOpen(false);
           }}
           className="cursor-pointer text-xs text-muted-foreground p-2.5 rounded-md hover:bg-destructive/10 hover:text-destructive"
@@ -127,5 +130,7 @@ export function AuthMenuButton() {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    <ProUpgradeModal open={upgradeOpen} onOpenChange={setUpgradeOpen} triggeredBy="menu" />
+    </>
   );
 }

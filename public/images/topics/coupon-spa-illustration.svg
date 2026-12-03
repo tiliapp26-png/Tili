@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">רגע של רוגע וספא</title>
+  <desc id="desc">איור מקורי של בריכת ספא שקטה עם אבנים ועלי זית</desc>
+  <defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#b8d1c0"/><stop offset="1" stop-color="#557a68"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="#f3eddf"/>
+  <path d="M0 520c180-65 370-65 585 0s420 65 615 0v380H0Z" fill="url(#water)"/>
+  <path d="M0 560c218 55 402 55 600 0s383-55 600 0" fill="none" stroke="#e9e1d0" stroke-width="15" opacity=".7"/>
+  <g fill="#718568"><ellipse cx="202" cy="236" rx="116" ry="48" transform="rotate(-28 202 236)"/><ellipse cx="310" cy="307" rx="105" ry="43" transform="rotate(22 310 307)"/><ellipse cx="978" cy="237" rx="123" ry="50" transform="rotate(28 978 237)"/></g>
+  <g fill="#c7b8a0" stroke="#a6967c" stroke-width="6">
+    <ellipse cx="475" cy="682" rx="93" ry="55"/><ellipse cx="606" cy="661" rx="112" ry="66"/><ellipse cx="751" cy="692" rx="103" ry="58"/>
+  </g>
+  <g fill="#f5f0e8" opacity=".85"><circle cx="447" cy="484" r="14"/><circle cx="542" cy="453" r="10"/><circle cx="680" cy="486" r="12"/><circle cx="802" cy="455" r="9"/></g>
+  <path d="M600 552c-46-55-104-9 0 89 104-98 46-144 0-89Z" fill="#f3d9a0"/>
+</svg>

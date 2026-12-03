@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">חווה משפחתית</title>
+  <desc id="desc">איור מקורי של עזים וחווה ירוקה ביום שמש</desc>
+  <rect width="1200" height="900" fill="#dbe7cc"/>
+  <circle cx="930" cy="170" r="82" fill="#f0c77d"/>
+  <path d="M0 430c210-160 360-110 535-40 207 83 399-120 665-15v525H0Z" fill="#91aa78"/>
+  <path d="M0 570c235-119 438-79 615 3 227 106 375-35 585-69v396H0Z" fill="#638354"/>
+  <path d="M0 735h1200v165H0Z" fill="#405f3b"/>
+  <path d="M75 558 270 420l196 138v165H75Z" fill="#bc8a59"/>
+  <path d="M43 566 270 386l229 180Z" fill="#704f37"/>
+  <rect x="216" y="614" width="100" height="109" fill="#f1dfbd"/>
+  <g fill="#fffaf0" stroke="#594a3a" stroke-width="7">
+    <ellipse cx="628" cy="646" rx="123" ry="79"/>
+    <circle cx="738" cy="588" r="57"/>
+    <path d="M704 543q-50-47-57 8m115-14q49-47 57 8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="899" cy="689" rx="112" ry="71"/>
+    <circle cx="997" cy="637" r="49"/>
+    <path d="M968 600q-42-42-49 5m99-8q42-42 49 5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g fill="#55483a"><circle cx="723" cy="580" r="6"/><circle cx="751" cy="580" r="6"/><circle cx="982" cy="630" r="5"/><circle cx="1007" cy="630" r="5"/></g>
+  <path d="M620 712v84m72-84v84m164-37v66m70-66v66" stroke="#55483a" stroke-width="13" stroke-linecap="round"/>
+  <path d="M546 605q33-27 60 0m238 48q32-25 57 0" fill="none" stroke="#d1a578" stroke-width="11" stroke-linecap="round"/>
+</svg>

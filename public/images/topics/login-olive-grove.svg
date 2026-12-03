@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+  <title id="title">שביל ירוק בחורשת זיתים</title>
+  <desc id="desc">איור מקורי של שביל מתפתל בין גבעות ועצי זית באור שקיעה</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9c9b9"/><stop offset="1" stop-color="#f2d6a0"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#71866a"/><stop offset="1" stop-color="#2d4a2f"/></linearGradient>
+    <linearGradient id="path" x2="0" y2="1"><stop stop-color="#dfc18d"/><stop offset="1" stop-color="#a97e4e"/></linearGradient>
+  </defs>
+  <rect width="1200" height="1000" fill="url(#sky)"/>
+  <circle cx="850" cy="270" r="115" fill="#fff1c8" opacity=".82"/>
+  <path d="M0 520 230 360l190 130 210-210 220 205 180-130 170 130v515H0Z" fill="#92a286"/>
+  <path d="m0 615 220-145 190 135 205-220 240 230 190-150 155 115v420H0Z" fill="url(#hill)"/>
+  <path d="M410 1000c80-170 220-248 260-382 27-91-6-171-37-270 113 76 190 169 169 283-22 119-147 214-206 369Z" fill="url(#path)"/>
+  <g fill="#35563a">
+    <path d="M90 655c-40-83-19-171 31-228 65 34 95 120 67 201-20 58-67 81-98 27Z"/>
+    <path d="M190 600c-17-97 27-164 94-193 52 60 51 149 2 207-39 45-86 49-96-14Z"/>
+    <path d="M1050 622c-29-93 2-174 62-215 59 47 77 136 37 208-30 54-80 67-99 7Z"/>
+    <path d="M925 567c-7-99 47-160 117-178 43 67 29 155-27 204-45 38-92 34-90-26Z"/>
+  </g>
+  <g fill="#84986d" opacity=".9"><ellipse cx="145" cy="498" rx="90" ry="38"/><ellipse cx="270" cy="430" rx="78" ry="34"/><ellipse cx="1090" cy="467" rx="88" ry="37"/><ellipse cx="990" cy="423" rx="75" ry="33"/></g>
+  <path d="M0 850c205-59 362-54 514 17 166 78 420 75 686-17v150H0Z" fill="#2d4a2f" opacity=".55"/>
+</svg>

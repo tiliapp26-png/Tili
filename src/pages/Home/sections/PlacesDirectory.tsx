@@ -11,7 +11,8 @@ import {
   Calendar,
   Sparkles,
   SearchX,
-  X
+  Info,
+  Bookmark,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,6 +36,7 @@ import {
 } from "@/components/ui/dialog";
 import { ImageWithFallback, useLazyImageLoad } from "@/components/ui/ImageWithFallback";
 import { PLACES_IMAGES } from "@/lib/images/imageConfig";
+import { isSaved, toggleSaved } from "@/lib/storage/savedItems";
 
 interface PlaceItem {
   id: string;
@@ -318,6 +320,8 @@ export default function PlacesDirectory() {
   const [selectedCity, setSelectedCity] = useState<string>("all");
   const [accessibleOnly, setAccessibleOnly] = useState<boolean>(false);
   const [activeCouponPlace, setActiveCouponPlace] = useState<PlaceItem | null>(null);
+  const [detailPlace, setDetailPlace] = useState<PlaceItem | null>(null);
+  const [detailPlaceSaved, setDetailPlaceSaved] = useState(false);
   const [ratings, setRatings] = useState<Record<string, number>>(() =>
     PLACES_DATA.reduce((acc, place) => ({ ...acc, [place.id]: place.initialRating }), {})
   );
@@ -635,6 +639,18 @@ export default function PlacesDirectory() {
                       <Ticket className="size-3.5" aria-hidden="true" />
                       קבלת קופון
                     </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setDetailPlace(place);
+                        setDetailPlaceSaved(isSaved(place.id));
+                      }}
+                      className="min-h-11 w-full rounded-full text-sm"
+                    >
+                      <Info className="ml-1.5 size-4" aria-hidden="true" />
+                      פרטים על העסק
+                    </Button>
                   </div>
                 </div>
               </article>
@@ -642,6 +658,44 @@ export default function PlacesDirectory() {
           </div>
         )}
       </div>
+
+      <Dialog
+        open={Boolean(detailPlace)}
+        onOpenChange={(open) => {
+          if (!open) setDetailPlace(null);
+        }}
+      >
+        <DialogContent className="max-h-[85dvh] overflow-y-auto rounded-2xl border-border bg-card text-card-foreground sm:max-w-lg" dir="rtl">
+          <DialogHeader className="text-right">
+            <DialogTitle className="font-serif text-2xl">{detailPlace?.name}</DialogTitle>
+            <DialogDescription>{detailPlace?.city} · {detailPlace?.kashrut}</DialogDescription>
+          </DialogHeader>
+          {detailPlace && (
+            <div className="space-y-5">
+              <p className="text-sm leading-7 text-muted-foreground">{detailPlace.desc}</p>
+              <dl className="grid gap-3 rounded-2xl bg-muted/50 p-4 text-sm sm:grid-cols-2">
+                <div><dt className="text-muted-foreground">כשרות</dt><dd className="font-semibold">{detailPlace.kashrut}</dd></div>
+                <div><dt className="text-muted-foreground">שבת</dt><dd className="font-semibold">{detailPlace.shabbat}</dd></div>
+                <div><dt className="text-muted-foreground">נגישות</dt><dd className="font-semibold">{detailPlace.accessText}</dd></div>
+                <div><dt className="text-muted-foreground">אווירה</dt><dd className="font-semibold">{detailPlace.caption}</dd></div>
+                <div className="sm:col-span-2"><dt className="text-muted-foreground">הטבה בלעדית</dt><dd className="font-semibold text-primary">{detailPlace.deal}</dd></div>
+              </dl>
+              <Button
+                type="button"
+                variant={detailPlaceSaved ? "secondary" : "outline"}
+                className="min-h-11 w-full rounded-full"
+                onClick={() => {
+                  const saved = toggleSaved(detailPlace.id, "place", detailPlace.name);
+                  setDetailPlaceSaved(saved);
+                }}
+              >
+                <Bookmark className={`ml-2 size-4 ${detailPlaceSaved ? "fill-current" : ""}`} aria-hidden="true" />
+                {detailPlaceSaved ? "הסר מהמקומות השמורים" : "שמור את המקום"}
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Coupon Modal Dialog */}
       <Dialog

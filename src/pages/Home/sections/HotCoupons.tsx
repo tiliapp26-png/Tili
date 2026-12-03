@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Calendar,
   ChevronLeft,
@@ -11,6 +11,7 @@ import {
   Sparkles,
   Tag,
   Ticket,
+  Bookmark,
 } from "lucide-react";
 import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import { A11y, Navigation } from "swiper/modules";
@@ -31,6 +32,7 @@ import {
 } from "@/components/ui/dialog";
 import { ImageWithFallback, useImagePreloader, useSmartImagePreload } from "@/components/ui/ImageWithFallback";
 import { COUPONS_IMAGES } from "@/lib/images/imageConfig";
+import { getSavedItems, subscribeToSavedItems, toggleSaved } from "@/lib/storage/savedItems";
 
 interface CouponItem {
   id: string;
@@ -156,7 +158,7 @@ function CarouselControls() {
       <Button
         variant="outline"
         size="icon"
-        className="size-9 rounded-full border-border bg-card text-foreground hover:bg-muted"
+        className="size-11 rounded-full border-border bg-card text-foreground hover:bg-muted"
         aria-label="לקופון הבא"
         onClick={() => swiper.slidePrev()}
       >
@@ -165,7 +167,7 @@ function CarouselControls() {
       <Button
         variant="outline"
         size="icon"
-        className="size-9 rounded-full border-border bg-card text-foreground hover:bg-muted"
+        className="size-11 rounded-full border-border bg-card text-foreground hover:bg-muted"
         aria-label="לקופון הקודם"
         onClick={() => swiper.slideNext()}
       >
@@ -178,6 +180,13 @@ function CarouselControls() {
 export default function HotCoupons() {
   const [selectedCoupon, setSelectedCoupon] = useState<CouponItem | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [savedCouponIds, setSavedCouponIds] = useState<string[]>(() =>
+    getSavedItems().filter((saved) => saved.type === "coupon").map((saved) => saved.id)
+  );
+
+  useEffect(() => subscribeToSavedItems(() => {
+    setSavedCouponIds(getSavedItems().filter((saved) => saved.type === "coupon").map((saved) => saved.id));
+  }), []);
 
   // Performance: Only preload first 2 coupons (visible in carousel)
   // Load rest with low priority (idle time)
@@ -198,10 +207,10 @@ export default function HotCoupons() {
     validity: "תוקף ההטבה: עד סוף החודש הנוכחי",
     code: "TILI-WEEK-40",
     image: {
-      src: COUPONS_IMAGES.coupon_family_deal.src,
-      srcset: COUPONS_IMAGES.coupon_family_deal.src,
+      src: "/images/topics/coupon-featured-banner.svg",
+      srcset: "/images/topics/coupon-featured-banner.svg",
       sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
-      alt: COUPONS_IMAGES.coupon_family_deal.alt,
+      alt: "איור משפחתי מקורי של טיול בטבע",
     },
   };
 
@@ -385,14 +394,27 @@ export default function HotCoupons() {
                         <Calendar className="size-3.5 text-primary" />
                         <span>{item.validity}</span>
                       </div>
-                      <Button
-                        onClick={() => handleOpenDialog(item)}
-                        variant="default"
-                        className="w-full rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90"
-                      >
-                        <Ticket className="size-4" />
-                        <span>קבלת קופון</span>
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={() => handleOpenDialog(item)}
+                          variant="default"
+                          className="min-h-11 flex-1 rounded-full bg-primary font-medium text-primary-foreground hover:bg-primary/90"
+                        >
+                          <Ticket className="size-4" />
+                          <span>קבלת קופון</span>
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          className="size-11 shrink-0 rounded-full"
+                          aria-label={savedCouponIds.includes(item.id) ? `הסר את ${item.name} מהשמורים` : `שמור את ${item.name}`}
+                          aria-pressed={savedCouponIds.includes(item.id)}
+                          onClick={() => toggleSaved(item.id, "coupon", item.name)}
+                        >
+                          <Bookmark className={`size-4 ${savedCouponIds.includes(item.id) ? "fill-current text-primary" : ""}`} aria-hidden="true" />
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>

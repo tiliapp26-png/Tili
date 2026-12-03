@@ -5,12 +5,15 @@ import HomePage from "./pages/Home/Home"
 import SearchTemplatePage from "./templates/SearchTemplate/SearchTemplate"
 import NotFoundTemplatePage from "./templates/NotFoundTemplate/NotFoundTemplate"
 import SinglePostTemplatePage from "./templates/SinglePostTemplate/SinglePostTemplate"
+import AccountPage from "./pages/AccountPage"
+import SavedItemsPage from "./pages/SavedItemsPage"
+import { FloatingTools } from "@/components/common/FloatingTools"
 
 function AppRoutes() {
     const location = useLocation();
 
     return (
-
+      <>
             <Routes key={location.pathname} >
             <Route path="/" element={
               <AuthGuard>
@@ -38,8 +41,19 @@ function AppRoutes() {
                 <SinglePostTemplatePage />
               </AuthGuard>
             } />
+            <Route path="/account" element={
+              <AuthGuard>
+                <AccountPage />
+              </AuthGuard>
+            } />
+            <Route path="/saved" element={
+              <AuthGuard>
+                <SavedItemsPage />
+              </AuthGuard>
+            } />
             </Routes>
-            
+            <FloatingTools />
+      </>
     );
 }
 

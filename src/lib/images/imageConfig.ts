@@ -34,8 +34,8 @@ export const LOGIN_CAROUSEL_IMAGES = [
  * Family walking through olive grove — warmth, tradition, outdoors.
  */
 export const HERO_BACKGROUND_IMAGE = {
-  src: "/images/topics/family-hiking-nature.webp",
-  alt: "משפחה עם ילד קטן מטיילת בנתיב בין עצי זית בנוף הררי",
+  src: "/images/topics/image-edited-generic.webp",
+  alt: "משפחה מבלה יחד בחיק הטבע",
   sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
 };
 
@@ -57,8 +57,8 @@ export const HERO_BACKGROUND_IMAGE = {
  */
 export const PLACES_IMAGES = {
   restaurant_a_interior: {
-    src: "/images/topics/cafe-interior-warm.webp",
-    alt: "חלל מסעדה חם עם שולחנות עץ, סלי לחם טריים ואור נרות",
+    src: "/images/topics/place-restaurant-interior-illustration.svg",
+    alt: "איור של מסעדה משפחתית חמימה עם שולחנות עץ ואור חם",
   },
   restaurant_b_marina: {
     src: "/images/topics/patio-restaurant-seating.webp",
@@ -73,20 +73,20 @@ export const PLACES_IMAGES = {
     alt: "אזור משחקים מקורה לפעוטות עם מתקני טיפוס צבעוניים ורצפה רכה",
   },
   animal_farm: {
-    src: "/images/topics/farm-animals-goats.webp",
-    alt: "עיזות על שדה ירוק בשקיעה זהובה עם גדר עץ ועצים גדולים",
+    src: "/images/topics/place-farm-illustration.svg",
+    alt: "איור של חווה ירוקה עם עיזים ומשק",
   },
   nature_hiking: {
-    src: "/images/topics/family-hiking-nature.webp",
-    alt: "משפחה עם ילד קטן מטיילת בנתיב בין עצי זית בנוף הררי",
+    src: "/images/topics/place-nature-hiking-illustration.svg",
+    alt: "איור של משפחה מטיילת בשביל ירוק בין הרים ועצים",
   },
   spa_wellness: {
     src: "/images/topics/museum-hall-interior.webp",
     alt: "אולם רחב ידיים עם תאורה עדינה ואווירה שקטה ומזמינה",
   },
   family_cafe: {
-    src: "/images/topics/interior-bright-modern.webp",
-    alt: "חלל מואר ונקי עם ריהוט מינימליסטי ואור טבעי",
+    src: "/images/topics/place-family-cafe-illustration.svg",
+    alt: "איור של בית קפה משפחתי מואר עם חלונות גדולים וצמחייה",
   },
   cultural_site: {
     src: "/images/topics/gallery-art-exhibition.webp",
@@ -124,11 +124,11 @@ export const PLACES_IMAGES = {
  */
 export const COUPONS_IMAGES = {
   coupon_playpark: {
-    src: "/images/topics/playground-children-outdoor.webp",
+    src: "/images/topics/coupon-playground.webp",
     alt: "ילדים משחקים בגינת שעשועים חוצה עם מתקני עץ וחול",
   },
   coupon_restaurant_a: {
-    src: "/images/topics/cafe-interior-warm.webp",
+    src: "/images/topics/coupon-restaurant.webp",
     alt: "שולחן עץ עם לחמים טריים וכוס קפה — בית קפה כשר חמים",
   },
   coupon_animal_farm: {
@@ -136,12 +136,12 @@ export const COUPONS_IMAGES = {
     alt: "עיזות על שדה ירוק בשקיעה — חוות חיות בטבע",
   },
   coupon_spa_center: {
-    src: "/images/topics/museum-hall-interior.webp",
-    alt: "חלל מרווח ורגוע עם תאורה עדינה — מרכז ספא ורוגע",
+    src: "/images/topics/coupon-spa-illustration.svg",
+    alt: "בריכת ספא שקטה עם אבנים ועלי זית",
   },
   coupon_restaurant_b: {
-    src: "/images/topics/patio-restaurant-seating.webp",
-    alt: "שולחנות ישיבה בחצר מסעדה עם פרחים צהובים",
+    src: "/images/topics/business-owner-welcoming-family.webp",
+    alt: "זוג בעל עסק מכין ארוחה במטבח",
   },
   coupon_winery_tasting: {
     src: "/images/topics/winery-boutique-barrels.webp",
@@ -158,8 +158,8 @@ export const COUPONS_IMAGES = {
  * Welcoming business owner couple cooking — warm, family-oriented.
  */
 export const BUSINESS_OWNER_IMAGE = {
-  src: "/images/topics/business-owner-welcoming-family.webp",
-  alt: "זוג מבשל יחד במטבח מקצועי חם — בעל עסק ומשפחה",
+  src: "/images/topics/business-partner-illustration.svg",
+  alt: "איור של בעלת עסק מקבלת משפחה בבית קפה",
   sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
 };
 
