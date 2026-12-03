@@ -234,7 +234,7 @@ type ChatMessage = { role: "user" | "model"; text: string };
 
 async function getTuliErrorMessage(error: unknown): Promise<string> {
   if (error instanceof FunctionsFetchError) {
-    return "לא הצלחנו להתחבר לפונקציית טולי AI. ייתכן שהיא עדיין לא נפרסה בפרויקט Supabase של האתר.";
+    return "לא הצלחנו להגיע לשרת של טולי AI. בדקו את החיבור ונסו שוב.";
   }
   if (error instanceof FunctionsRelayError) {
     return "שרת Supabase לא הצליח להפעיל את טולי כרגע. נסו שוב בעוד רגע.";
