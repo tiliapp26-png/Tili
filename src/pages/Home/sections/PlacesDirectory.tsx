@@ -220,8 +220,8 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "טעימות יין עם אווירה עלומה",
     code: "BS-WINE-808",
     image: {
-      src: "https://images.unsplash.com/photo-1510812431401-2d17e0862ad0?w=800&h=600&fit=crop&q=85",
-      srcset: "https://images.unsplash.com/photo-1510812431401-2d17e0862ad0?w=800&h=600&fit=crop&q=85",
+      src: PLACES_IMAGES.spa_wellness.src,
+      srcset: PLACES_IMAGES.spa_wellness.src,
       sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
       alt: "טעימות יין כשרות בעיצוב עלום בחוות יין בוטיק",
     },
@@ -241,8 +241,8 @@ const PLACES_DATA: PlaceItem[] = [
     caption: "אולם הגלריה והמיצגים התרבותיים",
     code: "REH-ART-909",
     image: {
-      src: "https://images.unsplash.com/photo-1578301978162-7aae4d755742?w=800&h=600&fit=crop&q=85",
-      srcset: "https://images.unsplash.com/photo-1578301978162-7aae4d755742?w=800&h=600&fit=crop&q=85",
+      src: PLACES_IMAGES.cultural_site.src,
+      srcset: PLACES_IMAGES.cultural_site.src,
       sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
       alt: "גלריית אמנות יהודית עכשווית עם תערוכות מתחלפות",
     },

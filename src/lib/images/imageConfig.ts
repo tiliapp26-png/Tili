@@ -24,10 +24,10 @@ export const LOGIN_CAROUSEL_IMAGES = [
     alt: "משפחה מוצנעת של דורות שונים בחיבור אמיתי וחם, בתאורה עדינה",
   },
   {
-    src: "/תמונות_נושא/business_owner_welcoming_family.webp",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.webp",
     headline: "חסכנו ונהנו עם קופונים בלעדיים",
     caption: "הנחות מיוחדות וטובות ממש בשבילכם",
-    alt: "אדם מוצנע מסקרן אתר משומר ומתוכנן בתלווי אור חם, המשדר ניהול מהימן",
+    alt: "חלל מודרני וחם, משדר ניהול מהימן ודאגה לקשר עם הקהילה",
   },
 ];
 
@@ -73,7 +73,7 @@ export const PLACES_IMAGES = {
     alt: "משפחה מוצנעת בטיול, דורות שונים בגילוי טבע משותף",
   },
   spa_wellness: {
-    src: "/תמונות_נושא/wellness_center_pool.webp",
+    src: "/תמונות_נושא/children_museum_hall.webp",
     alt: "חלל שקט ורגוע עם תאורה חמה, מזמן לשקט ושיקום",
   },
   family_cafe: {
@@ -113,11 +113,11 @@ export const COUPONS_IMAGES = {
     alt: "שיחה חמה משפחתית סביב שולחן, חום וקשר - מסעדה כשרה בשרית",
   },
   coupon_animal_farm: {
-    src: "/תמונות_נושא/coupon_animal_farm.webp",
+    src: "/תמונות_נושא/animal_farm_goats.webp",
     alt: "משפחה בחווית גילוי טבע, שמחה משותפת - חוות חיות כשרה",
   },
   coupon_spa_center: {
-    src: "/תמונות_נושא/wellness_center_pool.webp",
+    src: "/תמונות_נושא/children_museum_hall.webp",
     alt: "רגע שקט וחיוך פנימי, שיקום אישי - מרכז ספא וטיפולים",
   },
   coupon_restaurant_b: {
@@ -140,8 +140,8 @@ export const COUPONS_IMAGES = {
  * Shows real owner in their space with genuine pride/welcome
  */
 export const BUSINESS_OWNER_IMAGE = {
-  src: "/תמונות_נושא/business_owner_welcoming_family.webp",
-  alt: "בעל עסק מקומי דתי מקבל בחיוך אמיתי, משדר ודאגה לקשר עם הקהילה שלו",
+  src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.webp",
+  alt: "חלל מודרני וחם, משדר ודאגה לקשר עם הקהילה המקומית",
   sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
 };
 
