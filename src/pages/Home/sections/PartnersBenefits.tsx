@@ -148,7 +148,7 @@ export default function PartnersBenefits() {
                   src={BUSINESS_OWNER_IMAGE.src}
                   alt={BUSINESS_OWNER_IMAGE.alt}
                   className="h-full w-full transition-transform duration-700 ease-out hover:scale-105"
-                  objectFit="contain"
+                  objectFit="cover"
                   fallbackColor="primary"
                   sizes={BUSINESS_OWNER_IMAGE.sizes}
                   loading="lazy"

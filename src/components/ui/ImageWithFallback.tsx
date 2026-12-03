@@ -94,8 +94,6 @@ export function ImageWithFallback({
   const imgStyle: React.CSSProperties = {
     objectFit,
     objectPosition,
-    ...(width && { width }),
-    ...(height && { height }),
   };
 
   // If image loaded successfully, show it

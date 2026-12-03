@@ -253,7 +253,7 @@ export default function HotCoupons() {
                 src={bannerItem.image.src}
                 alt={bannerItem.image.alt}
                 className="h-full w-full"
-                objectFit="contain"
+                objectFit="cover"
                 fallbackColor="primary"
                 sizes={bannerItem.image.sizes}
                 fetchPriority="auto"
@@ -348,7 +348,7 @@ export default function HotCoupons() {
                       src={item.image.src}
                       alt={item.image.alt}
                       className="h-full w-full transition-transform duration-500 group-hover:scale-105"
-                      objectFit="contain"
+                      objectFit="cover"
                       fallbackColor="primary"
                       sizes={item.image.sizes}
                       loading="lazy"

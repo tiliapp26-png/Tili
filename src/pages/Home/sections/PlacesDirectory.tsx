@@ -516,7 +516,7 @@ export default function PlacesDirectory() {
                       src={place.image.src}
                       alt={place.image.alt}
                       className="w-full h-full transition-transform duration-500 group-hover:scale-[1.04]"
-                      objectFit="contain"
+                      objectFit="cover"
                       fallbackColor="primary"
                       sizes={place.image.sizes}
                       loading="lazy"
