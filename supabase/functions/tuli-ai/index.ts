@@ -105,27 +105,35 @@ Deno.serve(async (request) => {
     return { role: item.role, parts: [{ text: item.text.trim() }] };
   });
   const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash";
-  const endpoint = new URL(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-  );
-  endpoint.searchParams.set("key", apiKey);
+  const requestBody = JSON.stringify({
+    systemInstruction: {
+      parts: [{
+        text: "את טולי, עוזרת ידידותית באתר Tili הישראלי. עני בעברית ברורה ותמציתית. עזרי לתכנן בילוי כשר, למצוא מסעדות, טיולים, אטרקציות וקופונים. אל תמציאי פרטי עסק, שעות פתיחה, כשרות או זמינות; כשאין מידע ודאי, אמרי זאת והפני לבדיקה מול העסק. אל תבקשי פרטים אישיים רגישים.",
+      }],
+    },
+    contents,
+    generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
+  });
+  const requestModel = (modelName: string) => {
+    const endpoint = new URL(
+      `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
+    );
+    endpoint.searchParams.set("key", apiKey);
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: requestBody,
+      signal: AbortSignal.timeout(25_000),
+    });
+  };
 
   let geminiResponse: Response;
   try {
-    geminiResponse = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{
-            text: "את טולי, עוזרת ידידותית באתר Tili הישראלי. עני בעברית ברורה ותמציתית. עזרי לתכנן בילוי כשר, למצוא מסעדות, טיולים, אטרקציות וקופונים. אל תמציאי פרטי עסק, שעות פתיחה, כשרות או זמינות; כשאין מידע ודאי, אמרי זאת והפני לבדיקה מול העסק. אל תבקשי פרטים אישיים רגישים.",
-          }],
-        },
-        contents,
-        generationConfig: { temperature: 0.6, maxOutputTokens: 500 },
-      }),
-      signal: AbortSignal.timeout(25_000),
-    });
+    geminiResponse = await requestModel(model);
+    if (geminiResponse.status === 503 && model !== "gemini-3.5-flash-lite") {
+      console.warn("Gemini primary model unavailable; trying Flash-Lite fallback.");
+      geminiResponse = await requestModel("gemini-3.5-flash-lite");
+    }
   } catch (error) {
     console.error("Gemini request failed:", error instanceof Error ? error.name : "unknown");
     return jsonResponse({ error: "לא הצלחנו להתחבר ל-Gemini כרגע. נסו שוב." }, 502, origin);
@@ -136,7 +144,12 @@ Deno.serve(async (request) => {
     if (geminiResponse.status === 429) {
       return jsonResponse({ error: "הגענו למגבלת השימוש הזמנית של Gemini. נסו שוב מאוחר יותר." }, 429, origin);
     }
-    if ([400, 401, 403].includes(geminiResponse.status)) {
+    if (geminiResponse.status === 400) {
+      return jsonResponse({
+        error: "Gemini דחה את הבקשה (שגיאה 400). נסו שוב, ואם התקלה נמשכת יש לבדוק את הגדרות הפונקציה.",
+      }, 502, origin);
+    }
+    if ([401, 403].includes(geminiResponse.status)) {
       return jsonResponse({
         error: "מפתח Gemini נדחה או שאין לו הרשאה. בדקו שהמפתח נוצר ב-Google AI Studio וש-GEMINI_API_KEY הוגדר נכון ב-Supabase.",
       }, 502, origin);
@@ -146,10 +159,25 @@ Deno.serve(async (request) => {
         error: "מודל Gemini שהוגדר אינו זמין. יש לבדוק את הגדרת GEMINI_MODEL ב-Supabase.",
       }, 502, origin);
     }
-    return jsonResponse({ error: "אירעה שגיאה בשירות Gemini. נסו שוב בעוד רגע." }, 502, origin);
+    if (geminiResponse.status >= 500) {
+      return jsonResponse({
+        error: `שירות Gemini אינו זמין כרגע (שגיאה ${geminiResponse.status}). נסו שוב בעוד כמה דקות.`,
+      }, 502, origin);
+    }
+    return jsonResponse({
+      error: `Gemini החזיר שגיאה לא צפויה (${geminiResponse.status}).`,
+    }, 502, origin);
   }
 
-  const result = await geminiResponse.json();
+  let result: {
+    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+  };
+  try {
+    result = await geminiResponse.json();
+  } catch (error) {
+    console.error("Gemini returned invalid JSON:", error instanceof Error ? error.name : "unknown");
+    return jsonResponse({ error: "Gemini החזיר תשובה לא תקינה. נסו שוב בעוד רגע." }, 502, origin);
+  }
   const text = result?.candidates?.[0]?.content?.parts
     ?.map((part: { text?: string }) => part.text ?? "")
     .join("")
