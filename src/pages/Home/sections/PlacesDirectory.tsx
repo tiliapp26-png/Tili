@@ -509,22 +509,22 @@ export default function PlacesDirectory() {
                 data-index={i}
                 className="group bg-card text-card-foreground border border-border/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col hover:-translate-y-1"
               >
-                {/* Photo Cell — 16:9 for wide clean look */}
+                {/* Photo Cell — 4:3 matches source 1200x900 — zero cropping */}
                 <div className="relative overflow-hidden bg-muted rounded-t-2xl">
-                  <AspectRatio ratio={16 / 9}>
+                  <AspectRatio ratio={4 / 3}>
                     <ImageWithFallback
                       src={place.image.src}
                       alt={place.image.alt}
                       className="w-full h-full transition-transform duration-500 group-hover:scale-[1.04]"
-                      objectFit="cover"
+                      objectFit="contain"
                       fallbackColor="primary"
                       sizes={place.image.sizes}
                       loading="lazy"
                       fetchPriority="low"
                       decoding="async"
                       width={800}
-                      height={450}
-                      aspectRatio="16/9"
+                      height={600}
+                      aspectRatio="4/3"
                     />
                   </AspectRatio>
 

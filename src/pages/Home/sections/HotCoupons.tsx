@@ -158,7 +158,7 @@ function CarouselControls() {
         size="icon"
         className="size-9 rounded-full border-border bg-card text-foreground hover:bg-muted"
         aria-label="לקופון הבא"
-        onClick={() => swiper.slideNext()}
+        onClick={() => swiper.slidePrev()}
       >
         <ChevronRight className="size-4" />
       </Button>
@@ -167,7 +167,7 @@ function CarouselControls() {
         size="icon"
         className="size-9 rounded-full border-border bg-card text-foreground hover:bg-muted"
         aria-label="לקופון הקודם"
-        onClick={() => swiper.slidePrev()}
+        onClick={() => swiper.slideNext()}
       >
         <ChevronLeft className="size-4" />
       </Button>
@@ -248,12 +248,12 @@ export default function HotCoupons() {
         {/* Featured Weekly Deal Banner */}
         <div className="mt-8 overflow-hidden rounded-2xl border border-secondary/30 bg-card shadow-md">
           <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-            <div className="relative min-h-[220px] lg:col-span-5 overflow-hidden">
+            <div className="relative min-h-[180px] sm:min-h-[220px] lg:col-span-5 overflow-hidden bg-muted">
               <ImageWithFallback
                 src={bannerItem.image.src}
                 alt={bannerItem.image.alt}
                 className="h-full w-full"
-                objectFit="cover"
+                objectFit="contain"
                 fallbackColor="primary"
                 sizes={bannerItem.image.sizes}
                 fetchPriority="auto"
@@ -343,20 +343,20 @@ export default function HotCoupons() {
             {couponsData.map((item, i) => (
               <SwiperSlide key={item.id} data-index={i} className="h-auto">
                 <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-card p-0 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-lg">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                     <ImageWithFallback
                       src={item.image.src}
                       alt={item.image.alt}
                       className="h-full w-full transition-transform duration-500 group-hover:scale-105"
-                      objectFit="cover"
+                      objectFit="contain"
                       fallbackColor="primary"
                       sizes={item.image.sizes}
                       loading="lazy"
                       fetchPriority="low"
                       decoding="async"
                       width={400}
-                      height={225}
-                      aspectRatio="16/9"
+                      height={300}
+                      aspectRatio="4/3"
                     />
                     {/* Gold Ribbon discount tag pinned to top right */}
                     <div className="absolute top-3 right-3 z-10">

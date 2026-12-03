@@ -129,8 +129,8 @@ export default function Hero() {
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-primary/20"
             />
             <div className="relative rounded-3xl overflow-hidden border border-border/60 bg-muted shadow-lg group">
-              {/* 4:3 for warm, magazine-style crop matching the reference design */}
-              <div className="aspect-[4/3] w-full overflow-hidden">
+              {/* 3:2 on mobile → 4:3 on sm+ for magazine-style warm crop */}
+              <div className="aspect-[3/2] sm:aspect-[4/3] w-full overflow-hidden">
                 <ImageWithFallback
                   src={HERO_BACKGROUND_IMAGE.src}
                   alt={HERO_BACKGROUND_IMAGE.alt}

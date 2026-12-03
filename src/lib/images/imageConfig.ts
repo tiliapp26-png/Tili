@@ -85,24 +85,24 @@ export const PLACES_IMAGES = {
     alt: "אולם רחב ידיים עם תאורה עדינה ואווירה שקטה ומזמינה",
   },
   family_cafe: {
-    src: "/images/topics/cafe-interior-warm.webp",
-    alt: "בית קפה חמים עם סלי לחמים טריים על שולחן עץ",
+    src: "/images/topics/interior-bright-modern.webp",
+    alt: "חלל מואר ונקי עם ריהוט מינימליסטי ואור טבעי",
   },
   cultural_site: {
     src: "/images/topics/gallery-art-exhibition.webp",
     alt: "אולם גלריה עם יצירות אמנות על קירות לבנים ואור מלאכותי",
   },
   kosher_food: {
-    src: "/images/topics/interior-bright-modern.webp",
-    alt: "חלל מסעדה מואר ונקי עם ריהוט מינימליסטי ואור טבעי",
+    src: "/images/topics/building-exterior-historic.webp",
+    alt: "חזית בניין היסטורי עם כניסה מסורתית ואווירה כשרה",
   },
   family_dinner: {
     src: "/images/topics/family-deal-featured.webp",
     alt: "שולחן ארוחה משפחתי עם אנשים מסביב בשיחה ושמחה",
   },
   community_gathering: {
-    src: "/images/topics/museum-hall-interior.webp",
-    alt: "אולם ציבורי מסודר עם כיסאות ואנשים בהתאספות קהילתית",
+    src: "/images/topics/trail-stream-viewpoint.webp",
+    alt: "נקודת תצפית על שביל ונחל בנוף פתוח ושקט",
   },
   // Three nature trails — now using correct local images
   nature_stream_trail: {
@@ -155,11 +155,11 @@ export const COUPONS_IMAGES = {
 
 /**
  * Partners/Business Benefits Image
- * Warm bakery-cafe interior — welcoming business owner space.
+ * Welcoming business owner couple cooking — warm, family-oriented.
  */
 export const BUSINESS_OWNER_IMAGE = {
-  src: "/images/topics/building-exterior-historic.webp",
-  alt: "חזית בניין עסקי היסטורי בעיר עם כניסה מוארת ושלט",
+  src: "/images/topics/business-owner-welcoming-family.webp",
+  alt: "זוג מבשל יחד במטבח מקצועי חם — בעל עסק ומשפחה",
   sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
 };
 

@@ -135,7 +135,7 @@ export default function PartnersBenefits() {
               transition: "opacity 600ms ease-out 250ms, transform 600ms ease-out 250ms",
             }}
           >
-            <div className="relative mx-auto max-w-md lg:max-w-none">
+            <div className="relative mx-auto max-w-xs sm:max-w-sm lg:max-w-none">
               {/* Subtle hairline framing offset */}
               <div
                 aria-hidden="true"
@@ -143,20 +143,20 @@ export default function PartnersBenefits() {
               />
 
               {/* Photo card */}
-              <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-2xl border border-border/60 bg-card shadow-lg">
+              <div className="relative z-10 aspect-[3/4] overflow-hidden rounded-2xl border border-border/60 bg-muted shadow-lg">
                 <ImageWithFallback
                   src={BUSINESS_OWNER_IMAGE.src}
                   alt={BUSINESS_OWNER_IMAGE.alt}
                   className="h-full w-full transition-transform duration-700 ease-out hover:scale-105"
-                  objectFit="cover"
+                  objectFit="contain"
                   fallbackColor="primary"
                   sizes={BUSINESS_OWNER_IMAGE.sizes}
                   loading="lazy"
                   fetchPriority="low"
                   decoding="async"
                   width={800}
-                  height={1000}
-                  aspectRatio="4/5"
+                  height={1067}
+                  aspectRatio="3/4"
                 />
               </div>
             </div>

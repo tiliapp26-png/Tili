@@ -161,7 +161,14 @@ export default function Footer() {
           <div className="lg:col-span-8 space-y-10">
             <div className="space-y-4">
               <Link to="/" className="inline-block" aria-label="Tili - דף הבית">
-                <span className="font-serif font-bold text-2xl text-primary">Tili</span>
+                <span className="flex items-center gap-1.5">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-primary">
+                    <path d="M12 2C8 2 4 6 4 10C4 16 12 22 12 22C12 22 20 16 20 10C20 6 16 2 12 2Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.5"/>
+                    <path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="currentColor" strokeWidth="1"/>
+                    <line x1="12" y1="16" x2="12" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                  <span className="font-serif font-bold text-2xl text-primary">Tili</span>
+                </span>
               </Link>
               <h2 className="text-lg font-bold font-serif text-foreground">
                 Tili — מדריך הנופש, הקולינריה והפנאי

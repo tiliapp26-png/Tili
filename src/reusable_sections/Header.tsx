@@ -76,10 +76,10 @@ function HeaderMenuConsumer() {
     menuItems && menuItems.length > 0
       ? menuItems
       : [
-          { id: "1", label: "מקומות ובילויים", href: "#directory" },
-          { id: "2", label: "קופונים חמים", href: "#coupons" },
-          { id: "3", label: "לבעלי עסקים", href: "#merchants" },
-          { id: "4", label: "שאלות נפוצות", href: "#faq" },
+          { id: "1", label: "מקומות ובילויים", href: "#ספריית-מקומות" },
+          { id: "2", label: "קופונים חמים", href: "#קופונים-חמים" },
+          { id: "3", label: "לבעלי עסקים", href: "#הצטרפות-עסקים" },
+          { id: "4", label: "שאלות נפוצות", href: "#שאלות-נפוצות" },
         ];
 
   return (
@@ -161,10 +161,10 @@ function MobileMenuConsumer({ onClose }: { onClose: () => void }) {
     menuItems && menuItems.length > 0
       ? menuItems
       : [
-          { id: "m1", label: "מקומות ובילויים", href: "#directory" },
-          { id: "m2", label: "קופונים חמים", href: "#coupons" },
-          { id: "m3", label: "לבעלי עסקים", href: "#merchants" },
-          { id: "m4", label: "שאלות נפוצות", href: "#faq" },
+          { id: "m1", label: "מקומות ובילויים", href: "#ספריית-מקומות" },
+          { id: "m2", label: "קופונים חמים", href: "#קופונים-חמים" },
+          { id: "m3", label: "לבעלי עסקים", href: "#הצטרפות-עסקים" },
+          { id: "m4", label: "שאלות נפוצות", href: "#שאלות-נפוצות" },
         ];
 
   return <MobileMenuItemsList items={displayItems} onNavigate={onClose} />;
@@ -255,7 +255,14 @@ export default function Header() {
             className="flex items-center outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg py-1"
             aria-label="דף הבית של טילי"
           >
-            <span className="font-serif font-bold text-xl text-primary">Tili</span>
+            <span className="flex items-center gap-1.5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-primary">
+                <path d="M12 2C8 2 4 6 4 10C4 16 12 22 12 22C12 22 20 16 20 10C20 6 16 2 12 2Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.5"/>
+                <path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="currentColor" strokeWidth="1"/>
+                <line x1="12" y1="16" x2="12" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              </svg>
+              <span className="font-serif font-bold text-xl text-primary">Tili</span>
+            </span>
           </Link>
 
           {/* Signature Mehadrin & Jewish Leisure Tag */}
@@ -307,7 +314,14 @@ export default function Header() {
               <DrawerContent className="bg-background text-foreground border-t border-border px-4 pb-8 pt-3 max-h-[85vh]">
                 <DrawerHeader className="text-right border-b border-border/80 pb-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-serif font-bold text-lg text-primary">Tili</span>
+                    <span className="flex items-center gap-1.5">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-primary">
+                        <path d="M12 2C8 2 4 6 4 10C4 16 12 22 12 22C12 22 20 16 20 10C20 6 16 2 12 2Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.5"/>
+                        <path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="currentColor" strokeWidth="1"/>
+                        <line x1="12" y1="16" x2="12" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      </svg>
+                      <span className="font-serif font-bold text-lg text-primary">Tili</span>
+                    </span>
                     <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-border bg-card text-xs text-primary font-medium">
                       <Sparkles className="size-3 text-secondary" aria-hidden="true" />
                       <span>טיולים, מסעדות ואטרקציות לפי עיר</span>

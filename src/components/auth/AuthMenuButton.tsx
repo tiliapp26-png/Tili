@@ -73,18 +73,35 @@ export function AuthMenuButton() {
 
         <DropdownMenuSeparator className="bg-border/50" />
 
-        <DropdownMenuItem className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted">
+        <DropdownMenuItem
+          className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted"
+          onClick={() => { setIsOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+        >
           <User className="size-4 ml-2 text-primary" aria-hidden="true" />
           <span>{user.name}</span>
         </DropdownMenuItem>
 
-        <DropdownMenuItem className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted">
+        <DropdownMenuItem
+          className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted"
+          onClick={() => {
+            setIsOpen(false);
+            const el = document.getElementById("ספריית-מקומות");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }}
+        >
           <Heart className="size-4 ml-2 text-secondary" aria-hidden="true" />
           <span>הפריטים השמורים שלי</span>
         </DropdownMenuItem>
 
         {user.membership === "free" && (
-          <DropdownMenuItem className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted text-primary font-semibold">
+          <DropdownMenuItem
+            className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted text-primary font-semibold"
+            onClick={() => {
+              setIsOpen(false);
+              const el = document.getElementById("הצטרפות-עסקים");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <Sparkles className="size-4 ml-2 text-secondary" aria-hidden="true" />
             <span>עדכון ל-Pro</span>
           </DropdownMenuItem>
