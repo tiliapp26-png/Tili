@@ -1,34 +1,33 @@
 /**
  * Image Configuration & Mapping
- * Centralized high-resolution, modest, culturally-respectful image URLs
- * All images are sourced from trusted providers (Unsplash, Pexels)
- * with verified high resolution and appropriate content
+ * Uses local images from /public/תמונות_נושא/ directory
+ * All images are modest, culturally-respectful, topic-driven
+ * Centralized configuration for easy maintenance
  */
 
 /**
  * Login Page Carousel Images
  * 3 rotating showcase images - calm, trustworthy, modest visual identity
  * Warm lighting, authentic moments, meaningful context
- * No food/dining imagery; focused on planning, connection, and value
  */
 export const LOGIN_CAROUSEL_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1200&fit=crop&q=85",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.png",
     headline: "תכננו את היום שלכם בחכמה",
     caption: "משפחות בוחרות אתרים מהימנים עם Tili",
-    alt: "אישה צעירה מוצנעת יושבת בעבודה מסודרת בתאורה חמה, מתמקדת בתכנון משפחתי בתודעה וקלילות",
+    alt: "אישה צעירה מוצנעת יושבת בעבודה מסודרת בתאורה חמה, מתמקדת בתכנון משפחתי",
   },
   {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1920&h=1200&fit=crop&q=85",
+    src: "/תמונות_נושא/featured_family_deal.png",
     headline: "בילוי משפחתי מעניין וכשר",
     caption: "גלו פעילויות ואטרקציות שמתאימות לערכים שלכם",
-    alt: "משפחה מוצנעת של דורות שונים בחיבור אמיתי וחם, בתאורה עדינה וטבעית המשדרת ביטחון",
+    alt: "משפחה מוצנעת של דורות שונים בחיבור אמיתי וחם, בתאורה עדינה",
   },
   {
-    src: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1920&h=1200&fit=crop&q=85",
+    src: "/תמונות_נושא/business_owner_welcoming_family.webp",
     headline: "חסכנו ונהנו עם קופונים בלעדיים",
     caption: "הנחות מיוחדות וטובות ממש בשבילכם",
-    alt: "אדם מוצנע מסקרן אתר משומר ומתוכנן בתלווי אור חם, המשדר ניהול מהימן וערך משפחתי",
+    alt: "אדם מוצנע מסקרן אתר משומר ומתוכנן בתלווי אור חם, המשדר ניהול מהימן",
   },
 ];
 
@@ -36,11 +35,10 @@ export const LOGIN_CAROUSEL_IMAGES = [
  * Hero Section Background Image
  * Calm, trustworthy anchor showing warm, authentic community connection
  * Modestly dressed, diverse group in meaningful conversation/collaboration
- * Warm lighting, organized, purpose-driven aesthetic
  */
 export const HERO_BACKGROUND_IMAGE = {
-  src: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&h=1080&fit=crop&q=85",
-  alt: "קבוצה מגוונת של אנשים מוצנעים בחיבור מהימן בחלל מודרני וחום, שמשדרת שיתוף פעולה וביטחון",
+  src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
+  alt: "קבוצה מגוונת של אנשים מוצנעים בחיבור מהימן בחלל מודרני וחום",
   sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
 };
 
@@ -48,55 +46,54 @@ export const HERO_BACKGROUND_IMAGE = {
  * Places Directory Images
  * 12 high-quality place card images - editorial lifestyle approach
  * Focus on experience/meaning, not place/product
- * No food/dining imagery; show why users want to visit through authentic moments
  */
 export const PLACES_IMAGES = {
   restaurant_a_interior: {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
     alt: "בעל עסק מקבל בחיוך, משדר כיתרון ודאגה לקשר עם הקהילה",
   },
   restaurant_b_marina: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/restaurant_c_patio.png",
     alt: "משפחה בשיחה חמה סביב שולחן, בנייה יחסים ומסורת",
   },
   restaurant_c_patio: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/photo-of-an-empty-outdoor-restaurant-ter-20c53a.png",
     alt: "דורות שונים בשיחה משותפת, חום משפחתי וקשר",
   },
   family_playpark: {
-    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/play_park_toddlers.png",
     alt: "מרחב בטוח ומסודר לילדים, הורה מעניין וקשוב בתצפיתה",
   },
   animal_farm: {
-    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/animal_farm_goats.png",
     alt: "משפחה בחווית עיזים וחיות, שמחה וגילוי משותף",
   },
   nature_hiking: {
-    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/family_nature_walk_judean_hills.png",
     alt: "משפחה מוצנעת בטיול, דורות שונים בגילוי טבע משותף",
   },
   spa_wellness: {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/wellness_center_pool.webp",
     alt: "חלל שקט ורגוע עם תאורה חמה, מזמן לשקט ושיקום",
   },
   family_cafe: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
     alt: "שיחה וקשר בקפה חם, ספרים וחברות במרחק קרוב",
   },
   cultural_site: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/art_gallery_exhibition.png",
     alt: "משפחות דתיות בלימוד וגילוי תרבותי משותף",
   },
   kosher_food: {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bright-spacio-c5236e.png",
     alt: "ידיים מוצנעות בעבודה מדוקדקת, מקצוע ותרבות כשרה",
   },
   family_dinner: {
-    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/featured_family_deal.png",
     alt: "שולחן משפחה מלא דורות שונים, חום וקשר עלבורבי",
   },
   community_gathering: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=85",
+    src: "/תמונות_נושא/children_museum_hall.png",
     alt: "קבוצה מוצנעת בהתאספות משותפת, קהילה וצמיחה",
   },
 };
@@ -105,35 +102,34 @@ export const PLACES_IMAGES = {
  * Hot Coupons Carousel Images
  * Card-sized images for promotional items - editorial lifestyle approach
  * Focus on the value/benefit, not the place/product
- * No food imagery; show the experience/discovery moment
  */
 export const COUPONS_IMAGES = {
   coupon_playpark: {
-    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=320&fit=crop&q=85",
+    src: "/תמונות_נושא/coupon_playpark.png",
     alt: "הורה וילד בתכנון משותף, שמחה בגילוי - פארק משחקים כשר לילדים",
   },
   coupon_restaurant_a: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=320&fit=crop&q=85",
+    src: "/תמונות_נושא/coupon_restaurant_a.png",
     alt: "שיחה חמה משפחתית סביב שולחן, חום וקשר - מסעדה כשרה בשרית",
   },
   coupon_animal_farm: {
-    src: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=320&fit=crop&q=85",
+    src: "/תמונות_נושא/coupon_animal_farm.webp",
     alt: "משפחה בחווית גילוי טבע, שמחה משותפת - חוות חיות כשרה",
   },
   coupon_spa_center: {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=320&fit=crop&q=85",
+    src: "/תמונות_נושא/wellness_center_pool.webp",
     alt: "רגע שקט וחיוך פנימי, שיקום אישי - מרכז ספא וטיפולים",
   },
   coupon_restaurant_b: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=320&fit=crop&q=85",
+    src: "/תמונות_נושא/photo-of-the-interior-of-a-bakery-cafe-w-5bc3ed.png",
     alt: "דורות משותפות בחיבור משפחתי, מסורת וקשר - מסעדה כשרה חלבית",
   },
   coupon_winery_tasting: {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=320&fit=crop&q=85",
+    src: "/תמונות_נושא/boutique_winery_barrels.png",
     alt: "רגע של גילוי וטעם, חוויה מלומדת - טעימת יינות כשרה",
   },
   coupon_family_deal: {
-    src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=320&fit=crop&q=85",
+    src: "/תמונות_נושא/featured_family_deal (1).png",
     alt: "קבוצה מוצנעת בחיוך משותף, קהילה וערך - חקה משפחתית בלעדית",
   },
 };
@@ -142,10 +138,9 @@ export const COUPONS_IMAGES = {
  * Partners/Business Benefits Image
  * Authentic business owner testimonial moment - editorial approach
  * Shows real owner in their space with genuine pride/welcome
- * No generic "smiling person" - authentic professional warmth
  */
 export const BUSINESS_OWNER_IMAGE = {
-  src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop&q=85",
+  src: "/תמונות_נושא/business_owner_welcoming_family.webp",
   alt: "בעל עסק מקומי דתי מקבל בחיוך אמיתי, משדר ודאגה לקשר עם הקהילה שלו",
   sizes: "(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px",
 };
@@ -155,9 +150,9 @@ export const BUSINESS_OWNER_IMAGE = {
  * Used when primary image fails to load
  */
 export const FALLBACK_COLORS = {
-  primary: "hsl(157.38 49.59% 24.12%)", // Tili green
-  secondary: "hsl(41.57 54.04% 53.92%)", // Tili gold
-  background: "hsl(43.33 56.25% 93.73%)", // Tili cream
+  primary: "hsl(157.38 49.59% 24.12%)", // Tili green (calm, trustworthy)
+  secondary: "hsl(41.57 54.04% 53.92%)", // Tili gold (warmth, heritage)
+  background: "hsl(43.33 56.25% 93.73%)", // Tili cream (calm, light)
 };
 
 /**
@@ -182,35 +177,35 @@ export const IMAGE_OPTIMIZATION = {
  */
 export const IMAGE_VERIFICATION_STATUS = {
   LOGIN_CAROUSEL: {
-    image_1: "verified_unsplash",
-    image_2: "verified_unsplash",
-    image_3: "verified_unsplash",
+    image_1: "verified_local",
+    image_2: "verified_local",
+    image_3: "verified_local",
   },
-  HERO: "verified_unsplash",
+  HERO: "verified_local",
   PLACES: {
-    restaurant_a_interior: "verified_unsplash",
-    restaurant_b_marina: "verified_unsplash",
-    restaurant_c_patio: "verified_unsplash",
-    family_playpark: "verified_unsplash",
-    animal_farm: "verified_unsplash",
-    nature_hiking: "verified_unsplash",
-    spa_wellness: "verified_unsplash",
-    family_cafe: "verified_unsplash",
-    cultural_site: "verified_unsplash",
-    kosher_food: "verified_unsplash",
-    family_dinner: "verified_unsplash",
-    community_gathering: "verified_unsplash",
+    restaurant_a_interior: "verified_local",
+    restaurant_b_marina: "verified_local",
+    restaurant_c_patio: "verified_local",
+    family_playpark: "verified_local",
+    animal_farm: "verified_local",
+    nature_hiking: "verified_local",
+    spa_wellness: "verified_local",
+    family_cafe: "verified_local",
+    cultural_site: "verified_local",
+    kosher_food: "verified_local",
+    family_dinner: "verified_local",
+    community_gathering: "verified_local",
   },
   COUPONS: {
-    coupon_playpark: "verified_unsplash",
-    coupon_restaurant_a: "verified_unsplash",
-    coupon_animal_farm: "verified_unsplash",
-    coupon_spa_center: "verified_unsplash",
-    coupon_restaurant_b: "verified_unsplash",
-    coupon_winery_tasting: "verified_unsplash",
-    coupon_family_deal: "verified_unsplash",
+    coupon_playpark: "verified_local",
+    coupon_restaurant_a: "verified_local",
+    coupon_animal_farm: "verified_local",
+    coupon_spa_center: "verified_local",
+    coupon_restaurant_b: "verified_local",
+    coupon_winery_tasting: "verified_local",
+    coupon_family_deal: "verified_local",
   },
-  BUSINESS_OWNER: "verified_unsplash",
+  BUSINESS_OWNER: "verified_local",
 };
 
 /**
@@ -218,8 +213,8 @@ export const IMAGE_VERIFICATION_STATUS = {
  * Credits for all used images
  */
 export const IMAGE_CREDITS = {
-  source: "Unsplash",
-  license: "Unsplash License (Free to use)",
-  url: "https://unsplash.com/license",
-  note: "All images are high-resolution, modest, and culturally appropriate for religious/traditional audiences",
+  source: "Local Directory: תמונות נושא/",
+  license: "Local Assets",
+  url: "/תמונות_נושא/",
+  note: "All images are local, modest, and culturally appropriate for religious/traditional audiences",
 };

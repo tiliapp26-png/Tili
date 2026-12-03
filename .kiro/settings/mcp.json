@@ -2,7 +2,15 @@
   "mcpServers": {
     "wordpress": {
       "command": "node",
-      "args": ["/Users/dwdkhn/tiliapp/mcp-wordpress-server.mjs"],
+      "args": [
+        "/Users/dwdkhn/tiliapp/mcp-wordpress-server.js"
+      ],
+      "env": {
+        "WORDPRESS_URL": "https://example.com",
+        "WORDPRESS_USER": "",
+        "WORDPRESS_APP_PASSWORD": "",
+        "NODE_ENV": "production"
+      },
       "disabled": false,
       "alwaysAllow": true
     }
