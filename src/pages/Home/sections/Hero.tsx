@@ -75,6 +75,11 @@ export default function Hero() {
         const textOpacity = 1 - progress * 0.15; // Subtle fade as you scroll away
         heroSectionRef.current.style.setProperty("--hero-text-opacity", String(Math.max(0.85, textOpacity)));
 
+        // Debug: Log progress to verify animation is working
+        if (progress > 0 && progress % 0.1 === 0) {
+          console.log("Hero scroll progress:", progress.toFixed(2), "scale:", scale.toFixed(3));
+        }
+
         rafIdRef.current = null;
       });
     };
@@ -161,14 +166,16 @@ export default function Hero() {
       className="relative overflow-x-clip bg-background text-foreground pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-border/70"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={{
-        "--hero-progress": "0",
-        "--hero-scale": "1",
-        "--hero-translate-y": "0px",
-        "--hero-tilt-x": "0",
-        "--hero-tilt-y": "0",
-        "--hero-text-opacity": "1",
-      } as React.CSSProperties & { [key: string]: any }}
+      style={
+        {
+          "--hero-progress": "0",
+          "--hero-scale": "1",
+          "--hero-translate-y": "0px",
+          "--hero-tilt-x": "0",
+          "--hero-tilt-y": "0",
+          "--hero-text-opacity": "1",
+        } as React.CSSProperties & Record<string, string>
+      }
     >
       {/* LAYER 1 (Back): Soft organic blob — parallax base */}
       <div
