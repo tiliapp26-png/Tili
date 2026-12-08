@@ -13,6 +13,10 @@
       },
       "disabled": false,
       "alwaysAllow": true
+    },
+    "higgsfield": {
+      "url": "https://mcp.higgsfield.ai/mcp",
+      "disabled": false
     }
   }
 }

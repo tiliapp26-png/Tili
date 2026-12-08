@@ -1,0 +1,60 @@
+{
+  "assets": [
+    {
+      "id": "hero-family-hiking",
+      "name": "Hero — Family Hiking in Olive Grove",
+      "type": "image",
+      "category": "hero",
+      "prompt": "Warm family of 3 (parent, teenager, young child) hiking peacefully on a stone trail between ancient olive trees. Golden hour sunlight filtering through leaves. Modest clothing, authentic Middle Eastern landscape. No people looking at camera. Shot composition: family in center-right, trail leading into distance, sky visible. Warm, inviting, genuine family moment.",
+      "dimensions": "1200x900",
+      "aspect_ratio": "4:3",
+      "output_filename": "hero-family-hiking-1200x900.webp",
+      "status": "pending",
+      "created_at": null
+    },
+    {
+      "id": "place-cafe-interior",
+      "name": "Place Card — Warm Café Interior",
+      "type": "image",
+      "category": "place_card",
+      "prompt": "Bright, welcoming café interior with wooden tables, fresh bread baskets, warm ambient lighting. Sunlight from large windows. Modest, clean aesthetic. No people visible. Composition: horizontal, focus on seating area with bread display in foreground, shelves in background. Warm cream and wood tones. Professional, inviting atmosphere.",
+      "dimensions": "1200x900",
+      "aspect_ratio": "4:3",
+      "output_filename": "place-cafe-interior-1200x900.webp",
+      "status": "pending",
+      "created_at": null
+    },
+    {
+      "id": "coupon-farm-landscape",
+      "name": "Coupon Card — Farm Animals in Golden Field",
+      "type": "image",
+      "category": "coupon_card",
+      "prompt": "Pastoral farm scene at golden hour. White and brown goats grazing on lush green grass. Wooden fence in background. Rolling hills visible. Clear sky. Warm, natural lighting. No people. Composition: animals in center, fence creating depth, sky taking up 30% of frame. Authentic, peaceful, family-friendly atmosphere. Israeli countryside aesthetic.",
+      "dimensions": "1200x900",
+      "aspect_ratio": "4:3",
+      "output_filename": "coupon-farm-landscape-1200x900.webp",
+      "status": "pending",
+      "created_at": null
+    },
+    {
+      "id": "accent-accessibility-icon",
+      "name": "SVG Icon — Accessibility Symbol",
+      "type": "icon_svg",
+      "category": "icons",
+      "prompt": "Minimalist line icon representing accessibility. Wheelchair symbol combined with leaf or nature element. Single-color (deep forest green #2D4A2F). Outline style, no fill. 24x24px viewBox. Clear, modern, professional. SVG format, inline-ready.",
+      "dimensions": "24x24",
+      "aspect_ratio": "1:1",
+      "output_filename": "icon-accessibility-24x24.svg",
+      "status": "generated",
+      "created_at": "2026-12-08T08:44:29.629700"
+    }
+  ],
+  "config": {
+    "image_provider": "pollinations",
+    "image_provider_url": "https://pollinations.ai/p",
+    "default_quality": "hd",
+    "output_directory": "assets/raw/images",
+    "skip_existing": true,
+    "log_file": "assets/raw/GENERATION_LOG.md"
+  }
+}

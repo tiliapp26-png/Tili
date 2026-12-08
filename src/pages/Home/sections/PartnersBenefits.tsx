@@ -56,7 +56,7 @@ export default function PartnersBenefits() {
       <div className="mx-auto max-w-[960px] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Right column: Merchant benefits presentation (7 columns on desktop) */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 animation-fade-in">
             {/* Header stack */}
             <div
               className="transition-all duration-500 ease-out"
@@ -94,7 +94,7 @@ export default function PartnersBenefits() {
                     key={item.id}
                     data-index={index}
                     role="listitem"
-                    className="group relative flex items-start gap-4 py-6 transition-colors duration-200 hover:bg-primary/[0.04] sm:gap-6 sm:p-6"
+                    className="group relative flex items-start gap-4 py-6 transition-colors duration-200 hover:bg-primary/[0.04] sm:gap-6 sm:p-6 animation-fade-in-staggered"
                     style={{
                       opacity: isVisible ? 1 : 0,
                       transform: isVisible
@@ -128,7 +128,7 @@ export default function PartnersBenefits() {
 
           {/* Left column: Framed documentary photograph (5 columns on desktop) */}
           <div
-            className="lg:col-span-5"
+            className="lg:col-span-5 animation-fade-in"
             style={{
               opacity: isVisible ? 1 : 0,
               transform: isVisible ? "translateX(0)" : "translateX(-12px)",
@@ -143,7 +143,7 @@ export default function PartnersBenefits() {
               />
 
               {/* Photo card */}
-              <div className="relative z-10 aspect-[3/4] overflow-hidden rounded-2xl border border-border/60 bg-muted shadow-lg">
+              <div className="relative z-10 aspect-[3/4] overflow-hidden rounded-2xl border border-border/60 bg-muted shadow-lg animation-hover-lift">
                 <ImageWithFallback
                   src={BUSINESS_OWNER_IMAGE.src}
                   alt={BUSINESS_OWNER_IMAGE.alt}

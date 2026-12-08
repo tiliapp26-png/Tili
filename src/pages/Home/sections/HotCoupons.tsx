@@ -313,7 +313,7 @@ export default function HotCoupons() {
         </div>
 
         {/* Carousel Section Intro with custom Swiper nav buttons */}
-        <div className="mt-12 flex items-center justify-between">
+        <div className="mt-12 flex items-center justify-between animation-fade-in">
           <div className="flex items-center gap-2">
             <Ticket className="size-5 text-primary" />
             <span className="font-serif text-xl font-bold text-foreground">
@@ -350,8 +350,8 @@ export default function HotCoupons() {
             className="pb-4"
           >
             {couponsData.map((item, i) => (
-              <SwiperSlide key={item.id} data-index={i} className="h-auto">
-                <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-card p-0 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-lg">
+              <SwiperSlide key={item.id} data-index={i} className="h-auto animation-fade-in-staggered">
+                <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-card p-0 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-lg animation-hover-lift">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                     <ImageWithFallback
                       src={item.image.src}
@@ -371,7 +371,7 @@ export default function HotCoupons() {
                     <div className="absolute top-3 right-3 z-10">
                       <Badge
                         variant="secondary"
-                        className="rounded-full bg-secondary font-bold text-secondary-foreground shadow-xs"
+                        className="rounded-full bg-secondary font-bold text-secondary-foreground shadow-xs animation-glow-hover"
                       >
                         {item.deal}
                       </Badge>
@@ -398,7 +398,7 @@ export default function HotCoupons() {
                         <Button
                           onClick={() => handleOpenDialog(item)}
                           variant="default"
-                          className="min-h-11 flex-1 rounded-full bg-primary font-medium text-primary-foreground hover:bg-primary/90"
+                          className="min-h-11 flex-1 rounded-full bg-primary font-medium text-primary-foreground hover:bg-primary/90 animation-hover-lift"
                         >
                           <Ticket className="size-4" />
                           <span>קבלת קופון</span>

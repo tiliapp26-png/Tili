@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from "@/lib/auth/authContext";
 import { AuthGuard } from "@/components/auth/AuthGuard";
+import AnimationProvider from "@/providers/AnimationProvider";
 import HomePage from "./pages/Home/Home"
 import SearchTemplatePage from "./templates/SearchTemplate/SearchTemplate"
 import NotFoundTemplatePage from "./templates/NotFoundTemplate/NotFoundTemplate"
@@ -8,6 +9,7 @@ import SinglePostTemplatePage from "./templates/SinglePostTemplate/SinglePostTem
 import AccountPage from "./pages/AccountPage"
 import SavedItemsPage from "./pages/SavedItemsPage"
 import { FloatingTools } from "@/components/common/FloatingTools"
+import "@/animations";
 
 function AppRoutes() {
     const location = useLocation();
@@ -62,7 +64,9 @@ function App() {
         <AuthProvider>
             <Router>
                 <div className="app">
-                    <AppRoutes />
+                    <AnimationProvider>
+                        <AppRoutes />
+                    </AnimationProvider>
                 </div>
             </Router>
         </AuthProvider>

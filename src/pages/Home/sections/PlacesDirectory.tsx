@@ -511,7 +511,7 @@ export default function PlacesDirectory() {
               <article
                 key={place.id}
                 data-index={i}
-                className="group bg-card text-card-foreground border border-border/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col hover:-translate-y-1"
+                className="group bg-card text-card-foreground border border-border/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col hover:-translate-y-1 animation-fade-in-staggered animation-hover-lift"
               >
                 {/* Photo Cell — 4:3 matches source 1200x900 — zero cropping */}
                 <div className="relative overflow-hidden bg-muted rounded-t-2xl">

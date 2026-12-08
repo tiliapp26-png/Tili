@@ -45,9 +45,9 @@ export default function Hero() {
       <div className="mx-auto max-w-[960px] px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Text Stack: 6 Columns */}
-          <div className="lg:col-span-6 flex flex-col justify-center z-10">
+          <div className="lg:col-span-6 flex flex-col justify-center z-10 animation-fade-in">
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card shadow-2xs w-fit mb-5 animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-forwards">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card shadow-2xs w-fit mb-5 animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-forwards animation-fade-in-staggered">
               <span
                 aria-hidden="true"
                 className="size-2 rounded-full bg-secondary inline-block shrink-0 ring-2 ring-secondary/20"
@@ -58,25 +58,25 @@ export default function Hero() {
             </div>
 
             {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif tracking-tight leading-[1.18] text-balance mb-4 animate-in fade-in slide-in-from-bottom-3 duration-600 fill-mode-forwards">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif tracking-tight leading-[1.18] text-balance mb-4 animate-in fade-in slide-in-from-bottom-3 duration-600 fill-mode-forwards animation-fade-in-staggered">
               <span className="text-foreground">נופשים, מבלים וחוסכים — </span>
               <span className="text-primary block mt-1">בערים שלכם ובכשרות למהדרין</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-prose mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-100 fill-mode-forwards">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-prose mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-100 fill-mode-forwards animation-fade-in-staggered">
               כל האטרקציות, מסלולי הטבע והמסעדות הכשרות בבית שמש, אשדוד ורחובות. עם קופונים בלעדיים למשפחה ובדיקת נגישות ושבת בכל מקום.
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-200 fill-mode-forwards">
+            <div className="flex flex-wrap items-center gap-3.5 mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700 delay-200 fill-mode-forwards animation-fade-in-staggered">
               <Button
                 onClick={() => {
                   const el = document.getElementById("ספריית-מקומות");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
                 size="lg"
-                className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-7 h-12 text-base font-medium shadow-sm transition-transform active:scale-[0.98]"
+                className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-7 h-12 text-base font-medium shadow-sm transition-transform active:scale-[0.98] animation-hover-lift"
               >
                 <Compass className="size-5 ml-1.5" aria-hidden="true" />
                 גלו מקומות בסביבה
@@ -89,7 +89,7 @@ export default function Hero() {
                 }}
                 variant="outline"
                 size="lg"
-                className="rounded-full border-border bg-card/80 hover:bg-card text-foreground px-6 h-12 text-base font-medium shadow-2xs hover:border-primary/40 transition-all active:scale-[0.98]"
+                className="rounded-full border-border bg-card/80 hover:bg-card text-foreground px-6 h-12 text-base font-medium shadow-2xs hover:border-primary/40 transition-all active:scale-[0.98] animation-hover-lift"
               >
                 <Sparkles className="size-4 ml-1.5 text-secondary" aria-hidden="true" />
                 לקופוני השבוע
@@ -97,7 +97,7 @@ export default function Hero() {
             </div>
 
             {/* Quick Category Selector Pills */}
-            <div className="pt-4 border-t border-border/80 animate-in fade-in slide-in-from-bottom-2 duration-700 delay-300 fill-mode-forwards">
+            <div className="pt-4 border-t border-border/80 animate-in fade-in slide-in-from-bottom-2 duration-700 delay-300 fill-mode-forwards animation-fade-in-staggered">
               <span className="block text-xs font-medium text-muted-foreground mb-2.5">
                 חיפוש מהיר:
               </span>
@@ -110,7 +110,7 @@ export default function Hero() {
                       data-index={i}
                       type="button"
                       onClick={() => handleCategoryClick(item.category)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground bg-card hover:text-primary rounded-full border border-border hover:border-primary shadow-2xs transition-all hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground bg-card hover:text-primary rounded-full border border-border hover:border-primary shadow-2xs transition-all hover:-translate-y-0.5 animation-hover-lift"
                     >
                       <Icon className="size-3.5 text-primary shrink-0" aria-hidden="true" />
                       <span>{item.label}</span>
@@ -122,7 +122,7 @@ export default function Hero() {
           </div>
 
           {/* Photo Slot: 6 Columns — rounded-3xl, taller, organic feel */}
-          <div className="lg:col-span-6 relative">
+          <div className="lg:col-span-6 relative animation-fade-in">
             {/* Offset decorative border frame */}
             <div
               aria-hidden="true"
@@ -134,7 +134,8 @@ export default function Hero() {
                 <ImageWithFallback
                   src={HERO_BACKGROUND_IMAGE.src}
                   alt={HERO_BACKGROUND_IMAGE.alt}
-                  className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  className="w-full h-full animation-ken-burns"
+                  data-animation="ken-burns"
                   objectFit="cover"
                   objectPosition="center 30%"
                   fallbackColor="primary"

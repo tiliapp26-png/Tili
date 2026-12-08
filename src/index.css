@@ -1,3 +1,6 @@
+/* Import animations and transitions */
+@import url('./animations.css');
+
 :root, .light {
   /* Bean & Bloom: Warm Cream + Deep Forest Green + Amber Gold */
   --cream: #FDFAF4;
