@@ -1,12 +1,71 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useRef, useEffect, useState } from "react";
 import { Compass, Sparkles, Utensils, Baby, Mountain, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/common/Link";
 import { VideoShowcase } from "@/components/ui/VideoShowcase";
 
 export default function Hero() {
+  const videoContainerRef = useRef<HTMLDivElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [touchDelta, setTouchDelta] = useState(0);
+  const touchStartRef = useRef(0);
+
+  // Check for prefers-reduced-motion on mount
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  // Scroll event listener for scroll-linked animation
+  useEffect(() => {
+    if (prefersReducedMotion || !videoContainerRef.current) return;
+
+    const handleScroll = () => {
+      if (!videoContainerRef.current) return;
+
+      const rect = videoContainerRef.current.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      
+      // Calculate scroll progress: 0 when section is at bottom of viewport, 1 when at top
+      const progress = Math.max(
+        0,
+        Math.min(1, (viewportHeight - rect.top) / (viewportHeight + rect.height))
+      );
+
+      setScrollProgress(progress);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [prefersReducedMotion]);
+
+  // Touch event handlers for subtle interaction
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (prefersReducedMotion) return;
+    touchStartRef.current = e.touches[0].clientY;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (prefersReducedMotion) return;
+    const delta = e.touches[0].clientY - touchStartRef.current;
+    // Limit touch delta to prevent jarring movements (-10 to +10px)
+    setTouchDelta(Math.max(-10, Math.min(10, delta / 10)));
+  };
+
+  const handleTouchEnd = () => {
+    if (prefersReducedMotion) return;
+    setTouchDelta(0);
+  };
 
   const quickCategories = [
     { label: "מסעדות כשרות", icon: Utensils, category: "restaurants" },
@@ -119,13 +178,34 @@ export default function Hero() {
           </div>
 
           {/* Video Slot: 6 Columns — responsive, clean, warm */}
-          <div className="lg:col-span-6 relative animation-fade-in">
+          <div
+            ref={videoContainerRef}
+            className="lg:col-span-6 relative animation-fade-in"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            style={{ touchAction: "pan-y" }}
+          >
             {/* Offset decorative border frame */}
             <div
               aria-hidden="true"
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-primary/20"
+              style={{
+                transform: !prefersReducedMotion
+                  ? `translateY(${scrollProgress * -8 + touchDelta}px)`
+                  : "none",
+                transition: touchDelta === 0 ? "transform 0.3s ease-out" : "none",
+              }}
             />
-            <div className="relative rounded-3xl overflow-hidden border border-border/60 bg-muted shadow-lg group">
+            <div
+              className="relative rounded-3xl overflow-hidden border border-border/60 bg-muted shadow-lg group"
+              style={{
+                transform: !prefersReducedMotion
+                  ? `scale(${1 + scrollProgress * 0.02}) translateY(${scrollProgress * -4 + touchDelta}px)`
+                  : "none",
+                transition: touchDelta === 0 ? "transform 0.3s ease-out" : "none",
+              }}
+            >
               {/* Responsive aspect ratio: 3:2 mobile, 4:3 tablet+ */}
               <div className="aspect-[3/2] sm:aspect-[4/3] w-full min-h-[70svh] lg:min-h-auto overflow-hidden">
                 <VideoShowcase
