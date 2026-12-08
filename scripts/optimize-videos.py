@@ -40,10 +40,9 @@ class Config:
     
     WEBM_SETTINGS = {
         'codec': 'libvpx-vp9',
-        'preset': '5',         # 0-9 (5=balanced)
-        'crf': 32,             # VP9 quality (0-51)
+        'crf': 30,             # VP9 quality (0-51, lower=better)
         'maxrate': '1500k',    # Max bitrate for WebM
-        'deadline': 'good'     # encoding speed (best, good, realtime)
+        'b_v': '0',            # Variable bitrate (0=VBR mode with CRF)
     }
     
     # Supported input formats
@@ -140,18 +139,17 @@ def optimize_video(input_path, output_dir, filename):
         mp4_reduction = (100 - (mp4_size / original_size) * 100)
         log(f'  ✅ MP4: {mp4_size:.1f} MB ({mp4_reduction:.1f}% reduction)', 'GREEN')
         
-        # Encode to WebM (VP9) - no audio (lighter)
+        # Encode to WebM (VP9 + Opus)
         log('   📦 Encoding WebM (VP9)...', 'BLUE')
         webm_cmd = [
             'ffmpeg', '-i', input_path,
             '-c:v', Config.WEBM_SETTINGS['codec'],
-            '-preset', Config.WEBM_SETTINGS['preset'],
             '-crf', str(Config.WEBM_SETTINGS['crf']),
-            '-maxrate', Config.WEBM_SETTINGS['maxrate'],
-            '-deadline', Config.WEBM_SETTINGS['deadline'],
-            '-c:a', 'libopus',        # Opus audio (lightweight)
-            '-b:a', '96k',            # Audio bitrate
-            '-y',                      # Overwrite output
+            '-b:v', Config.WEBM_SETTINGS['b_v'],
+            '-c:a', 'libopus',       # Opus audio (lighter than Vorbis)
+            '-b:a', '128k',          # Audio bitrate
+            '-y',                     # Overwrite output
+            '-f', 'webm',
             str(webm_path)
         ]
         
