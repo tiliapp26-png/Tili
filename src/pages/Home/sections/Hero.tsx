@@ -209,7 +209,7 @@ export default function Hero() {
               }}
             >
               {/* Responsive aspect ratio: 3:2 mobile, 4:3 tablet+ */}
-              <div className="aspect-[3/2] sm:aspect-[4/3] w-full min-h-[70svh] lg:min-h-auto overflow-hidden">
+              <div className="aspect-[3/2] sm:aspect-[4/3] w-full overflow-hidden">
                 <VideoShowcase
                   mp4Src="/videos/hero-hiking.mp4"
                   webmSrc="/videos/hero-hiking.webm"
