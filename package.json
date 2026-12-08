@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "validate_all_errors": "tsc -b ; eslint . ; vite build",
+    "check:tools": "node scripts/check-tools.js",
     "optimize:images": "node scripts/optimize-images.js",
     "optimize:images:force": "node scripts/optimize-images.js --force",
     "optimize:videos": "python3 scripts/optimize-videos.py",
