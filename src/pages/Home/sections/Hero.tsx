@@ -215,13 +215,12 @@ export default function Hero() {
                   webmSrc="/videos/hero-hiking.webm"
                   posterSrc="/images/topics/family-hiking-nature.webp"
                   alt="משפחה טיילת ביער בשעות הזהב — בילוי טבע איכותי למשפחה דתית"
-                  muted
-                  playsInline
-                  autoPlay
-                  loop
+                  muted={true}
+                  playsInline={true}
+                  autoPlay={true}
+                  loop={true}
                   preload="metadata"
                   className="w-full h-full object-cover object-center"
-                  animationClass="animation-ken-burns"
                 />
               </div>
 
