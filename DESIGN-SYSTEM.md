@@ -776,6 +776,125 @@ hover:scale-100  // Subtle (default is 105)
 | ‏Hover scale‏ | 1.05 | Growth multiplier |
 | ‏Animation duration‏ | 0.6s | Fade-in + slide |
 
+---
+
+## ‏Final CTA: Call-to-Action Section‏
+
+### ‏Component Overview‏
+
+‏The "Final CTA" section is a prominent call-to-action gradient banner before the Places Directory. It summarizes Tili's value and encourages sign-up.‏
+
+#### ‏Design‏
+
+**Background:**
+- Gradient: Primary green (from primary → via primary/95 → to primary)
+- Subtle radial pattern overlay (background texture)
+- Full-width banner style
+
+**Content Layout:**
+```
+"מוכנים ללתור יחד?"               (Headline)
+
+"הצטרפו ל-Tili היום והתחילו..."   (Subheading)
+
+[התחילו עכשיו] [למד עוד]           (Dual CTAs)
+
+500+ משפחות | 50+ מקומות | קוד בחברה (Trust indicators)
+```
+
+#### ‏Buttons (Dual CTA Strategy)‏
+
+**Primary Button (White):**
+- Background: white
+- Text: Primary green
+- Icon: ArrowRight (animate on hover)
+- Destination: #ספריית-מקומות (smooth scroll)
+- Effect: Scale-up, shadow elevation
+
+**Secondary Button (Outline):**
+- Background: white/20 (semi-transparent)
+- Border: 2px white
+- Text: white
+- Icon: Sparkles
+- Destination: #איך-זה-עובד (smooth scroll)
+- Effect: Subtle hover (opacity change)
+
+#### ‏Trust Indicators‏
+
+```
+• 500+ משפחות (users)
+• 50+ מקומות מאומתים (verified places)
+• קוד בחברה (community support)
+```
+
+Display as badges (white/20 background, white text)
+
+#### ‏Responsive Behavior‏
+
+**Desktop (1024px+):**
+- Buttons: Horizontal flex (gap-4)
+- Full-width gradient banner
+- Large headline (3xl → 5xl)
+
+**Tablet (768px-1023px):**
+- Buttons: Stacked or horizontal (flex-row)
+- Same gradient
+
+**Mobile (<768px):**
+- Buttons: Stacked vertically (flex-col)
+- Headline: 3xl
+- Smaller padding
+
+#### ‏Accessibility‏
+
+✅ Semantic HTML (`<section>`, `<a>`)  
+✅ White text on green (high contrast, >7:1)  
+✅ Icon hover animations preserved  
+✅ Keyboard navigation (Tab through buttons)  
+✅ Smooth scroll anchors work with keyboard  
+
+#### ‏Smooth Scroll Anchors‏
+
+**Available anchor links:**
+```
+#תחילה (Final CTA section itself)
+#אזור-פתיחה (Hero)
+#why-tili (Why Tili features)
+#איך-זה-עובד (How It Works timeline)
+#המלצות (Testimonials)
+#ספריית-מקומות (Places Directory)
+#קופונים-חמים (Hot Coupons)
+```
+
+All use `<a href="#id">` with native browser smooth scroll (CSS `scroll-behavior: smooth`)
+
+#### ‏Customization Guide‏
+
+**To change button colors:**
+```typescript
+// Primary button background
+className="bg-white"  // Current white
+className="bg-secondary"  // Gold instead
+
+// Secondary button border
+className="border-white"  // Current white
+className="border-secondary"  // Gold instead
+```
+
+**To change trust indicators:**
+```typescript
+// Update badge text
+<span>1000+ משפחות</span>  // Higher number
+<span>100+ מקומות</span>   // More places
+```
+
+**To change destinations:**
+```typescript
+// Update href
+href="#ספריית-מקומות"  // Current places directory
+href="https://external.com"  // External link
+```
+
 ✅ **Skip Links**
 ```html
 <a href="#main" class="skip-link">דלג לתוכן</a>

@@ -3,6 +3,7 @@ import Header from "@/reusable_sections/Header"
 import Hero from "./sections/Hero"
 import HowItWorks from "./sections/HowItWorks"
 import Testimonials from "./sections/Testimonials"
+import FinalCTA from "./sections/FinalCTA"
 import PlacesDirectory from "./sections/PlacesDirectory"
 import HotCoupons from "./sections/HotCoupons"
 import Footer from "@/reusable_sections/Footer"
@@ -85,6 +86,9 @@ export default function HomePage() {
       
       {/* 10K Standard: Testimonials Section (Social Proof) */}
       <Testimonials />
+      
+      {/* 10K Standard: Final CTA (Call-to-Action) */}
+      <FinalCTA />
       
       {/* Existing Sections */}
       <PlacesDirectory />
