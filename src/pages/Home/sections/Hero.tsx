@@ -26,7 +26,8 @@ export default function Hero() {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
-  // Scroll event listener for scroll-linked animation
+  // Scroll event listener for scroll-linked animation (Hack #2: Screenshot Loop ready)
+  // This animation ties video scale and fade to scroll progress (0 to 1 scale)
   useEffect(() => {
     if (prefersReducedMotion || !videoContainerRef.current) return;
 
@@ -37,6 +38,7 @@ export default function Hero() {
       const viewportHeight = window.innerHeight;
       
       // Calculate scroll progress: 0 when section is at bottom of viewport, 1 when at top
+      // This follows Hack #1 (Frontend Design Skill) for smooth, spring-easing motion
       const progress = Math.max(
         0,
         Math.min(1, (viewportHeight - rect.top) / (viewportHeight + rect.height))
