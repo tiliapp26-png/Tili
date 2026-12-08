@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tili Hero — Cinematic Depth Effect Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Cinematic Depth Effect: 3-layer parallax system */
+    :root {
+      --hero-progress: 0;
+      --hero-scale: 1;
+      --hero-translate-y: 0px;
+      --hero-tilt-x: 0;
+      --hero-tilt-y: 0;
+      --hero-text-opacity: 1;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background: #FDFAF4;
+      color: #1F2937;
+      padding: 2.5rem 1rem 3.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section {
+        padding: 3.5rem 1rem 5rem;
+      }
+    }
+
+    /* Layer 1: Background Blob (Parallax base) */
+    .blob-bg {
+      pointer-events: none;
+      position: absolute;
+      top: -6rem;
+      left: -8rem;
+      width: 32.5rem;
+      height: 32.5rem;
+      border-radius: 9999px;
+      opacity: 0.2;
+      background: radial-gradient(circle, hsl(157 49% 55%) 0%, transparent 70%);
+      
+      /* Parallax: responds to scroll progress and tilt */
+      transform: translate3d(
+        calc(var(--hero-tilt-x, 0) * -0.5px),
+        calc(-8px + var(--hero-translate-y, 0px) + var(--hero-tilt-y, 0) * -0.5px),
+        0
+      );
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+
+    /* Layer 2: Text Content (Counter-tilt + fade) */
+    .hero-text {
+      position: relative;
+      z-index: 10;
+      max-width: 60rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      
+      transform: translateX(calc(var(--hero-tilt-x, 0) * -0.5px)) translateY(calc(var(--hero-tilt-y, 0) * -0.5px));
+      opacity: var(--hero-text-opacity, 1);
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .hero-text h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 1rem;
+      font-family: 'Rubik', serif;
+    }
+
+    @media (min-width: 640px) {
+      .hero-text h1 {
+        font-size: 2.25rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #6B7280;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      max-width: 56ch;
+    }
+
+    @media (min-width: 640px) {
+      .hero-text p {
+        font-size: 1.125rem;
+      }
+    }
+
+    .hero-text .primary-color {
+      color: #2D4A2F;
+    }
+
+    /* Layer 3: Video Container (Parallax scale + translate + tilt) */
+    .video-container {
+      position: relative;
+      display: grid;
+      grid-column: span 1;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        margin: 0 auto;
+        max-width: 60rem;
+      }
+      
+      .video-container {
+        grid-column: span 1;
+      }
+    }
+
+    /* Frame decorative border (parallax) */
+    .frame-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      border: 2px solid rgba(45, 74, 47, 0.2);
+      pointer-events: none;
+      
+      transform: translate3d(
+        calc(3px + var(--hero-tilt-x, 0) * 0.3px),
+        calc(3px + var(--hero-translate-y, 0px) + var(--hero-tilt-y, 0) * 0.3px),
+        0
+      );
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+
+    /* Main video box (parallax scale + translate + tilt) */
+    .video-box {
+      position: relative;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: #E5E7EB;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      aspect-ratio: 3 / 2;
+      
+      transform: scale(var(--hero-scale, 1)) translate3d(
+        calc(var(--hero-tilt-x, 0) * 0.6px),
+        calc(var(--hero-translate-y, 0px) + var(--hero-tilt-y, 0) * 0.6px),
+        0
+      );
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+
+    @media (min-width: 640px) {
+      .video-box {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .video-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Overlay gradient (responsive opacity) */
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      pointer-events: none;
+      background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.08) 60%, rgba(0,0,0,0.12) 100%);
+      
+      opacity: calc(0.6 + var(--hero-progress, 0) * 0.4);
+      transition: opacity 0.3s ease-out;
+    }
+
+    /* Info badge (tilt responsive) */
+    .info-badge {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(0.5rem);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 1.125rem;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      pointer-events: none;
+      max-width: 90%;
+      
+      transform: translate3d(
+        calc(var(--hero-tilt-x, 0) * -0.4px),
+        calc(var(--hero-tilt-y, 0) * -0.4px),
+        0
+      );
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .info-badge .dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 9999px;
+      background: #C8963E;
+      flex-shrink: 0;
+    }
+
+    .info-badge p {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1F2937;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .info-badge p.subtitle {
+      font-size: 0.6875rem;
+      color: #9CA3AF;
+      margin-top: 0.25rem;
+    }
+
+    /* Fade-in animation on page load */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Scroll progress indicator (bottom of page) */
+    .scroll-indicator {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 1.5rem;
+      z-index: 50;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #6B7280;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(0.5rem);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .scroll-indicator label {
+      font-weight: 600;
+      color: #1F2937;
+    }
+
+    /* Spacer for scrolling demo */
+    .spacer {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #9CA3AF;
+      background: linear-gradient(to bottom, #F9FAFB 0%, #F3F4F6 100%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .blob-bg,
+      .hero-text,
+      .frame-border,
+      .video-box,
+      .info-badge {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="blob-bg"></div>
+
+      <div class="hero-layout">
+        <!-- Layer 2: Text Content -->
+        <div class="hero-text fade-in">
+          <h1>
+            <span>נופשים, מבלים וחוסכים — </span>
+            <span class="primary-color block mt-4">בערים שלכם ובכשרות למהדרין</span>
+          </h1>
+          <p>
+            כל האטרקציות, מסלולי הטבע והמסעדות הכשרות בבית שמש, אשדוד ורחובות. עם קופונים בלעדיים למשפחה ובדיקת נגישות ושבת בכל מקום.
+          </p>
+          <p style="font-size: 0.875rem; color: #9CA3AF; margin-bottom: 1rem;">
+            👉 גלול למטה כדי לראות את אפקט העומק + התנועה הקולנועית בעבודה
+          </p>
+        </div>
+
+        <!-- Layer 3: Video Container -->
+        <div class="video-container">
+          <div class="frame-border"></div>
+          <div class="video-box">
+            <!-- Fallback: gradient placeholder (image not needed for demo) -->
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #2D4A2F 0%, #C8963E 50%, #FDFAF4 100%);"></div>
+            <div class="video-overlay"></div>
+            <div class="info-badge">
+              <div class="dot"></div>
+              <div>
+                <p>בילוי איכותי ומשתלם למשפחה הדתית</p>
+                <p class="subtitle">טיולים, מסעדות ואטרקציות לפי עיר</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spacer for scroll demo -->
+    <div class="spacer">המשך גלילה כדי לראות אנימציות...</div>
+    <div class="spacer">עוד קצת גלילה...</div>
+    <div class="spacer">וכיוצא בזאת</div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div>
+        <label>Progress:</label>
+        <span id="progress-value">0.00</span>
+      </div>
+      <div>
+        <label>Scale:</label>
+        <span id="scale-value">1.00</span>
+      </div>
+      <div>
+        <label>Tilt X:</label>
+        <span id="tilt-x-value">0.00</span>
+      </div>
+      <div>
+        <label>Tilt Y:</label>
+        <span id="tilt-y-value">0.00</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const heroSection = document.getElementById('hero');
+    const progressValue = document.getElementById('progress-value');
+    const scaleValue = document.getElementById('scale-value');
+    const tiltXValue = document.getElementById('tilt-x-value');
+    const tiltYValue = document.getElementById('tilt-y-value');
+
+    let tiltState = { x: 0, y: 0 };
+    let rafId = null;
+
+    // Handle scroll-linked animation
+    function handleScroll() {
+      if (!heroSection) return;
+
+      const rect = heroSection.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      
+      // Normalized progress: 0 at bottom, 1 at top
+      const progress = Math.max(
+        0,
+        Math.min(1, (viewportHeight - rect.top) / (viewportHeight + rect.height))
+      );
+
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+
+      rafId = requestAnimationFrame(() => {
+        // Update CSS variables directly
+        heroSection.style.setProperty('--hero-progress', String(progress));
+        
+        // Parallax scale: 1.02 at top, 1.09 at bottom
+        const scale = 1.02 + progress * 0.07;
+        heroSection.style.setProperty('--hero-scale', String(scale));
+        
+        // Y-translate for no crop
+        const translateY = progress * -4;
+        heroSection.style.setProperty('--hero-translate-y', String(translateY));
+
+        // Counter-tilt for text: fade as you scroll away
+        const textOpacity = 1 - progress * 0.15;
+        heroSection.style.setProperty('--hero-text-opacity', String(Math.max(0.85, textOpacity)));
+
+        // Update display values
+        progressValue.textContent = progress.toFixed(2);
+        scaleValue.textContent = scale.toFixed(2);
+        
+        rafId = null;
+      });
+    }
+
+    // Handle pointer tilt
+    function handlePointerMove(e) {
+      if (!heroSection) return;
+
+      const rect = heroSection.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      // Normalize to -1..1
+      const nx = (x / rect.width) * 2 - 1;
+      const ny = (y / rect.height) * 2 - 1;
+
+      // Subtle tilt: max ±2px
+      const tiltX = nx * 2;
+      const tiltY = ny * 2;
+
+      tiltState = { x: tiltX, y: tiltY };
+
+      heroSection.style.setProperty('--hero-tilt-x', String(tiltX));
+      heroSection.style.setProperty('--hero-tilt-y', String(tiltY));
+
+      tiltXValue.textContent = tiltX.toFixed(2);
+      tiltYValue.textContent = tiltY.toFixed(2);
+    }
+
+    // Ease tilt back to center on pointer leave
+    function handlePointerLeave() {
+      function easeTilt() {
+        tiltState.x *= 0.85;
+        tiltState.y *= 0.85;
+
+        heroSection.style.setProperty('--hero-tilt-x', String(tiltState.x));
+        heroSection.style.setProperty('--hero-tilt-y', String(tiltState.y));
+
+        tiltXValue.textContent = tiltState.x.toFixed(2);
+        tiltYValue.textContent = tiltState.y.toFixed(2);
+
+        if (Math.abs(tiltState.x) > 0.01 || Math.abs(tiltState.y) > 0.01) {
+          requestAnimationFrame(easeTilt);
+        } else {
+          tiltState = { x: 0, y: 0 };
+          heroSection.style.setProperty('--hero-tilt-x', '0');
+          heroSection.style.setProperty('--hero-tilt-y', '0');
+          tiltXValue.textContent = '0.00';
+          tiltYValue.textContent = '0.00';
+        }
+      }
+
+      requestAnimationFrame(easeTilt);
+    }
+
+    // Event listeners
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    heroSection?.addEventListener('pointermove', handlePointerMove);
+    heroSection?.addEventListener('pointerleave', handlePointerLeave);
+  </script>
+</body>
+</html>

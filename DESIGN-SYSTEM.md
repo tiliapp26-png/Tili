@@ -419,6 +419,127 @@ button:focus {
 - ‏`<button>` for interactive elements‏
 - ‏`<h1>`, `<h2>`, `<h3>` for hierarchy‏
 
+---
+
+## ‏Cinematic Depth Effects‏
+
+### ‏Hero Section: 3-Layer Parallax System‏
+
+‏The Hero section implements a premium cinematic depth effect using scroll-linked and pointer-based parallax layers (no WebGL).‏
+
+#### ‏Layer Architecture‏
+
+**Layer 1 (Back): Atmospheric Blob**
+- ‏Position: Absolute, fixed offset‏
+- ‏Parallax: Responds to pointer tilt + scroll offset‏
+- ‏Scale: `translate3d(x * -0.5, y, z)` — half strength‏
+- ‏Opacity: 0.2 (subtle atmospheric layer)‏
+- ‏Purpose: Depth cue, visual context‏
+
+**Layer 2 (Mid): Text Content**
+- ‏Position: Grid 6-col (lg), 1-col (mobile)‏
+- ‏Counter-tilt: `translateX/Y at -0.5 scale` (inverse parallax)‏
+- ‏Opacity: Fades 1.0 → 0.85 as Hero exits viewport‏
+- ‏Transition: 0.15s transform, 0.4s opacity‏
+- ‏Purpose: Readable text, maintains hierarchy, slight depth offset‏
+
+**Layer 3 (Front): Video Container**
+- ‏Position: Grid 6-col (lg), 1-col (mobile)‏
+- ‏Scale parallax: `1.02 → 1.09` on scroll (progress 0 → 1)‏
+- ‏Transform: `translate3d(x * 0.6, y, z)` — pointer + scroll offset‏
+- ‏Responsive: 3:2 aspect (mobile), 4:3 (tablet+)‏
+- ‏Purpose: Cinematic zoom, visual anchor, depth center‏
+
+#### ‏CSS Custom Properties‏
+
+```css
+:root {
+  /* Scroll-linked (no state updates) */
+  --hero-progress: 0;          /* 0..1 normalized scroll position */
+  --hero-scale: 1;             /* 1.02..1.09 parallax scale */
+  --hero-translate-y: 0px;     /* -4..0px offset for composition */
+  --hero-text-opacity: 1;      /* 0.85..1 fade on scroll */
+  
+  /* Pointer-linked (smooth easing) */
+  --hero-tilt-x: 0;            /* -2..+2 cursor X offset */
+  --hero-tilt-y: 0;            /* -2..+2 cursor Y offset */
+}
+```
+
+#### ‏Animation Timing & Easing‏
+
+| Element | Easing | Duration | Purpose |
+|---------|--------|----------|---------|
+| ‏Scale parallax‏ | `cubic-bezier(0.25, 0.46, 0.45, 0.94)` | 0.15s | ‏Smooth, natural motion‏ |
+| ‏Pointer tilt‏ | `cubic-bezier(0.25, 0.46, 0.45, 0.94)` | 0.15s | ‏Quick response, smooth follow‏ |
+| ‏Pointer easing‏ | `0.85 decay (exponential)` | ∞ (until stop) | ‏Smooth return to center‏ |
+| ‏Text opacity‏ | `ease-out` | 0.4s | ‏Gradual fade as scroll progresses‏ |
+
+#### ‏Performance Optimizations‏
+
+✅ **GPU-Accelerated Transforms**
+- Only `transform` and `opacity` animated
+- No `filter: blur()`, `height`, `width` changes
+- `translate3d()` forces GPU compositing
+
+✅ **RAF Batching**
+- Scroll events update CSS vars in `requestAnimationFrame`
+- 1 RAF per scroll event (not per frame)
+- 0 React re-renders per pixel scroll
+
+✅ **Motion Preferences**
+- Respects `prefers-reduced-motion: reduce`
+- Disables scroll/pointer listeners when enabled
+- CSS vars reset to static values
+
+✅ **Mobile Optimization**
+- Tilt amplitude halved on mobile (±1px vs ±2px)
+- `touchAction: "pan-y"` doesn't block vertical scroll
+- Responsive aspect ratios prevent layout shift
+
+#### ‏Customization Guide‏
+
+**To adjust parallax intensity:**
+```css
+/* Video scale range: 1.02 → 1.09 (adjust last multiplier) */
+--hero-scale: calc(1.02 + var(--hero-progress) * 0.07);
+
+/* To increase: change 0.07 to 0.10 or higher */
+/* To decrease: change 0.07 to 0.05 or lower */
+```
+
+**To adjust pointer tilt range:**
+```typescript
+// Current: ±2px
+const tiltX = nx * 2;  // Change multiplier to adjust range
+
+// For more tilt: nx * 3 or nx * 4
+// For less tilt: nx * 1 or nx * 0.5
+```
+
+**To adjust text fade:**
+```typescript
+// Current: 0.85 opacity minimum
+const textOpacity = 1 - progress * 0.15;
+
+// For more fade: change 0.15 to 0.25 or higher
+// For less fade: change 0.15 to 0.05 or lower
+```
+
+#### ‏Browser Support‏
+
+✅ Chrome, Safari, Firefox, Edge (all modern versions)
+✅ CSS Custom Properties: Supported in all modern browsers
+✅ `translate3d()`: Full GPU support
+✅ Graceful fallback: Motion removed if `prefers-reduced-motion`
+
+#### ‏RTL Support‏
+
+- ‏All parallax calculations are direction-agnostic‏
+- ‏No hardcoded `left` / `right` offsets‏
+- ‏Text layout responds naturally to `dir="rtl"`‏
+- ‏Tested with Hebrew content‏
+
 ✅ **Skip Links**
 ```html
 <a href="#main" class="skip-link">דלג לתוכן</a>
