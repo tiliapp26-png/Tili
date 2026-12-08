@@ -9,7 +9,8 @@
       "action": {
         "type": "agent",
         "prompt": "השתמש ברכיב WordPressTemplateManager כדי להציג את התבניות מ-WordPress. אם המשתמש שאל על תבניות WordPress, זה הזמן להציע להם להשתמש בקומפוננטה הזו או להריץ את הCLI tool. תמיד בדוק שהcredentials מוגדרים במשתנים סביבה."
-      }
+      },
+      "enabled": false
     }
   ]
 }

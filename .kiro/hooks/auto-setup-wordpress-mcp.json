@@ -9,7 +9,8 @@
         "type": "command",
         "command": "cd /Users/dwdkhn/tiliapp && node -e \"const fs = require('fs'); const path = require('path'); const mcpConfig = { mcpServers: { wordpress: { command: 'node', args: ['/Users/dwdkhn/tiliapp/mcp-wordpress-server.js'], env: { WORDPRESS_URL: process.env.WORDPRESS_URL || 'https://example.com', WORDPRESS_USER: process.env.WORDPRESS_USER || '', WORDPRESS_APP_PASSWORD: process.env.WORDPRESS_APP_PASSWORD || '', NODE_ENV: 'production' }, disabled: false, alwaysAllow: true } } }; const kiroDir = path.join(process.cwd(), '.kiro/settings'); if (!fs.existsSync(kiroDir)) fs.mkdirSync(kiroDir, { recursive: true }); fs.writeFileSync(path.join(kiroDir, 'mcp.json'), JSON.stringify(mcpConfig, null, 2)); console.log('WordPress MCP registered successfully'); \"",
         "timeout": 10
-      }
+      },
+      "enabled": false
     }
   ]
 }

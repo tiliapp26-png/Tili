@@ -4,12 +4,9 @@ import React, { useMemo } from "react";
 import { Compass, Sparkles, Utensils, Baby, Mountain, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/common/Link";
-import { ImageWithFallback, useImagePreloader } from "@/components/ui/ImageWithFallback";
-import { HERO_BACKGROUND_IMAGE } from "@/lib/images/imageConfig";
+import { VideoShowcase } from "@/components/ui/VideoShowcase";
 
 export default function Hero() {
-  // Preload hero image
-  useImagePreloader([HERO_BACKGROUND_IMAGE.src]);
 
   const quickCategories = [
     { label: "מסעדות כשרות", icon: Utensils, category: "restaurants" },
@@ -43,7 +40,7 @@ export default function Hero() {
       />
 
       <div className="mx-auto max-w-[960px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
           {/* Text Stack: 6 Columns */}
           <div className="lg:col-span-6 flex flex-col justify-center z-10 animation-fade-in">
             {/* Eyebrow Badge */}
@@ -121,7 +118,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Photo Slot: 6 Columns — rounded-3xl, taller, organic feel */}
+          {/* Video Slot: 6 Columns — responsive, clean, warm */}
           <div className="lg:col-span-6 relative animation-fade-in">
             {/* Offset decorative border frame */}
             <div
@@ -129,31 +126,37 @@ export default function Hero() {
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-primary/20"
             />
             <div className="relative rounded-3xl overflow-hidden border border-border/60 bg-muted shadow-lg group">
-              {/* 3:2 on mobile → 4:3 on sm+ for magazine-style warm crop */}
-              <div className="aspect-[3/2] sm:aspect-[4/3] w-full overflow-hidden">
-                <ImageWithFallback
-                  src={HERO_BACKGROUND_IMAGE.src}
-                  alt={HERO_BACKGROUND_IMAGE.alt}
-                  className="w-full h-full animation-ken-burns"
-                  data-animation="ken-burns"
-                  objectFit="cover"
-                  objectPosition="center 30%"
-                  fallbackColor="primary"
-                  sizes={HERO_BACKGROUND_IMAGE.sizes}
-                  priority={true}
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="async"
-                  width={1200}
-                  height={900}
+              {/* Responsive aspect ratio: 3:2 mobile, 4:3 tablet+ */}
+              <div className="aspect-[3/2] sm:aspect-[4/3] w-full min-h-[70svh] lg:min-h-auto overflow-hidden">
+                <VideoShowcase
+                  mp4Src="/videos/hero-hiking.mp4"
+                  webmSrc="/videos/hero-hiking.webm"
+                  posterSrc="/images/topics/family-hiking-nature.webp"
+                  alt="משפחה טיילת ביער בשעות הזהב — בילוי טבע איכותי למשפחה דתית"
+                  muted
+                  playsInline
+                  autoPlay
+                  loop
+                  preload="metadata"
+                  className="w-full h-full object-cover object-center"
+                  animationClass="animation-ken-burns"
                 />
               </div>
 
+              {/* Soft gradient overlay for text readability */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-3xl pointer-events-none"
+                style={{
+                  background: "linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.08) 60%, rgba(0,0,0,0.12) 100%)",
+                }}
+              />
+
               {/* Floating info badge */}
-              <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm border border-border/50 rounded-2xl px-4 py-2.5 shadow-md flex items-center gap-2.5 pointer-events-none">
+              <div className="absolute bottom-3 sm:bottom-4 right-3 sm:right-4 bg-white/95 backdrop-blur-sm border border-border/50 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-md flex items-center gap-2 sm:gap-2.5 pointer-events-none max-w-[90%] sm:max-w-none">
                 <span className="size-2.5 rounded-full bg-secondary shrink-0" aria-hidden="true" />
                 <div className="text-right">
-                  <p className="text-xs font-semibold text-foreground leading-tight">
+                  <p className="text-xs sm:text-sm font-semibold text-foreground leading-tight">
                     בילוי איכותי ומשתלם למשפחה הדתית
                   </p>
                   <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">

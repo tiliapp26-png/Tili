@@ -15,7 +15,8 @@
     "optimize:videos": "python3 scripts/optimize-videos.py",
     "optimize:videos:force": "python3 scripts/optimize-videos.py --force",
     "optimize:all": "npm run optimize:images && npm run optimize:videos",
-    "optimize:all:force": "npm run optimize:images:force && npm run optimize:videos:force"
+    "optimize:all:force": "npm run optimize:images:force && npm run optimize:videos:force",
+    "generate:video": "python3 scripts/generate-veo-video.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",

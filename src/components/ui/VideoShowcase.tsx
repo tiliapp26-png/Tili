@@ -1,11 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface VideoShowcaseProps {
-  /** Path to MP4 video (primary format) */
+  /** Path to MP4 video (primary format for compatibility) */
   mp4Src: string;
-  /** Path to WebM video (fallback format) */
+  /** Path to WebM video (lighter format, modern browsers) */
   webmSrc?: string;
   /** Path to poster image (shown before video loads) */
   posterSrc?: string;
@@ -16,7 +16,13 @@ interface VideoShowcaseProps {
   /** Whether to loop video */
   loop?: boolean;
   /** Whether to autoplay (requires muted) */
-  autoplay?: boolean;
+  autoPlay?: boolean;
+  /** Always muted (required for autoplay) */
+  muted?: boolean;
+  /** Play inline on mobile */
+  playsInline?: boolean;
+  /** Preload strategy: 'metadata' | 'none' | 'auto' */
+  preload?: "metadata" | "none" | "auto";
   /** Animation class (e.g., 'animation-ken-burns', 'animation-parallax') */
   animationClass?: string;
   /** Data attribute for JS animation triggers */
@@ -26,7 +32,8 @@ interface VideoShowcaseProps {
 }
 
 /**
- * Reusable video component with MP4/WebM support and fallback image.
+ * Reusable video component with MP4/WebM support, fallback image, and accessibility.
+ * Respects prefers-reduced-motion for accessibility.
  * Integrates with Tili's animation system.
  */
 export const VideoShowcase: React.FC<VideoShowcaseProps> = ({
@@ -36,29 +43,71 @@ export const VideoShowcase: React.FC<VideoShowcaseProps> = ({
   alt,
   className = "w-full h-auto object-cover",
   loop = true,
-  autoplay = true,
+  autoPlay = true,
+  muted = true,
+  playsInline = true,
+  preload = "metadata",
   animationClass,
   dataAnimation,
   overlay,
 }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    // Check if user prefers reduced motion
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+
+    // Listen for changes
+    const handleChange = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  useEffect(() => {
+    if (!videoRef.current) return;
+
+    if (prefersReducedMotion) {
+      // Stop autoplay and animation when reduce-motion is on
+      videoRef.current.autoplay = false;
+      videoRef.current.pause();
+    } else {
+      // Resume autoplay when reduce-motion is off
+      if (autoPlay) {
+        videoRef.current.autoplay = true;
+        videoRef.current.play().catch(() => {
+          // Silently fail if autoplay is blocked (browser policy)
+        });
+      }
+    }
+  }, [prefersReducedMotion, autoPlay]);
+
+  // Disable animation when reduce-motion is active
+  const effectiveAnimationClass = prefersReducedMotion ? "" : animationClass;
+
   return (
     <div className="relative overflow-hidden rounded-lg">
       <video
-        autoplay={autoplay}
-        muted={autoplay} // Required for autoplay in browsers
-        playsinline // Mobile: play inline, not fullscreen
+        ref={videoRef}
+        autoPlay={autoPlay && !prefersReducedMotion}
+        muted={muted}
+        playsInline={playsInline}
         loop={loop}
-        preload="metadata"
+        preload={preload}
         poster={posterSrc}
-        className={`${className} ${animationClass || ""}`}
+        className={`${className} ${effectiveAnimationClass || ""}`}
         data-animation={dataAnimation || undefined}
         aria-label={alt}
       >
-        {/* WebM first (better compression, modern browsers) */}
-        {webmSrc && <source src={webmSrc} type="video/webm" />}
-        
-        {/* MP4 (best compatibility) */}
+        {/* MP4 first (better compatibility and streaming) */}
         <source src={mp4Src} type="video/mp4" />
+
+        {/* WebM as fallback (lighter format for modern browsers) */}
+        {webmSrc && <source src={webmSrc} type="video/webm" />}
         
         {/* Fallback image for browsers without video support */}
         {posterSrc && (

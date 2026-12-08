@@ -10,7 +10,8 @@
         "type": "command",
         "command": "if [ ! -f /Users/dwdkhn/tiliapp/mcp-wordpress-server.js ]; then echo 'MCP server missing'; exit 1; fi && node -c /Users/dwdkhn/tiliapp/mcp-wordpress-server.js && echo 'WordPress MCP server is ready'",
         "timeout": 5
-      }
+      },
+      "enabled": false
     }
   ]
 }
