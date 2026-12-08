@@ -37,5 +37,5 @@ yarn-error.log*
 assets/raw/videos/*.mp4
 assets/raw/videos/*.mov
 assets/raw/videos/*.avi
-public/videos/*.mp4
-public/videos/*.webm
+# ⚠️ IMPORTANT: Keeping public/videos/*.mp4 and *.webm tracked for deployment!
+# These are optimized hero videos (2.0 MB MP4, 4.3 MB WebM) needed for production
