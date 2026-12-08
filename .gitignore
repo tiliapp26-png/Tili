@@ -32,3 +32,10 @@ yarn-debug.log*
 yarn-error.log*
 .vercel
 .env*
+
+# Media assets (large files, generated videos)
+assets/raw/videos/*.mp4
+assets/raw/videos/*.mov
+assets/raw/videos/*.avi
+public/videos/*.mp4
+public/videos/*.webm
