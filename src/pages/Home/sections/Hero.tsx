@@ -8,10 +8,10 @@ import { VideoShowcase } from "@/components/ui/VideoShowcase";
 
 export default function Hero() {
   const videoContainerRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const heroSectionRef = useRef<HTMLDivElement>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [touchDelta, setTouchDelta] = useState(0);
-  const touchStartRef = useRef(0);
+  const rafIdRef = useRef<number | null>(null);
+  const tiltStateRef = useRef({ x: 0, y: 0 });
 
   // Check for prefers-reduced-motion on mount
   useEffect(() => {
@@ -26,47 +26,113 @@ export default function Hero() {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
-  // Scroll event listener for scroll-linked animation (Hack #2: Screenshot Loop ready)
-  // This animation ties video scale and fade to scroll progress (0 to 1 scale)
+  // Cinematic depth effect: parallax + scale on scroll, using RAF + CSS custom props
+  // No setState per frame — updates CSS variables directly
   useEffect(() => {
-    if (prefersReducedMotion || !videoContainerRef.current) return;
+    if (prefersReducedMotion || !heroSectionRef.current) {
+      // Reset CSS vars if reduced motion is on
+      if (heroSectionRef.current) {
+        heroSectionRef.current.style.setProperty("--hero-progress", "0");
+        heroSectionRef.current.style.setProperty("--hero-scale", "1");
+        heroSectionRef.current.style.setProperty("--hero-tilt-x", "0");
+        heroSectionRef.current.style.setProperty("--hero-tilt-y", "0");
+      }
+      return;
+    }
 
     const handleScroll = () => {
-      if (!videoContainerRef.current) return;
+      if (!heroSectionRef.current || !videoContainerRef.current) return;
 
-      const rect = videoContainerRef.current.getBoundingClientRect();
+      const rect = heroSectionRef.current.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
       
-      // Calculate scroll progress: 0 when section is at bottom of viewport, 1 when at top
-      // This follows Hack #1 (Frontend Design Skill) for smooth, spring-easing motion
+      // Normalized progress: 0 when section exits top, 1 when section enters bottom
       const progress = Math.max(
         0,
         Math.min(1, (viewportHeight - rect.top) / (viewportHeight + rect.height))
       );
 
-      setScrollProgress(progress);
+      // Use RAF to batch CSS updates (not state updates)
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+
+      rafIdRef.current = requestAnimationFrame(() => {
+        if (!heroSectionRef.current) return;
+
+        // Update CSS custom properties directly (no React state batch)
+        heroSectionRef.current.style.setProperty("--hero-progress", String(progress));
+        
+        // Parallax scale: 1.02 at top (exit), 1.09 at bottom (enter) + slight translate for no crop
+        const scale = 1.02 + progress * 0.07;
+        heroSectionRef.current.style.setProperty("--hero-scale", String(scale));
+        
+        // Soft y-translate to keep composition centered (no blank edges)
+        const translateY = progress * -4;
+        heroSectionRef.current.style.setProperty("--hero-translate-y", String(translateY));
+
+        // Counter-tilt for text layer: fades in/out as you scroll
+        const textOpacity = 1 - progress * 0.15; // Subtle fade as you scroll away
+        heroSectionRef.current.style.setProperty("--hero-text-opacity", String(Math.max(0.85, textOpacity)));
+
+        rafIdRef.current = null;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
   }, [prefersReducedMotion]);
 
-  // Touch event handlers for subtle interaction
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (prefersReducedMotion) return;
-    touchStartRef.current = e.touches[0].clientY;
+  // Pointer tilt interaction (subtle 3D-like effect without actual 3D transform)
+  // Only when hovering/touching Hero section, doesn't block scroll
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !heroSectionRef.current) return;
+
+    const rect = heroSectionRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    // Normalize to -1..1 range
+    const nx = (x / rect.width) * 2 - 1;
+    const ny = (y / rect.height) * 2 - 1;
+
+    // Subtle tilt: max ±3px offset on video layer, based on mouse position
+    // This creates a parallax-like effect without true 3D transforms
+    const tiltX = nx * 2; // -2 to +2
+    const tiltY = ny * 2; // -2 to +2
+
+    tiltStateRef.current = { x: tiltX, y: tiltY };
+
+    heroSectionRef.current.style.setProperty("--hero-tilt-x", String(tiltX));
+    heroSectionRef.current.style.setProperty("--hero-tilt-y", String(tiltY));
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (prefersReducedMotion) return;
-    const delta = e.touches[0].clientY - touchStartRef.current;
-    // Limit touch delta to prevent jarring movements (-10 to +10px)
-    setTouchDelta(Math.max(-10, Math.min(10, delta / 10)));
-  };
+  const handlePointerLeave = () => {
+    if (!heroSectionRef.current) return;
 
-  const handleTouchEnd = () => {
-    if (prefersReducedMotion) return;
-    setTouchDelta(0);
+    // Smooth easing back to center
+    const easeTilt = () => {
+      tiltStateRef.current.x *= 0.85;
+      tiltStateRef.current.y *= 0.85;
+
+      heroSectionRef.current?.style.setProperty("--hero-tilt-x", String(tiltStateRef.current.x));
+      heroSectionRef.current?.style.setProperty("--hero-tilt-y", String(tiltStateRef.current.y));
+
+      if (Math.abs(tiltStateRef.current.x) > 0.01 || Math.abs(tiltStateRef.current.y) > 0.01) {
+        requestAnimationFrame(easeTilt);
+      } else {
+        tiltStateRef.current = { x: 0, y: 0 };
+        heroSectionRef.current?.style.setProperty("--hero-tilt-x", "0");
+        heroSectionRef.current?.style.setProperty("--hero-tilt-y", "0");
+      }
+    };
+
+    requestAnimationFrame(easeTilt);
   };
 
   const quickCategories = [
@@ -91,19 +157,41 @@ export default function Hero() {
       id="אזור-פתיחה"
       data-nav="light"
       dir="rtl"
+      ref={heroSectionRef}
       className="relative overflow-x-clip bg-background text-foreground pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-border/70"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{
+        "--hero-progress": "0",
+        "--hero-scale": "1",
+        "--hero-translate-y": "0px",
+        "--hero-tilt-x": "0",
+        "--hero-tilt-y": "0",
+        "--hero-text-opacity": "1",
+      } as React.CSSProperties & { [key: string]: any }}
     >
-      {/* Soft organic blob shape in background */}
+      {/* LAYER 1 (Back): Soft organic blob — parallax base */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -left-32 w-[520px] h-[520px] rounded-full opacity-20"
-        style={{ background: "radial-gradient(circle, hsl(157 49% 55%) 0%, transparent 70%)" }}
+        style={{
+          background: "radial-gradient(circle, hsl(157 49% 55%) 0%, transparent 70%)",
+          transform: `translate3d(${-tiltStateRef.current.x}px, calc(-8px + var(--hero-translate-y, 0px) + ${-tiltStateRef.current.y}px), 0)`,
+          transition: "transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        }}
       />
 
       <div className="mx-auto max-w-[960px] px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-          {/* Text Stack: 6 Columns */}
-          <div className="lg:col-span-6 flex flex-col justify-center z-10 animation-fade-in">
+          {/* LAYER 2 (Mid): Text stack with counter-tilt and fade */}
+          <div
+            className="lg:col-span-6 flex flex-col justify-center z-10 animation-fade-in"
+            style={{
+              transform: `translateX(calc(var(--hero-tilt-x, 0) * -0.5px)) translateY(calc(var(--hero-tilt-y, 0) * -0.5px))`,
+              opacity: `var(--hero-text-opacity, 1)`,
+              transition: "transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease-out",
+            }}
+          >
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card shadow-2xs w-fit mb-5 animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-forwards animation-fade-in-staggered">
               <span
@@ -179,33 +267,30 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Video Slot: 6 Columns — responsive, clean, warm */}
+          {/* LAYER 3 (Front): Video container with parallax scale and tilt */}
           <div
             ref={videoContainerRef}
             className="lg:col-span-6 relative animation-fade-in"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
             style={{ touchAction: "pan-y" }}
           >
-            {/* Offset decorative border frame */}
+            {/* Offset decorative border frame — parallax offset */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-primary/20"
+              className="absolute inset-0 rounded-3xl border-2 border-primary/20 pointer-events-none"
               style={{
-                transform: !prefersReducedMotion
-                  ? `translateY(${scrollProgress * -8 + touchDelta}px)`
-                  : "none",
-                transition: touchDelta === 0 ? "transform 0.3s ease-out" : "none",
+                transform: `translate3d(calc(3px + var(--hero-tilt-x, 0) * 0.3px), calc(3px + var(--hero-translate-y, 0px) + var(--hero-tilt-y, 0) * 0.3px), 0)`,
+                transition: "transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+                willChange: "transform",
               }}
             />
+
+            {/* Main video container with parallax scale + translate + tilt */}
             <div
               className="relative rounded-3xl overflow-hidden border border-border/60 bg-muted shadow-lg group"
               style={{
-                transform: !prefersReducedMotion
-                  ? `scale(${1 + scrollProgress * 0.02}) translateY(${scrollProgress * -4 + touchDelta}px)`
-                  : "none",
-                transition: touchDelta === 0 ? "transform 0.3s ease-out" : "none",
+                transform: `scale(var(--hero-scale, 1)) translate3d(calc(var(--hero-tilt-x, 0) * 0.6px), calc(var(--hero-translate-y, 0px) + var(--hero-tilt-y, 0) * 0.6px), 0)`,
+                transition: "transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+                willChange: "transform",
               }}
             >
               {/* Responsive aspect ratio: 3:2 mobile, 4:3 tablet+ */}
@@ -224,17 +309,25 @@ export default function Hero() {
                 />
               </div>
 
-              {/* Soft gradient overlay for text readability */}
+              {/* Soft gradient overlay for text readability — responsive opacity */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 rounded-3xl pointer-events-none"
                 style={{
                   background: "linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.08) 60%, rgba(0,0,0,0.12) 100%)",
+                  opacity: `calc(0.6 + var(--hero-progress, 0) * 0.4)`,
+                  transition: "opacity 0.3s ease-out",
                 }}
               />
 
-              {/* Floating info badge */}
-              <div className="absolute bottom-3 sm:bottom-4 right-3 sm:right-4 bg-white/95 backdrop-blur-sm border border-border/50 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-md flex items-center gap-2 sm:gap-2.5 pointer-events-none max-w-[90%] sm:max-w-none">
+              {/* Floating info badge — tilt responsive */}
+              <div
+                className="absolute bottom-3 sm:bottom-4 right-3 sm:right-4 bg-white/95 backdrop-blur-sm border border-border/50 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-md flex items-center gap-2 sm:gap-2.5 pointer-events-none max-w-[90%] sm:max-w-none"
+                style={{
+                  transform: `translate3d(calc(var(--hero-tilt-x, 0) * -0.4px), calc(var(--hero-tilt-y, 0) * -0.4px), 0)`,
+                  transition: "transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+                }}
+              >
                 <span className="size-2.5 rounded-full bg-secondary shrink-0" aria-hidden="true" />
                 <div className="text-right">
                   <p className="text-xs sm:text-sm font-semibold text-foreground leading-tight">
