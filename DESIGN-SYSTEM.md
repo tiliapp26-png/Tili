@@ -540,6 +540,111 @@ const textOpacity = 1 - progress * 0.15;
 - ‏Text layout responds naturally to `dir="rtl"`‏
 - ‏Tested with Hebrew content‏
 
+---
+
+## ‏How It Works: 4-Step Timeline‏
+
+### ‏Component Overview‏
+
+‏The "How It Works" section implements a 4-step journey timeline with scroll-linked step highlighting.‏
+
+#### ‏Desktop Layout (4-Column Grid)‏
+
+```
+Step 1: חפש          Step 2: גלה         Step 3: חסוך        Step 4: שתף
+[Search Icon]        [MapPin Icon]       [Sparkles Icon]     [Bookmark Icon]
+"בחר קטגוריה"       "מקומות מאומתים"   "קופונים בלעדיים"   "המלץ וחסוך"
+Connecting lines between steps (gradient left to right)
+```
+
+#### ‏Mobile Layout (Vertical Timeline)‏
+
+```
+  Vertical gradient line
+  ├─ ● Step 1: חפש
+  ├─ ● Step 2: גלה
+  ├─ ● Step 3: חסוך
+  └─ ● Step 4: שתף
+
+Steps appear stacked, dots on left side
+```
+
+#### ‏Scroll-Linked Highlighting‏
+
+```typescript
+// As user scrolls through the section:
+Step opacity: 0.4 → 1.0 (progresses)
+Step scale: 0.95 → 1.0 (grows in)
+Connecting lines fade in
+Order: Steps highlight sequentially (1 → 2 → 3 → 4)
+```
+
+**Result:** Journey feels alive as user scrolls (cinematic pacing)
+
+#### ‏Animation Timing‏
+
+| Element | Duration | Easing | Trigger |
+|---------|----------|--------|---------|
+| ‏Step fade-in‏ | 0.6s | ease-out | ‏Scroll into view‏ |
+| ‏Step scale‏ | 0.6s | ease-out | ‏Scroll into view‏ |
+| ‏Icon hover‏ | 0.3s | ease-out | ‏Mouse hover‏ |
+| ‏Card lift‏ | 0.3s | ease-out | ‏Mouse hover (group-hover:-translate-y-1)‏ |
+
+#### ‏Responsive Behavior‏
+
+**Desktop (1024px+):**
+- 4 columns side-by-side
+- Connecting lines visible between steps
+- Hover effects on cards
+
+**Tablet (768px-1023px):**
+- 2 columns per row (2 steps each)
+- Wraps gracefully
+
+**Mobile (<768px):**
+- Vertical timeline (1 column)
+- Dot-and-line design on left
+- Touch-friendly spacing (44px minimum)
+
+#### ‏Performance‏
+
+✅ Scroll-linked highlighting via RAF + DOM transforms  
+✅ No state updates per scroll frame  
+✅ Respects `prefers-reduced-motion`  
+✅ GPU-accelerated (transform + opacity)  
+✅ Minimal layout thrashing  
+
+#### ‏Accessibility‏
+
+✅ Semantic HTML (`<section>`, `<h2>`, `<p>`)  
+✅ ARIA labels on icons  
+✅ Keyboard navigation (Tab through CTA)  
+✅ Motion preferences respected  
+✅ Color contrast ≥4.5:1  
+
+#### ‏Customization Guide‏
+
+**To adjust step count (5+ steps):**
+```typescript
+// Update steps array + grid columns
+grid-cols-1 md:grid-cols-2 lg:grid-cols-5  // For 5 steps
+stepProgress = Math.max(0, Math.min(1, progress * 5 - idx));  // Update multiplier
+```
+
+**To adjust scroll-link sensitivity:**
+```typescript
+// Change progress calculation speed
+stepProgress = Math.max(0, Math.min(1, progress * 3 - idx));  // Faster (3 instead of 4)
+stepProgress = Math.max(0, Math.min(1, progress * 6 - idx));  // Slower (6 instead of 4)
+```
+
+**To change highlight animation:**
+```typescript
+// Modify opacity/scale ranges
+opacity: String(0.3 + stepProgress * 0.7);  // Start at 0.3 (not 0.4)
+transform: `scale(${0.9 + stepProgress * 0.1})`;  // Smaller scale (0.9–1.0)
+```
+
 ✅ **Skip Links**
 ```html
 <a href="#main" class="skip-link">דלג לתוכן</a>
