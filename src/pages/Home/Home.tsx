@@ -2,6 +2,7 @@ import "./Home.module.css"
 import Header from "@/reusable_sections/Header"
 import Hero from "./sections/Hero"
 import HowItWorks from "./sections/HowItWorks"
+import Testimonials from "./sections/Testimonials"
 import PlacesDirectory from "./sections/PlacesDirectory"
 import HotCoupons from "./sections/HotCoupons"
 import Footer from "@/reusable_sections/Footer"
@@ -81,6 +82,9 @@ export default function HomePage() {
       </section>
       {/* 10K Standard: How It Works Section (Timeline) */}
       <HowItWorks />
+      
+      {/* 10K Standard: Testimonials Section (Social Proof) */}
+      <Testimonials />
       
       {/* Existing Sections */}
       <PlacesDirectory />

@@ -645,6 +645,137 @@ opacity: String(0.3 + stepProgress * 0.7);  // Start at 0.3 (not 0.4)
 transform: `scale(${0.9 + stepProgress * 0.1})`;  // Smaller scale (0.9–1.0)
 ```
 
+---
+
+## ‏Testimonials: Social Proof Section‏
+
+### ‏Component Overview‏
+
+‏The "Testimonials" section showcases community stories with star ratings, quotes, avatars, and author info.‏
+
+#### ‏Desktop Layout (2-Column Grid)‏
+
+```
+Testimonial 1              Testimonial 2
+[Avatar] Name, Role       [Avatar] Name, Role
+"Quote text..."           "Quote text..."
+★★★★★                     ★★★★★
+
+Testimonial 3              Testimonial 4
+[Avatar] Name, Role       [Avatar] Name, Role
+"Quote text..."           "Quote text..."
+★★★★★                     ★★★★★
+```
+
+#### ‏Mobile Layout (1-Column Stack)‏
+
+```
+[Testimonial 1]
+[Testimonial 2]
+[Testimonial 3]
+[Testimonial 4]
+```
+
+#### ‏Card Features‏
+
+✅ **Staggered Entry Animation**
+- Intersection observer triggers fade-in + slide-up
+- Stagger delay based on card order
+- Smooth 0.6s ease-out timing
+
+✅ **Hover State**
+- Slight scale-up (hover:scale-105)
+- Shadow elevation
+- Border color brightens
+
+✅ **Star Rating**
+- 5-star display (all testimonials are 5-star)
+- Filled gold stars (fill-secondary)
+- Uses Lucide Star icon
+
+✅ **Avatar System**
+- 12px diameter circle
+- Gradient background (primary → secondary)
+- Initials of author name (2 characters)
+- White text, bold font
+
+✅ **Author Attribution**
+- Name: Bold, primary color
+- Role: Small, muted color (truncated if needed)
+- Separated by border-top
+
+#### ‏Responsive Behavior‏
+
+**Desktop (1024px+):**
+- 2 columns per row
+- 24px gap between cards
+- Full-width cards
+
+**Tablet (768px-1023px):**
+- 2 columns per row
+- 24px gap
+
+**Mobile (<768px):**
+- 1 column (full-width)
+- 24px gap
+- Touch-friendly padding (24px sides)
+
+#### ‏Performance‏
+
+✅ Intersection observer for entry animations (efficient)  
+✅ No continuous scroll listeners (triggered on enter only)  
+✅ GPU-accelerated transforms (opacity + transform)  
+✅ Respects `prefers-reduced-motion` (skips observer)  
+
+#### ‏Accessibility‏
+
+✅ Semantic HTML (`<section>`, `<p>`)  
+✅ Star icons marked with `aria-hidden="true"`  
+✅ Quote decoration marked as `aria-hidden`  
+✅ WCAG 2.1 AA color contrast  
+✅ Keyboard accessible (CTA link focusable)  
+
+#### ‏Customization Guide‏
+
+**To add more testimonials:**
+```typescript
+// Add to testimonials array
+{
+  quote: "New testimonial quote...",
+  author: "Name",
+  role: "Role, Location",
+  avatar: "NL", // 2-char initials
+  rating: 5,
+  color: "from-primary/10 to-primary/5",
+}
+```
+
+**To change avatar colors:**
+```typescript
+// Modify gradient background
+className={`bg-gradient-to-br from-secondary to-accent`}  // Different gradient
+```
+
+**To adjust card hover effect:**
+```typescript
+// Modify scale amount
+hover:scale-110  // More dramatic (default is 105)
+hover:scale-100  // Subtle (default is 105)
+```
+
+#### ‏Design Tokens‏
+
+| Element | Value | Usage |
+|---------|-------|-------|
+| ‏Card padding‏ | 24px / 32px | Desktop/mobile |
+| ‏Gap between cards‏ | 24px / 32px | Desktop/mobile |
+| ‏Border radius‏ | 16px | Rounded corners |
+| ‏Avatar size‏ | 48px | Circle diameter |
+| ‏Avatar initials‏ | 12px | Font size |
+| ‏Star size‏ | 16px | Icon size |
+| ‏Hover scale‏ | 1.05 | Growth multiplier |
+| ‏Animation duration‏ | 0.6s | Fade-in + slide |
+
 ✅ **Skip Links**
 ```html
 <a href="#main" class="skip-link">דלג לתוכן</a>
