@@ -4,13 +4,14 @@ import HeroSearch from "./HeroSearch";
 import { applyPlacesFilter } from "../placesFilter";
 
 /**
- * "Scroll World" hero: a drone fly-through over the Judean hills whose
- * frames are scrubbed by the scroll position (canvas image sequence).
+ * "Scroll World" hero: a drone fly-through from the olive groves of the Judean
+ * hills westward to the sea at Ashdod, scrubbed by the scroll position
+ * (canvas image sequence; two Flow clips joined on a matching frame).
  *  - Landscape screens use 1280x720 frames, portrait phones a sharp 9:16 crop.
  *  - Frames load progressively (sparse pass first), the poster paints instantly.
  *  - prefers-reduced-motion: no pinning, no scrubbing, a still full-screen hero.
  */
-const FRAME_COUNT = 88;
+const FRAME_COUNT = 143;
 const POSTER = "/images/generated/hero-olive-grove-poster.webp";
 const framePath = (set: "lg" | "sm", i: number) =>
   `/frames/hero/${set}/f_${String(i + 1).padStart(3, "0")}.webp`;
@@ -106,9 +107,11 @@ export default function ScrollWorldHero() {
       target = Math.round(p * (FRAME_COUNT - 1));
       draw();
 
-      fade(chapter1.current, 1 - clamp((p - 0.14) / 0.12), -40);
-      fade(chapter2.current, windowed(p, 0.3, 0.4, 0.56, 0.66));
-      fade(chapter3.current, windowed(p, 0.74, 0.84, 1.5, 2));
+      // Timing follows the footage: grove + family (0–0.2), open hills (0.3–0.68),
+      // the sea comes into view from ~0.8.
+      fade(chapter1.current, 1 - clamp((p - 0.09) / 0.09), -40);
+      fade(chapter2.current, windowed(p, 0.3, 0.38, 0.6, 0.68));
+      fade(chapter3.current, windowed(p, 0.82, 0.9, 1.5, 2));
       if (railRef.current) railRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
       if (cueRef.current) cueRef.current.style.opacity = (1 - clamp(p / 0.06)).toFixed(3);
     };
@@ -169,7 +172,7 @@ export default function ScrollWorldHero() {
       ref={sectionRef}
       id="hero-flight"
       aria-label="טילי — מדריך הפנאי הכשר"
-      className={reduced ? "relative h-[100svh] min-h-[640px]" : "relative h-[260svh] md:h-[330svh]"}
+      className={reduced ? "relative h-[100svh] min-h-[640px]" : "relative h-[380svh] md:h-[480svh]"}
     >
       <div className="sticky top-0 h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#1b2a1d]">
         {/* Poster paints immediately; the canvas covers it once frames arrive */}
