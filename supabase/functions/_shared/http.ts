@@ -6,9 +6,16 @@ export const allowedOrigins = (Deno.env.get("TILI_ALLOWED_ORIGINS") ??
   "https://tiliapp.vercel.app,http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173")
   .split(",").map((o) => o.trim()).filter(Boolean);
 
+// Vercel preview deployments of this project, e.g. https://tiliapp-2yavh6t4y-tili-app.vercel.app
+const PREVIEW_ORIGIN = /^https:\/\/tiliapp-[a-z0-9]+-tili-app\.vercel\.app$/;
+
+export function isAllowedOrigin(origin: string): boolean {
+  return allowedOrigins.includes(origin) || PREVIEW_ORIGIN.test(origin);
+}
+
 export function corsHeaders(origin: string | null): Headers {
   const h = new Headers({ Vary: "Origin" });
-  if (origin && allowedOrigins.includes(origin)) {
+  if (origin && isAllowedOrigin(origin)) {
     h.set("Access-Control-Allow-Origin", origin);
     h.set("Access-Control-Allow-Headers", "authorization, x-client-info, apikey, content-type");
     h.set("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -25,7 +32,7 @@ export function json(body: unknown, status: number, origin: string | null): Resp
 /** Handles OPTIONS + origin check. Returns a Response to send back early, or null to continue. */
 export function preflight(req: Request): Response | null {
   const origin = req.headers.get("Origin");
-  if (origin && !allowedOrigins.includes(origin)) return new Response("Origin not allowed", { status: 403 });
+  if (origin && !isAllowedOrigin(origin)) return new Response("Origin not allowed", { status: 403 });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
   if (req.method !== "POST") return json({ error: "שיטת הבקשה אינה נתמכת." }, 405, origin);
   return null;

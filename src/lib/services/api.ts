@@ -40,7 +40,11 @@ export async function callFunction<T>(name: string, body: unknown): Promise<{ ok
     if (!res.ok) return { ok: false, error: data?.error ?? "משהו השתבש. נסו שוב.", code: data?.code, status: res.status };
     return { ok: true, data: data as T };
   } catch {
-    return { ok: false, error: "אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.", status: 0 };
+    // A missing/blocked server function also lands here, so only blame the connection when offline.
+    const error = navigator.onLine
+      ? "השירות לא זמין כרגע. נסו שוב בעוד כמה דקות, הפרטים שמילאתם נשמרו בטופס."
+      : "אין חיבור לאינטרנט. בדקו את החיבור ונסו שוב.";
+    return { ok: false, error, status: 0 };
   }
 }
 
@@ -86,7 +90,7 @@ export async function streamTuli(
   try {
     res = await fetch(`${functionsUrl()}/tuli-ai`, { method: "POST", headers: await authHeaders(), body: JSON.stringify({ messages }), signal });
   } catch {
-    return { ok: false, error: "אין חיבור לשרת. נסו שוב." };
+    return { ok: false, error: navigator.onLine ? "טולי לא זמינה כרגע. נסו שוב בעוד כמה דקות." : "אין חיבור לאינטרנט. בדקו את החיבור ונסו שוב." };
   }
   if (!res.ok || !res.body) {
     const data = await res.json().catch(() => ({}));
