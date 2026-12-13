@@ -288,6 +288,22 @@ html.a11y-reduce-motion *::after {
 .tili-header[data-over="true"] .hdr-tag {
   display: none;
 }
+/* Account controls stay legible over the video */
+.tili-header[data-over="true"] .hdr-auth {
+  color: #fdfaf4;
+  border-color: rgba(253, 250, 244, 0.45);
+  background-color: rgba(10, 20, 12, 0.25);
+  backdrop-filter: blur(6px);
+}
+.tili-header[data-over="true"] .hdr-upgrade {
+  color: #1a1a1a;
+  background-color: #c8963e;
+  border-color: #c8963e;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.tili-header[data-over="true"] .hdr-upgrade:hover {
+  background-color: #d9a94f;
+}
 
 /* ── Section reveal (see useReveal.ts); hidden only once JS is ready ───────── */
 .reveal-ready .reveal {

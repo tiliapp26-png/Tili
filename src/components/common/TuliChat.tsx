@@ -13,13 +13,13 @@ import { openContact } from "@/components/modals/ContactDialog";
 
 type Msg = { role: "user" | "assistant"; text: string };
 
-/** Tuli's mark: a leaf-shaped speech bubble with a spark, in brand colours. */
+/** Tuli's mark: the Tili pin reshaped as a speech bubble, with an AI spark. */
 export function TuliMark({ className = "size-7" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M16 3.5c7.18 0 12.5 4.86 12.5 11.1 0 6.24-5.32 11.1-12.5 11.1-1.38 0-2.7-.18-3.93-.52L6.2 27.6a.7.7 0 0 1-1.03-.78l1.2-4.63C4.6 20.25 3.5 17.55 3.5 14.6 3.5 8.36 8.82 3.5 16 3.5Z" fill="currentColor" />
-      <path d="M16.6 8.6c.27 2.62 1.66 4.01 4.28 4.28a.32.32 0 0 1 0 .64c-2.62.27-4.01 1.66-4.28 4.28a.32.32 0 0 1-.64 0c-.27-2.62-1.66-4.01-4.28-4.28a.32.32 0 0 1 0-.64c2.62-.27 4.01-1.66 4.28-4.28a.32.32 0 0 1 .64 0Z" fill="#EBC98A" />
-      <circle cx="22.2" cy="18.6" r="1.25" fill="#EBC98A" opacity=".8" />
+    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M22.5 45.45L12.5 51.5L15.55 38.5A19 19 0 1 1 22.5 45.45Z" fill="currentColor" />
+      <path d="M32 17.5C32.95 25 35.95 28.05 43.5 29C35.95 29.95 32.95 33 32 40.5C31.05 33 28.05 29.95 20.5 29C28.05 28.05 31.05 25 32 17.5Z" fill="#C8963E" />
+      <circle cx="43.5" cy="18.5" r="2.2" fill="#C8963E" opacity=".7" />
     </svg>
   );
 }
@@ -103,7 +103,7 @@ export function TuliChat({ open, onOpenChange }: { open: boolean; onOpenChange: 
         className="[&>button]:left-4 [&>button]:right-auto [&>button]:!top-3.5 [&>button]:!rounded-full [&>button]:!bg-white/15 [&>button]:!p-2 [&>button]:!text-[#FDFAF4] [&>button]:!opacity-100 !bottom-3 !left-3 !right-3 !top-auto !max-w-none !translate-x-0 !translate-y-0 flex h-[min(40rem,calc(100dvh-1.5rem))] flex-col gap-0 overflow-hidden rounded-[28px] border-border bg-card p-0 shadow-[0_20px_50px_rgba(45,74,47,0.3)] sm:!bottom-6 sm:!left-6 sm:!right-auto sm:!w-[420px]">
         <DialogHeader className="bg-gradient-to-br from-[#2D4A2F] to-[#1d311f] px-5 py-4 text-right">
           <div className="flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-white/10 text-[#FDFAF4]"><TuliMark className="size-7" /></span>
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-white/10 text-[#FDFAF4]"><TuliMark className="size-10" /></span>
             <div className="min-w-0">
               <DialogTitle className="flex items-center gap-2 text-lg font-bold text-[#FDFAF4]">
                 טולי {isPro && <span className="rounded-full bg-[#C8963E] px-1.5 py-0.5 text-[10px] font-extrabold text-[#1A1A1A]">PRO</span>}

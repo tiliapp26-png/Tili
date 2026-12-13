@@ -242,7 +242,7 @@ function TuliAIWidget() {
         onClick={() => setOpen(true)}
         className="tuli-fab fixed z-40 flex h-14 items-center gap-2 rounded-full bg-[#2D4A2F] p-2 md:pe-5 text-[#FDFAF4] shadow-[0_10px_30px_rgba(45,74,47,0.35)] ring-1 ring-white/15 transition-transform hover:scale-[1.04] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
       >
-        <span className="flex size-10 items-center justify-center rounded-full bg-white/10"><TuliMark className="size-6" /></span>
+        <span className="flex size-10 items-center justify-center rounded-full bg-white/10"><TuliMark className="size-9" /></span>
         <span className="hidden text-sm font-bold md:inline">טולי</span>
       </DraggableButton>
       <TuliChat open={open} onOpenChange={setOpen} />
