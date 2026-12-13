@@ -8,51 +8,8 @@ import { submitBusinessForm as submitFormGeneric, type BusinessSubmission } from
 
 export async function submitBusinessFormSupabase(
   submission: BusinessSubmission,
-  userId?: string
+  _userId?: string
 ): Promise<{ success: boolean; message: string; id?: string }> {
-  // If Supabase is configured, submit directly to database
-  if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase
-        .from("business_submissions")
-        .insert([
-          {
-            business_name: submission.businessName,
-            owner_name: submission.contactName,
-            phone: submission.phone,
-            email: submission.email,
-            city: submission.city,
-            category: submission.businessType,
-            kashrut: submission.kashrut ?? (submission.businessType === "restaurant" ? "kosher" : null),
-            coupon_offer: submission.dealOffer,
-            tier: submission.tier ?? "standard",
-            status: "new",
-            submitted_by: userId || null,
-          },
-        ])
-        .select()
-        .single();
-
-      if (error) {
-        console.error("Supabase submission error:", error);
-        // Fallback to generic form submission
-        return submitFormGeneric(submission);
-      }
-
-      return {
-        success: true,
-        message:
-          "הבקשה נשלחה בהצלחה! נשלח אליכם אישור תוך יום עסקים. תודה על הצטרפותכם ל-Tili!",
-        id: data.id,
-      };
-    } catch (err: any) {
-      console.error("Failed to submit business form to Supabase:", err);
-      // Fallback to generic submission
-      return submitFormGeneric(submission);
-    }
-  }
-
-  // Fallback to generic form submission (Formspree, Webhook, etc.)
   return submitFormGeneric(submission);
 }
 

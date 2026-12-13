@@ -1,14 +1,6 @@
-import { type FormEvent, type PointerEvent, useEffect, useRef, useState } from "react";
-import {
-  Accessibility,
-  Eye,
-  Send,
-} from "lucide-react";
-import {
-  FunctionsFetchError,
-  FunctionsHttpError,
-  FunctionsRelayError,
-} from "@supabase/supabase-js";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { Eye } from "lucide-react";
+import { TuliChat, TuliMark } from "./TuliChat";
 import {
   Dialog,
   DialogContent,
@@ -17,8 +9,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/lib/auth/authContext";
-import { supabase } from "@/lib/supabase/client";
 
 interface Position {
   x: number;
@@ -177,9 +167,9 @@ function AccessibilityWidget() {
         label="אפשרויות נגישות"
         bottomOffset={window.matchMedia("(max-width: 767px)").matches ? 176 : 100}
         onClick={() => setOpen(true)}
-        className="fixed z-40 flex size-14 items-center justify-center rounded-full border border-white/70 bg-card text-primary shadow-xl transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+        className="fixed z-40 flex size-12 items-center justify-center rounded-full bg-[#1f5fa8] text-white shadow-[0_8px_24px_rgba(31,95,168,0.35)] ring-2 ring-white transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
       >
-        <Accessibility className="size-7" aria-hidden="true" />
+        <AccessMark className="size-7" />
       </DraggableButton>
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -230,182 +220,62 @@ function AccessibilityWidget() {
   );
 }
 
-type ChatMessage = { role: "user" | "model"; text: string };
-
-async function getTuliErrorMessage(error: unknown): Promise<string> {
-  if (error instanceof FunctionsFetchError) {
-    return "לא הצלחנו להגיע לשרת של טולי AI. בדקו את החיבור ונסו שוב.";
-  }
-  if (error instanceof FunctionsRelayError) {
-    return "שרת Supabase לא הצליח להפעיל את טולי כרגע. נסו שוב בעוד רגע.";
-  }
-  if (error instanceof FunctionsHttpError) {
-    const response = error.context;
-    if (response instanceof Response) {
-      if (response.status === 404) {
-        return "פונקציית טולי AI אינה פרוסה בפרויקט Supabase של האתר.";
-      }
-      try {
-        const body: unknown = await response.clone().json();
-        if (
-          typeof body === "object" &&
-          body !== null &&
-          "error" in body &&
-          typeof body.error === "string"
-        ) {
-          return body.error;
-        }
-      } catch {
-        return "שירות טולי AI החזיר שגיאה. נסו שוב בעוד רגע.";
-      }
-    }
-    return "שירות טולי AI החזיר שגיאה. נסו שוב בעוד רגע.";
-  }
-  return error instanceof Error ? error.message : "לא הצלחנו להתחבר עכשיו. נסו שוב.";
-}
-
-function Mascot() {
+/** Accessibility mark: the international access figure in a rounded badge style. */
+function AccessMark({ className = "size-7" }: { className?: string }) {
   return (
-    <svg className="tuli-mascot size-9" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M24 7v5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="24" cy="5" r="3" fill="#e7b961" />
-      <rect x="7" y="12" width="34" height="28" rx="12" fill="#fffaf0" stroke="#315538" strokeWidth="2.5" />
-      <path d="M7 23H3m42 0h-4" stroke="#315538" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="18" cy="25" r="2.7" fill="#315538" />
-      <circle cx="30" cy="25" r="2.7" fill="#315538" />
-      <path d="M19 32c3 3 7 3 10 0" stroke="#c77d62" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="13" cy="30" r="2" fill="#e9a593" opacity=".8" />
-      <circle cx="35" cy="30" r="2" fill="#e9a593" opacity=".8" />
-      <path d="M17 40v3m14-3v3" stroke="#315538" strokeWidth="2.5" strokeLinecap="round" />
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="13.5" stroke="currentColor" strokeWidth="2" />
+      <circle cx="16" cy="9.2" r="2.1" fill="currentColor" />
+      <path d="M9.5 12.6c2.2.6 4.4.9 6.5.9s4.3-.3 6.5-.9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M16 13.6v4.2m0 0-3 6m3-6 3 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function TuliAIWidget() {
-  const { user, signInWithGoogle } = useAuth();
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: "model", text: "היי! אני טולי, העוזרת של Tili 🌿 איך אפשר לעזור לכם למצוא בילוי מתאים?" },
-  ]);
-  const [input, setInput] = useState("");
-  const [isSending, setIsSending] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const endOfMessages = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    endOfMessages.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, open]);
-
-  const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const text = input.trim();
-    if (!text || isSending) return;
-    if (!user) {
-      setErrorMessage("כדי לשוחח עם טולי, התחברו לחשבון Google שלכם.");
-      return;
-    }
-    if (!supabase) {
-      setErrorMessage("שירות טולי AI יפעל לאחר הגדרת Supabase ופריסת פונקציית Gemini.");
-      return;
-    }
-
-    const nextMessages: ChatMessage[] = [...messages, { role: "user", text }];
-    setMessages(nextMessages);
-    setInput("");
-    setErrorMessage("");
-    setIsSending(true);
-
-    try {
-      const { data, error } = await supabase.functions.invoke<{ text: string }>("tuli-ai", {
-        body: { messages: nextMessages.slice(1).slice(-12).map(({ role, text: message }) => ({ role, text: message })) },
-      });
-      if (error) throw error;
-      if (!data?.text) throw new Error("לא התקבלה תשובה מטולי AI.");
-      setMessages((current) => [...current, { role: "model", text: data.text }]);
-    } catch (error) {
-      console.error("Tuli AI request failed:", error);
-      setErrorMessage(await getTuliErrorMessage(error));
-    } finally {
-      setIsSending(false);
-    }
-  };
-
   return (
     <>
       <DraggableButton
-        label="טולי AI"
+        label="טולי, העוזרת החכמה"
         bottomOffset={window.matchMedia("(max-width: 767px)").matches ? 98 : 24}
         onClick={() => setOpen(true)}
-        className="fixed z-40 flex size-16 flex-col items-center justify-center gap-0 rounded-full border-2 border-white bg-gradient-to-br from-[#dce9d3] to-[#f7e6bf] text-primary shadow-xl transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+        className="tuli-fab fixed z-40 flex h-14 items-center gap-2 rounded-full bg-[#2D4A2F] p-2 md:pe-5 text-[#FDFAF4] shadow-[0_10px_30px_rgba(45,74,47,0.35)] ring-1 ring-white/15 transition-transform hover:scale-[1.04] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
       >
-        <Mascot />
-        <span className="text-[10px] font-extrabold leading-none">טולי AI</span>
+        <span className="flex size-10 items-center justify-center rounded-full bg-white/10"><TuliMark className="size-6" /></span>
+        <span className="hidden text-sm font-bold md:inline">טולי</span>
       </DraggableButton>
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent dir="rtl" className="[&>button]:left-4 [&>button]:right-auto !bottom-3 !left-3 !right-3 !top-auto !max-w-none !translate-x-0 !translate-y-0 flex h-[min(34rem,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-3xl border-border bg-card p-0 shadow-2xl sm:!bottom-6 sm:!left-auto sm:!right-6 sm:!w-[400px]">
-          <DialogHeader className="border-b border-border bg-primary px-4 py-3 text-right text-primary-foreground">
-            <div className="flex items-center gap-3">
-              <span className="flex size-11 items-center justify-center rounded-full bg-white/15">
-                <Mascot />
-              </span>
-              <div>
-                <DialogTitle className="text-lg font-bold text-primary-foreground">טולי AI</DialogTitle>
-                <DialogDescription className="text-xs text-primary-foreground/80">
-                  עוזרת אישית למציאת בילוי באזור שלכם
-                </DialogDescription>
-              </div>
-            </div>
-          </DialogHeader>
-
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite" aria-label="שיחת טולי AI">
-            {messages.map((message, index) => (
-              <div key={`${message.role}-${index}`} className={`flex ${message.role === "user" ? "justify-start" : "justify-end"}`}>
-                <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${message.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"}`}>
-                  {message.text}
-                </p>
-              </div>
-            ))}
-            {isSending && <p className="text-sm text-muted-foreground" role="status">טולי חושבת...</p>}
-            <div ref={endOfMessages} />
-          </div>
-
-          {errorMessage && (
-            <p className="mx-4 rounded-xl border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive" role="alert">
-              {errorMessage}
-              {!user && (
-                <button type="button" className="mr-2 font-bold underline" onClick={() => void signInWithGoogle()}>
-                  התחברות
-                </button>
-              )}
-            </p>
-          )}
-
-          <form onSubmit={sendMessage} className="flex items-center gap-2 border-t border-border p-3">
-            <input
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              maxLength={1000}
-              aria-label="הודעה לטולי AI"
-              placeholder="שאלו על מסעדה, טיול או קופון..."
-              className="h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
-            <Button type="submit" size="icon" disabled={!input.trim() || isSending} aria-label="שליחת הודעה" className="size-11 shrink-0 rounded-full">
-              <Send className="size-4" aria-hidden="true" />
-            </Button>
-          </form>
-          <p className="px-4 pb-3 text-center text-[11px] text-muted-foreground">מופעל באמצעות Gemini, בכפוף למגבלות המסלול החינמי.</p>
-        </DialogContent>
-      </Dialog>
+      <TuliChat open={open} onOpenChange={setOpen} />
     </>
   );
 }
 
+/** On phones, the first screen of the home page belongs to the search box: the floating
+ *  buttons step aside there and come back as soon as the visitor scrolls. */
+function useClearHeroOnMobile() {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setHidden(mq.matches && window.location.pathname === "/" && window.scrollY < 80);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    mq.addEventListener("change", update);
+    window.addEventListener("popstate", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      mq.removeEventListener("change", update);
+      window.removeEventListener("popstate", update);
+    };
+  }, []);
+  return hidden;
+}
+
 export function FloatingTools() {
+  const hidden = useClearHeroOnMobile();
   return (
-    <>
+    <div className={`transition-opacity duration-300 ${hidden ? "pointer-events-none opacity-0" : "opacity-100"}`} aria-hidden={hidden || undefined}>
       <AccessibilityWidget />
       <TuliAIWidget />
-    </>
+    </div>
   );
 }

@@ -11,9 +11,10 @@ import { applyPlacesFilter } from "../placesFilter";
  *  - Frames load progressively (sparse pass first), the poster paints instantly.
  *  - prefers-reduced-motion: no pinning, no scrubbing, a still full-screen hero.
  */
-const FRAME_COUNT = 143;
+const FRAME_COUNT = 191;
 const POSTER = "/images/generated/hero-olive-grove-poster.webp";
-const framePath = (set: "lg" | "sm", i: number) =>
+type FrameSet = "sm" | "lg" | "xl";
+const framePath = (set: FrameSet, i: number) =>
   `/frames/hero/${set}/f_${String(i + 1).padStart(3, "0")}.webp`;
 
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
@@ -64,10 +65,14 @@ export default function ScrollWorldHero() {
     const ctx = canvas?.getContext("2d", { alpha: true });
     if (!section || !canvas || !ctx) return;
 
-    const set: "lg" | "sm" = window.innerWidth < 768 && window.innerHeight > window.innerWidth ? "sm" : "lg";
+    // Portrait phones get a sharp 9:16 crop; big or high-density screens get 1920px frames.
+    const portrait = window.innerWidth < 768 && window.innerHeight > window.innerWidth;
+    const physicalWidth = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+    const set: FrameSet = portrait ? "sm" : physicalWidth > 1500 ? "xl" : "lg";
     const frames: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
-    let target = 0;
-    let drawn = -1; // index of the frame actually on the canvas
+    let target = 0; // where the scroll says we should be (fractional frame index)
+    let pos = 0; // where the playhead actually is — eased toward target for smooth motion
+    let drawnKey = "";
     let raf = 0;
     let disposed = false;
 
@@ -79,17 +84,32 @@ export default function ScrollWorldHero() {
       return -1;
     };
 
-    const draw = (force = false) => {
-      const idx = nearestLoaded(target);
-      if (idx < 0 || (!force && idx === drawn)) return;
-      const img = frames[idx]!;
+    const paint = (img: HTMLImageElement, alpha: number) => {
       const cw = canvas.width;
       const ch = canvas.height;
       const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const w = img.naturalWidth * s;
       const h = img.naturalHeight * s;
+      ctx.globalAlpha = alpha;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-      drawn = idx;
+    };
+
+    /** Draws the playhead position, cross-fading the two neighbouring frames so motion
+     *  between source frames is continuous instead of stepping. */
+    const draw = (force = false) => {
+      const lo = Math.floor(pos);
+      const hi = Math.min(FRAME_COUNT - 1, lo + 1);
+      const t = pos - lo;
+      const a = frames[lo] ? lo : nearestLoaded(lo);
+      if (a < 0) return;
+      const b = frames[hi] && hi !== a ? hi : -1;
+      const mix = b >= 0 ? Math.round(t * 16) / 16 : 0; // 1/16 steps: smooth, and lets us skip redundant paints
+      const key = `${a}|${b}|${mix}|${canvas.width}`;
+      if (!force && key === drawnKey) return;
+      paint(frames[a]!, 1);
+      if (b >= 0 && mix > 0) paint(frames[b]!, mix);
+      ctx.globalAlpha = 1;
+      drawnKey = key;
     };
 
     const fade = (el: HTMLElement | null, o: number, lift = 28) => {
@@ -99,13 +119,21 @@ export default function ScrollWorldHero() {
       el.style.visibility = o < 0.01 ? "hidden" : "visible";
     };
 
-    const update = () => {
-      raf = 0;
+    const readTarget = () => {
       const rect = section.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
-      const p = clamp(travel > 0 ? -rect.top / travel : 0);
-      target = Math.round(p * (FRAME_COUNT - 1));
+      target = clamp(travel > 0 ? -rect.top / travel : 0) * (FRAME_COUNT - 1);
+    };
+
+    const update = () => {
+      raf = 0;
+      readTarget();
+      // Ease the playhead toward the scroll position (critically damped feel). Mouse-wheel
+      // jumps of 100px become a glide instead of a jump of several frames.
+      const gap = target - pos;
+      pos = Math.abs(gap) < 0.02 ? target : pos + gap * 0.16;
       draw();
+      const p = pos / (FRAME_COUNT - 1);
 
       // Timing follows the footage: grove + family (0–0.2), open hills (0.3–0.68),
       // the sea comes into view from ~0.8.
@@ -114,6 +142,7 @@ export default function ScrollWorldHero() {
       fade(chapter3.current, windowed(p, 0.82, 0.9, 1.5, 2));
       if (railRef.current) railRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
       if (cueRef.current) cueRef.current.style.opacity = (1 - clamp(p / 0.06)).toFixed(3);
+      if (pos !== target) schedule(); // keep gliding until we arrive
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -139,16 +168,25 @@ export default function ScrollWorldHero() {
       const img = new Image();
       img.decoding = "async";
       img.onload = () => {
-        if (disposed) return;
-        frames[i] = img;
-        schedule();
-        loadNext();
+        // Decode off the main thread before the frame is ever drawn: drawing an undecoded
+        // image forces a synchronous decode mid-scroll, which is what caused the hitches.
+        img
+          .decode()
+          .catch(() => undefined)
+          .then(() => {
+            if (disposed) return;
+            frames[i] = img;
+            schedule();
+            loadNext();
+          });
       };
       img.onerror = () => loadNext();
       img.src = framePath(set, i);
     };
     for (let k = 0; k < 6; k++) loadNext();
 
+    readTarget();
+    pos = target; // start where the page is (e.g. after a reload mid-hero), no glide
     resize();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", resize);

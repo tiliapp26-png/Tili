@@ -1,14 +1,12 @@
 /**
- * Authentication Context (Google OAuth via Supabase)
- * Provides passwordless authentication with graceful fallback when Supabase is not configured.
- * Persistent session via Supabase + localStorage fallback.
+ * Authentication + entitlements (Supabase: Google OAuth and email magic link).
+ * Also owns the global "sign in" and "upgrade to Pro" dialogs so any component can open them.
+ * Without Supabase configured (local preview) it runs a clearly-labelled demo mode.
  */
 
-"use client";
-
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { supabase, isSupabaseConfigured, type Database } from "@/lib/supabase/client";
-import type { Session, User as SupabaseUser } from "@supabase/supabase-js";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 
 export interface AuthUser {
   id: string;
@@ -16,53 +14,56 @@ export interface AuthUser {
   name?: string;
   avatar?: string;
   membership: "free" | "pro";
+  proPlan?: "monthly" | "annual" | null;
   proExpires?: string;
   createdAt: string;
 }
 
+export type LoginReason = "save" | "coupon" | "tuli" | "pro" | "account" | "general";
+export type UpgradeTrigger = "locked_coupon" | "tuli" | "menu" | "explicit" | "benefits";
+
 interface AuthContextValue {
   user: AuthUser | null;
+  isPro: boolean;
   isLoading: boolean;
   error: string | null;
   signInWithGoogle: () => Promise<void>;
+  signInWithEmail: (email: string) => Promise<{ ok: boolean; message: string }>;
   signOut: () => Promise<void>;
-  upgradeToProDemo: () => void;
   refreshProfile: () => Promise<void>;
+  /** Demo mode only (no Supabase): simulates a Pro upgrade so flows can be previewed locally. */
+  demoGrantPro: () => void;
   isSupabaseConfigured: boolean;
   isDemoMode: boolean;
+  // Global dialogs
+  loginOpen: boolean;
+  loginReason: LoginReason;
+  openLogin: (reason?: LoginReason) => void;
+  closeLogin: () => void;
+  upgradeOpen: boolean;
+  upgradeTrigger: UpgradeTrigger;
+  openUpgrade: (trigger?: UpgradeTrigger) => void;
+  closeUpgrade: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+const DEMO_KEY = "tili_auth_user";
+const RETURN_KEY = "tili_return_to";
 
-// Demo user for local/preview testing without Supabase
-const DEMO_USER: AuthUser = {
-  id: "demo_user_123",
-  email: "demo@tiliapp.local",
-  name: "משתמש דמו",
-  membership: "free",
-  createdAt: new Date().toISOString(),
-};
+type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 
-/**
- * Convert Supabase profile + user to AuthUser
- */
-function supabaseToAuthUser(
-  supabaseUser: SupabaseUser,
-  profile: Database["public"]["Tables"]["profiles"]["Row"] | null
-): AuthUser {
+function toAuthUser(u: SupabaseUser, profile: ProfileRow | null): AuthUser {
+  const expires = profile?.pro_expires_at ?? undefined;
+  const active = !!profile?.is_pro && (!expires || new Date(expires) > new Date());
   return {
-    id: supabaseUser.id,
-    email: supabaseUser.email || "",
-    name:
-      profile?.full_name ||
-      supabaseUser.user_metadata?.full_name ||
-      supabaseUser.email?.split("@")[0],
-    avatar:
-      profile?.avatar_url ||
-      supabaseUser.user_metadata?.avatar_url,
-    membership: profile?.is_pro ? "pro" : "free",
-    proExpires: profile?.pro_expires_at || undefined,
-    createdAt: profile?.created_at || supabaseUser.created_at,
+    id: u.id,
+    email: u.email || "",
+    name: profile?.full_name || u.user_metadata?.full_name || u.email?.split("@")[0],
+    avatar: profile?.avatar_url || u.user_metadata?.avatar_url,
+    membership: active ? "pro" : "free",
+    proPlan: profile?.pro_plan ?? null,
+    proExpires: expires,
+    createdAt: profile?.created_at || u.created_at,
   };
 }
 
@@ -70,181 +71,142 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isDemoMode, setIsDemoMode] = useState(!isSupabaseConfigured);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [loginReason, setLoginReason] = useState<LoginReason>("general");
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [upgradeTrigger, setUpgradeTrigger] = useState<UpgradeTrigger>("menu");
 
-  // Initialize auth: check if user is logged in (Supabase or demo)
-  useEffect(() => {
-    const initAuth = async () => {
-      try {
-        if (isSupabaseConfigured && supabase) {
-          // Real Supabase auth
-          const {
-            data: { session },
-          } = await supabase.auth.getSession();
-
-          if (session?.user) {
-            await fetchAndSetProfile(session.user.id);
-            setIsDemoMode(false);
-          }
-
-          // Listen for auth changes
-          const {
-            data: { subscription },
-          } = supabase.auth.onAuthStateChange(async (event, session) => {
-            if (session?.user) {
-              await fetchAndSetProfile(session.user.id);
-              setIsDemoMode(false);
-            } else {
-              setUser(null);
-              setIsDemoMode(!isSupabaseConfigured);
-            }
-          });
-
-          return () => subscription?.unsubscribe();
-        } else {
-          // Demo mode: restore from localStorage
-          const storedUser = localStorage.getItem("tili_auth_user");
-          if (storedUser) {
-            setUser(JSON.parse(storedUser));
-          }
-          setIsDemoMode(true);
-        }
-      } catch (err) {
-        console.error("Failed to initialize auth:", err);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    initAuth();
+  const loadProfile = useCallback(async (u: SupabaseUser) => {
+    if (!supabase) return;
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles").select("*").eq("id", u.id).maybeSingle(); // no row yet ≠ error
+    if (profileError) console.error("Failed to load profile:", profileError.message);
+    setUser(toAuthUser(u, profile ?? null));
   }, []);
 
-  /**
-   * Fetch user profile from Supabase
-   */
-  const fetchAndSetProfile = async (userId: string) => {
-    if (!supabase) return;
-
-    try {
-      const {
-        data: { user: supabaseUser },
-      } = await supabase.auth.getUser();
-
-      if (!supabaseUser) {
-        setUser(null);
-        return;
-      }
-
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", userId)
-        .single();
-
-      const authUser = supabaseToAuthUser(supabaseUser, profile);
-      setUser(authUser);
-      // Don't store to localStorage in real Supabase mode (session is persistent)
-    } catch (err: any) {
-      console.error("Failed to fetch profile:", err);
-      setError(err?.message || "Failed to load profile");
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      try {
+        const stored = localStorage.getItem(DEMO_KEY);
+        if (stored) setUser(JSON.parse(stored));
+      } catch { /* ignore */ }
+      setIsLoading(false);
+      return;
     }
+    const client = supabase;
+    // INITIAL_SESSION fires once on subscribe, so no separate getSession() call is needed.
+    const { data: { subscription } } = client.auth.onAuthStateChange((event, session) => {
+      // Never await Supabase calls inside this callback (it can deadlock the auth lock): defer.
+      setTimeout(async () => {
+        if (session?.user) {
+          await loadProfile(session.user);
+          if (event === "SIGNED_IN") {
+            setLoginOpen(false);
+            const back = sessionStorage.getItem(RETURN_KEY);
+            if (back) {
+              sessionStorage.removeItem(RETURN_KEY);
+              if (back !== window.location.pathname + window.location.hash) window.history.replaceState(null, "", back);
+            }
+          }
+        } else {
+          setUser(null);
+        }
+        setIsLoading(false);
+      }, 0);
+    });
+    return () => subscription.unsubscribe();
+  }, [loadProfile]);
+
+  const rememberReturn = () => {
+    try { sessionStorage.setItem(RETURN_KEY, window.location.pathname + window.location.hash); } catch { /* ignore */ }
   };
 
   const signInWithGoogle = async () => {
-    setIsLoading(true);
     setError(null);
-
-    try {
-      if (isSupabaseConfigured && supabase) {
-        // Real OAuth flow
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: "google",
-          options: {
-            redirectTo: `${window.location.origin}`,
-            queryParams: {
-              access_type: "offline",
-              prompt: "consent",
-            },
-          },
-        });
-
-        if (error) {
-          setError(error.message);
-        }
-        // After OAuth, onAuthStateChange listener above will handle user update
-      } else {
-        // Demo mode
-        const demoUser = {
-          ...DEMO_USER,
-          id: `user_${Math.random().toString(36).substr(2, 9)}`,
-        };
-        setUser(demoUser);
-        localStorage.setItem("tili_auth_user", JSON.stringify(demoUser));
-        setIsDemoMode(true);
-      }
-    } catch (err: any) {
-      setError(err?.message || "Failed to sign in");
-    } finally {
-      setIsLoading(false);
+    if (!isSupabaseConfigured || !supabase) {
+      const demo: AuthUser = {
+        id: "demo_user", email: "demo@tiliapp.local", name: "משתמש לדוגמה",
+        membership: "free", createdAt: new Date().toISOString(),
+      };
+      setUser(demo);
+      localStorage.setItem(DEMO_KEY, JSON.stringify(demo));
+      setLoginOpen(false);
+      return;
     }
+    rememberReturn();
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname,
+        queryParams: { prompt: "select_account" }, // pick an account; no forced consent screen every time
+      },
+    });
+    if (oauthError) setError("ההתחברות עם Google נכשלה. נסו שוב בעוד רגע.");
+  };
+
+  const signInWithEmail = async (email: string) => {
+    const clean = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) return { ok: false, message: "כתובת האימייל אינה תקינה." };
+    if (!isSupabaseConfigured || !supabase) return { ok: false, message: "כניסה במייל תפעל לאחר חיבור Supabase." };
+    rememberReturn();
+    const { error: otpError } = await supabase.auth.signInWithOtp({
+      email: clean,
+      options: { emailRedirectTo: window.location.origin + window.location.pathname, shouldCreateUser: true },
+    });
+    if (otpError) {
+      const tooMany = /rate|seconds|limit/i.test(otpError.message);
+      return { ok: false, message: tooMany ? "נשלחו כמה קישורים ברצף. נסו שוב בעוד דקה." : "לא הצלחנו לשלוח קישור. נסו שוב." };
+    }
+    return { ok: true, message: `שלחנו קישור כניסה אל ${clean}. פתחו אותו מהמכשיר הזה.` };
   };
 
   const signOut = async () => {
-    try {
-      if (isSupabaseConfigured && supabase) {
-        await supabase.auth.signOut();
-      } else {
-        localStorage.removeItem("tili_auth_user");
-      }
-      setUser(null);
-      setIsDemoMode(!isSupabaseConfigured);
-    } catch (err: any) {
-      setError(err?.message || "Failed to sign out");
-    }
+    if (isSupabaseConfigured && supabase) await supabase.auth.signOut();
+    localStorage.removeItem(DEMO_KEY);
+    setUser(null);
   };
 
   const refreshProfile = async () => {
-    if (!user) return;
-    try {
-      if (isSupabaseConfigured && supabase) {
-        await fetchAndSetProfile(user.id);
-      }
-    } catch (err: any) {
-      console.error("Failed to refresh profile:", err);
-    }
+    if (!supabase) return;
+    const { data } = await supabase.auth.getUser();
+    if (data.user) await loadProfile(data.user);
   };
 
-  const upgradeToProDemo = () => {
-    if (user) {
-      const proUser = { ...user, membership: "pro" as const };
-      setUser(proUser);
-      localStorage.setItem("tili_auth_user", JSON.stringify(proUser));
-    }
+  const demoGrantPro = () => {
+    if (isSupabaseConfigured || !user) return; // never in production
+    const pro = { ...user, membership: "pro" as const, proPlan: "monthly" as const };
+    setUser(pro);
+    localStorage.setItem(DEMO_KEY, JSON.stringify(pro));
   };
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isLoading,
-        error,
-        signInWithGoogle,
-        signOut,
-        upgradeToProDemo,
-        refreshProfile,
-        isSupabaseConfigured,
-        isDemoMode,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
+  const value = useMemo<AuthContextValue>(() => ({
+    user,
+    isPro: user?.membership === "pro",
+    isLoading,
+    error,
+    signInWithGoogle,
+    signInWithEmail,
+    signOut,
+    refreshProfile,
+    demoGrantPro,
+    isSupabaseConfigured,
+    isDemoMode: !isSupabaseConfigured,
+    loginOpen,
+    loginReason,
+    openLogin: (reason = "general") => { setLoginReason(reason); setLoginOpen(true); },
+    closeLogin: () => setLoginOpen(false),
+    upgradeOpen,
+    upgradeTrigger,
+    openUpgrade: (trigger = "menu") => { setUpgradeTrigger(trigger); setUpgradeOpen(true); },
+    closeUpgrade: () => setUpgradeOpen(false),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [user, isLoading, error, loginOpen, loginReason, upgradeOpen, upgradeTrigger]);
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
-  }
+  if (!context) throw new Error("useAuth must be used within AuthProvider");
   return context;
 }

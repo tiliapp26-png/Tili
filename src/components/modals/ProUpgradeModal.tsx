@@ -1,264 +1,144 @@
 /**
- * Pro Upgrade Modal
- * Displays membership comparison (Free vs Pro) with payment/checkout integration
- * Supports configurable payment links via environment variables
+ * Global "Upgrade to Tili Pro" dialog (opened via useAuth().openUpgrade()).
+ * Plan choice → payer details (Grow requires full name + Israeli mobile) → Grow secure payment page.
+ * Pro is granted only by the server after Grow confirms the payment.
  */
+import { type FormEvent, useEffect, useId, useState } from "react";
+import { Check, Crown, Loader2, Lock, ShieldCheck, X } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useAuth, type UpgradeTrigger } from "@/lib/auth/authContext";
+import { PLAN_FEATURES, PRO_PRICES } from "@/lib/billing/plans";
+import { startCheckout } from "@/lib/services/api";
 
-"use client";
+const INTRO: Record<UpgradeTrigger, string> = {
+  locked_coupon: "הקופון הזה שמור לחברי Pro. שדרגו ופתחו את כל הקודים וההטבות.",
+  tuli: "עם Pro טולי מתכננת איתכם בילוי מלא, בלי מגבלת שאלות יומית.",
+  benefits: "הטבות השותפים זמינות לחברי Pro.",
+  menu: "כל הקופונים, ההטבות וטולי ללא הגבלה, במנוי אחד.",
+  explicit: "כל הקופונים, ההטבות וטולי ללא הגבלה, במנוי אחד.",
+};
 
-import { useState } from "react";
-import { useAuth } from "@/lib/auth/authContext";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Sparkles,
-  Check,
-  Lock,
-  ArrowRight,
-  Zap,
-} from "lucide-react";
+export function ProUpgradeModal() {
+  const { user, isPro, upgradeOpen, upgradeTrigger, closeUpgrade, openLogin, isDemoMode, demoGrantPro } = useAuth();
+  const [cycle, setCycle] = useState<"monthly" | "annual">("annual");
+  const [step, setStep] = useState<"plans" | "details">("plans");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const nameId = useId();
+  const phoneId = useId();
 
-interface ProUpgradeModalProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  triggeredBy?: "locked_coupon" | "menu" | "explicit";
-}
+  useEffect(() => {
+    if (upgradeOpen) { setStep("plans"); setError(""); setFullName((n) => n || user?.name || ""); }
+  }, [upgradeOpen, user?.name]);
 
-const PRO_BENEFITS = [
-  { text: "גישה לקופונים בלעדיים למנויים Pro", included: { free: false, pro: true } },
-  { text: "חיפוש מתקדם לפי קטגוריה וקשיוריות", included: { free: true, pro: true } },
-  { text: "שמירת מקומות וקופונים אהובים", included: { free: true, pro: true } },
-  { text: "התראות על קופונים חדשים בעיר שלך", included: { free: false, pro: true } },
-  { text: "דיוק סיור מותאם לצרכים שלך", included: { free: false, pro: true } },
-  { text: "ביטול קנייה בכל עת ללא פנייה לתמיכה", included: { free: false, pro: true } },
-];
+  const monthlyOfAnnual = (PRO_PRICES.annual / 12).toFixed(2).replace(/\.00$/, "");
+  const saving = Math.round((1 - PRO_PRICES.annual / (PRO_PRICES.monthly * 12)) * 100);
 
-export function ProUpgradeModal({
-  open,
-  onOpenChange,
-  triggeredBy = "menu",
-}: ProUpgradeModalProps) {
-  const { upgradeToProDemo, isDemoMode } = useAuth();
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  const handleUpgradeClick = async () => {
-    setIsProcessing(true);
-
-    try {
-      // Check for configured payment providers
-      const paymentLink = (import.meta.env.VITE_PAYMENT_LINK_URL as string) ||
-                         (import.meta.env.VITE_STRIPE_CHECKOUT_URL as string) ||
-                         (import.meta.env.VITE_LEMON_SQUEEZY_URL as string) ||
-                         (import.meta.env.VITE_PAYPLUS_LINK as string);
-
-      if (isDemoMode || !paymentLink) {
-        // Demo mode: instant upgrade
-        upgradeToProDemo();
-        onOpenChange(false);
-        return;
-      }
-
-      // Redirect to payment provider
-      window.location.href = paymentLink;
-    } finally {
-      setIsProcessing(false);
-    }
+  const continueToDetails = () => {
+    if (!user) { closeUpgrade(); openLogin("pro"); return; }
+    if (isDemoMode) { demoGrantPro(); closeUpgrade(); return; }
+    setStep("details");
   };
 
-  const monthlyPrice = "₪19";
-  const annualPrice = "₪159";
-  const annualSavings = "שמור 20%";
+  const pay = async (e: FormEvent) => {
+    e.preventDefault();
+    setError("");
+    if (fullName.trim().split(/\s+/).length < 2) return setError("נא להזין שם פרטי ושם משפחה.");
+    const digits = phone.replace(/\D/g, "");
+    if (!/^05\d{8}$/.test(digits)) return setError("נא להזין מספר נייד תקין, למשל 0501234567.");
+    setBusy(true);
+    const res = await startCheckout({ product: cycle === "annual" ? "pro_annual" : "pro_monthly", fullName, phone: digits, email: user?.email });
+    if (res.ok) { window.location.assign(res.data.url); return; }
+    setBusy(false);
+    setError(res.error);
+  };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="sm:max-w-2xl bg-card text-card-foreground border-border"
-        dir="rtl"
-      >
-        <DialogHeader className="text-right">
-          <div className="flex items-center gap-2 mb-2">
-            <Sparkles className="size-6 text-secondary" aria-hidden="true" />
-            <DialogTitle className="text-xl font-bold font-serif">
-              שדרגו ל-Tili Pro
+    <Dialog open={upgradeOpen} onOpenChange={(o) => !o && closeUpgrade()}>
+      <DialogContent dir="rtl" className="[&>button]:left-4 [&>button]:right-auto [&>button]:!top-3.5 [&>button]:!rounded-full [&>button]:!bg-white/15 [&>button]:!p-2 [&>button]:!text-[#FDFAF4] [&>button]:!opacity-100 max-h-[92dvh] max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-[28px] border-border bg-card p-0 sm:max-w-[560px]">
+        <div className="bg-gradient-to-br from-[#2D4A2F] to-[#1d311f] px-6 pb-6 pt-7 text-[#FDFAF4] sm:px-8">
+          <DialogHeader className="text-right">
+            <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#C8963E] px-3 py-1 text-xs font-bold text-[#1A1A1A]">
+              <Crown className="size-3.5" aria-hidden="true" />Tili Pro
+            </span>
+            <DialogTitle className="font-serif text-3xl font-bold text-[#FDFAF4]">
+              {isPro ? "אתם כבר חברי Pro" : "כל ההטבות, בלי הגבלה"}
             </DialogTitle>
-          </div>
-          <DialogDescription className="text-sm text-muted-foreground">
-            {triggeredBy === "locked_coupon"
-              ? "הקופון הזה זמין רק לחברי Pro. עדכנו כדי לגלות קופונים בלעדיים וחיסכון חודשי."
-              : "גלו את המלא של Tili Pro עם קופונים בלעדיים, התראות חכמות ועוד."}
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-6 py-6">
-          {/* Pricing Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Free Plan */}
-            <div className="border border-border rounded-xl p-6 bg-muted/30 relative">
-              <div className="mb-4">
-                <h3 className="font-serif font-bold text-lg text-foreground">
-                  מסלול חינמי
-                </h3>
-                <p className="text-xs text-muted-foreground">לנצח, ללא תשלום</p>
-              </div>
-
-              <div className="space-y-4">
-                <div className="text-sm text-muted-foreground">
-                  <p className="font-medium text-foreground">כולל:</p>
-                  <ul className="mt-2 space-y-1.5">
-                    {PRO_BENEFITS.filter((b) => b.included.free).map((benefit, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs">
-                        <Check className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
-                        <span>{benefit.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Pro Plan */}
-            <div className="border border-secondary rounded-xl p-6 bg-secondary/5 relative ring-1 ring-secondary/20">
-              <Badge className="absolute top-3 right-3 bg-secondary text-secondary-foreground text-xs font-bold">
-                <Zap className="size-3 ml-1" aria-hidden="true" />
-                מומלץ
-              </Badge>
-
-              <div className="mb-4">
-                <h3 className="font-serif font-bold text-lg text-foreground">
-                  Tili Pro
-                </h3>
-
-                {/* Pricing Toggle */}
-                <div className="mt-2 flex items-center gap-2 bg-background rounded-full p-0.5 w-fit border border-border">
-                  <button
-                    type="button"
-                    onClick={() => setBillingCycle("monthly")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                      billingCycle === "monthly"
-                        ? "bg-secondary text-secondary-foreground"
-                        : "text-foreground hover:text-primary"
-                    }`}
-                  >
-                    חודשי
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setBillingCycle("annual")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                      billingCycle === "annual"
-                        ? "bg-secondary text-secondary-foreground"
-                        : "text-foreground hover:text-primary"
-                    }`}
-                  >
-                    שנתי
-                  </button>
-                </div>
-              </div>
-
-              <div className="mb-4">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-bold text-primary">
-                    {billingCycle === "monthly" ? monthlyPrice : annualPrice}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    / {billingCycle === "monthly" ? "חודש" : "שנה"}
-                  </span>
-                </div>
-                {billingCycle === "annual" && (
-                  <Badge variant="outline" className="mt-2 text-xs text-secondary border-secondary/30">
-                    {annualSavings}
-                  </Badge>
-                )}
-              </div>
-
-              <div className="space-y-4">
-                <div className="text-sm text-muted-foreground">
-                  <p className="font-medium text-foreground">כולל את כל החינמי, בתוספת:</p>
-                  <ul className="mt-2 space-y-1.5">
-                    {PRO_BENEFITS.filter((b) => b.included.pro && !b.included.free).map((benefit, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs">
-                        <Check className="size-4 text-secondary mt-0.5 shrink-0" aria-hidden="true" />
-                        <span>{benefit.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* All Benefits Grid */}
-          <div className="bg-muted/30 border border-border rounded-xl p-5">
-            <h4 className="text-sm font-semibold text-foreground mb-3">
-              השוואה מלאה
-            </h4>
-            <div className="space-y-2">
-              {PRO_BENEFITS.map((benefit, i) => (
-                <div key={i} className="flex items-center justify-between gap-4 text-sm py-1.5 px-2 hover:bg-muted/50 rounded-md transition-colors">
-                  <span className="text-muted-foreground">{benefit.text}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium text-foreground">
-                      {benefit.included.free ? (
-                        <Check className="size-4 text-primary" aria-hidden="true" />
-                      ) : (
-                        <Lock className="size-4 text-muted-foreground" aria-hidden="true" />
-                      )}
-                    </span>
-                    <span className="text-xs font-medium text-secondary">
-                      {benefit.included.pro ? (
-                        <Check className="size-4 text-secondary" aria-hidden="true" />
-                      ) : (
-                        <Lock className="size-4 text-muted-foreground" aria-hidden="true" />
-                      )}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Trust & Guarantee */}
-          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm text-foreground">
-            <p className="text-xs text-muted-foreground mb-2">
-              <strong>ביטחון מלא:</strong> ניתן לבטל בכל עת ללא עלויות נוספות. לא נדרש מספר כרטיס אשראי.
-            </p>
-          </div>
+            <DialogDescription className="text-[#FDFAF4]/80">{INTRO[upgradeTrigger]}</DialogDescription>
+          </DialogHeader>
         </div>
 
-        <DialogFooter className="flex-col-reverse sm:flex-row gap-2 sm:gap-3">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => onOpenChange(false)}
-            className="rounded-full"
-          >
-            חזרה
-          </Button>
-          <Button
-            type="button"
-            onClick={handleUpgradeClick}
-            disabled={isProcessing}
-            className="rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90 gap-2"
-          >
-            {isProcessing ? (
-              "טוען..."
+        {step === "plans" ? (
+          <div className="space-y-5 px-6 py-6 sm:px-8">
+            <div role="radiogroup" aria-label="תקופת מנוי" className="grid grid-cols-2 gap-3">
+              {(["annual", "monthly"] as const).map((c) => (
+                <button key={c} type="button" role="radio" aria-checked={cycle === c} onClick={() => setCycle(c)}
+                  className={`relative rounded-2xl border-2 p-4 text-right transition ${cycle === c ? "border-[#C8963E] bg-[#C8963E]/8" : "border-border hover:border-[#C8963E]/50"}`}>
+                  {c === "annual" && <span className="absolute -top-2.5 left-3 rounded-full bg-[#2D4A2F] px-2 py-0.5 text-[11px] font-bold text-white">חוסכים {saving}%</span>}
+                  <span className="block text-sm font-semibold">{c === "annual" ? "שנתי" : "חודשי"}</span>
+                  <span className="mt-1 block font-serif text-3xl font-bold">₪{c === "annual" ? PRO_PRICES.annual : PRO_PRICES.monthly}</span>
+                  <span className="text-xs text-muted-foreground">{c === "annual" ? `₪${monthlyOfAnnual} לחודש, חיוב אחד לשנה` : "לחודש, אפשר לבטל בכל עת"}</span>
+                </button>
+              ))}
+            </div>
+
+            <table className="w-full text-sm">
+              <caption className="sr-only">השוואת מסלולים</caption>
+              <thead>
+                <tr className="text-xs text-muted-foreground">
+                  <th className="pb-2 text-right font-medium">מה כלול</th>
+                  <th className="w-16 pb-2 font-medium">חינם</th>
+                  <th className="w-16 pb-2 font-bold text-[#8A6420]">Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PLAN_FEATURES.map((f) => (
+                  <tr key={f.text} className="border-t border-border/60">
+                    <td className="py-2.5">{f.text}</td>
+                    <td className="text-center">{f.free ? <Check className="mx-auto size-4 text-primary" aria-label="כלול" /> : <X className="mx-auto size-4 text-muted-foreground/50" aria-label="לא כלול" />}</td>
+                    <td className="text-center"><Check className="mx-auto size-4 text-[#8A6420]" aria-label="כלול" /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {isPro ? (
+              <button type="button" onClick={closeUpgrade} className="min-h-12 w-full rounded-full bg-primary font-semibold text-primary-foreground">מעולה, תודה</button>
             ) : (
-              <>
-                <span>שדרגו ל-Pro</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </>
+              <button type="button" onClick={continueToDetails}
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#C8963E] font-bold text-[#1A1A1A] shadow-[0_10px_30px_rgba(200,150,62,0.35)] transition hover:brightness-105">
+                <Crown className="size-5" aria-hidden="true" />
+                {user ? `המשך לתשלום: ₪${cycle === "annual" ? PRO_PRICES.annual : PRO_PRICES.monthly}` : "התחברות והמשך לשדרוג"}
+              </button>
             )}
-          </Button>
-        </DialogFooter>
+            <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+              <ShieldCheck className="size-4 text-primary" aria-hidden="true" />תשלום מאובטח דרך Grow · אשראי או Bit · ביטול בכל עת
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={pay} className="space-y-4 px-6 py-6 sm:px-8" noValidate>
+            <p className="text-sm text-muted-foreground">פרטים לחשבונית ולדף התשלום. את פרטי האשראי ממלאים רק בדף המאובטח של Grow.</p>
+            <div className="space-y-1.5">
+              <label htmlFor={nameId} className="text-sm font-medium">שם מלא</label>
+              <input id={nameId} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)}
+                className="h-12 w-full rounded-xl border border-input bg-background px-4 outline-none focus-visible:ring-2 focus-visible:ring-secondary" />
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor={phoneId} className="text-sm font-medium">טלפון נייד</label>
+              <input id={phoneId} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="050-1234567" value={phone} onChange={(e) => setPhone(e.target.value)}
+                className="h-12 w-full rounded-xl border border-input bg-background px-4 text-right outline-none focus-visible:ring-2 focus-visible:ring-secondary" />
+            </div>
+            {error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
+            <button type="submit" disabled={busy}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#C8963E] font-bold text-[#1A1A1A] disabled:opacity-60">
+              {busy ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Lock className="size-4" aria-hidden="true" />}
+              מעבר לתשלום מאובטח
+            </button>
+            <button type="button" onClick={() => setStep("plans")} className="w-full text-sm text-muted-foreground hover:text-foreground">חזרה למסלולים</button>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   );

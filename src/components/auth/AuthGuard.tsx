@@ -1,45 +1,17 @@
-/**
- * Auth Guard Component
- * Protects routes by checking for active session
- * Shows LoginPage if no session exists
- */
-
-import { ReactNode, useEffect, useState } from "react";
+/** Shows the sign-in page in place of a route that needs an account (e.g. /account). */
+import type { ReactNode } from "react";
 import { useAuth } from "@/lib/auth/authContext";
 import LoginPage from "@/pages/LoginPage";
 
-interface AuthGuardProps {
-  children: ReactNode;
-  fallback?: ReactNode;
-}
-
-export function AuthGuard({ children, fallback }: AuthGuardProps) {
+export function AuthGuard({ children }: { children: ReactNode }) {
   const { user, isLoading } = useAuth();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Show nothing while hydrating
-  if (!mounted || isLoading) {
+  if (isLoading) {
     return (
-      <div className="min-h-screen w-full bg-background flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center size-12 rounded-full bg-primary/10 animate-pulse">
-            <div className="size-8 rounded-full bg-primary/20" />
-          </div>
-          <p className="text-sm text-muted-foreground">טוען...</p>
-        </div>
+      <div className="flex min-h-[100dvh] items-center justify-center bg-background" role="status">
+        <span className="size-10 animate-spin rounded-full border-2 border-primary/20 border-t-primary" aria-hidden="true" />
+        <span className="sr-only">טוען…</span>
       </div>
     );
   }
-
-  // Show login page if no user
-  if (!user) {
-    return fallback || <LoginPage />;
-  }
-
-  // Show protected content
-  return children;
+  return user ? <>{children}</> : <LoginPage />;
 }

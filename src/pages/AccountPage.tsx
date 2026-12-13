@@ -1,15 +1,13 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Bookmark, LogOut, Sparkles, UserRound } from "lucide-react";
 import { useAuth } from "@/lib/auth/authContext";
 import { Button } from "@/components/ui/button";
 import { TiliLogo } from "@/components/common/TiliLogo";
-import { ProUpgradeModal } from "@/components/modals/ProUpgradeModal";
+import { ProBadge } from "@/components/auth/AuthMenuButton";
 
 export default function AccountPage() {
-  const { user, signOut } = useAuth();
+  const { user, isPro, signOut, openUpgrade } = useAuth();
   const navigate = useNavigate();
-  const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   return (
     <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6" dir="rtl">
@@ -38,7 +36,13 @@ export default function AccountPage() {
 
           <div className="mb-6 rounded-2xl bg-muted/50 p-4">
             <p className="text-sm text-muted-foreground">המסלול שלך</p>
-            <p className="mt-1 font-semibold">{user?.membership === "pro" ? "Tili Pro" : "Tili חינם"}</p>
+            <p className="mt-1 flex items-center gap-2 font-semibold">{isPro ? <>Tili Pro <ProBadge /></> : "Tili חינם"}</p>
+            {isPro && user?.proExpires && (
+              <p className="mt-1 text-sm text-muted-foreground">
+                {user.proPlan === "annual" ? "מנוי שנתי" : "מנוי חודשי"} · בתוקף עד {new Date(user.proExpires).toLocaleDateString("he-IL")}
+              </p>
+            )}
+            {isPro && <p className="mt-2 text-xs text-muted-foreground">לביטול או שינוי המנוי: טופס "צור קשר" בנושא "תמיכה".</p>}
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -46,8 +50,8 @@ export default function AccountPage() {
               <span className="flex items-center gap-2"><Bookmark className="size-4 text-primary" />שמורים</span>
               <ArrowLeft className="size-4" />
             </Button>
-            {user?.membership !== "pro" && (
-              <Button className="min-h-12 justify-between rounded-xl" onClick={() => setUpgradeOpen(true)}>
+            {!isPro && (
+              <Button className="min-h-12 justify-between rounded-xl" onClick={() => openUpgrade("menu")}>
                 <span className="flex items-center gap-2"><Sparkles className="size-4" />שדרוג ל־Pro</span>
                 <ArrowLeft className="size-4" />
               </Button>
@@ -58,7 +62,6 @@ export default function AccountPage() {
           </div>
         </section>
       </div>
-      <ProUpgradeModal open={upgradeOpen} onOpenChange={setUpgradeOpen} triggeredBy="menu" />
     </main>
   );
 }

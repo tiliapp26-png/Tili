@@ -1,14 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { Mail, MapPin, Phone, ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Mail, MapPin, ShieldCheck, AlertCircle } from "lucide-react";
 import { Link } from "@/components/common/Link";
-import { Button } from "@/components/ui/button";
 import { TiliLogo } from "@/components/common/TiliLogo";
+import { ContactForm, openContact } from "@/components/modals/ContactDialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Textarea } from "@/components/ui/textarea";
 import { MenuProvider, useMenu } from "@/integrations/wordpress/WordPressMenuProvider";
 
 interface MenuItem {
@@ -81,14 +78,6 @@ function FooterNavigation() {
 }
 
 export default function Footer() {
-  const [formDef, setFormDef] = useState<any>(null);
-  const [formState, setFormState] = useState<"idle" | "loading" | "submitting" | "success" | "error">("loading");
-  const [feedbackType, setFeedbackType] = useState<string>("feedback");
-  const [message, setMessage] = useState<string>("");
-  const [statusMessage, setStatusMessage] = useState<string>("");
-  const [hpValue, setHpValue] = useState<string>("");
-  const [fetchTimestamp, setFetchTimestamp] = useState<number>(0);
-
   const containerRef = useRef<HTMLDivElement>(null);
   const [isRevealed, setIsRevealed] = useState(false);
 
@@ -109,40 +98,6 @@ export default function Footer() {
 
     return () => observer.disconnect();
   }, []);
-
-  const loadFormDefinition = async () => {
-    try {
-      setFormState("loading");
-      // Form functionality disabled without WordPress integration
-      setFormState("idle");
-      return;
-    } catch {
-      setFormState("idle");
-    }
-  };
-
-  useEffect(() => {
-    setFormState("idle");
-  }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
-
-    setFormState("submitting");
-    setStatusMessage("");
-
-    // Simulate form submission (no backend integration)
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    setFormState("success");
-    setStatusMessage("תודה על המשוב! הודעתכם התקבלה ותסייע לנו להשתפר.");
-    setMessage("");
-  };
-
-  const typeOptions = [
-    { value: "feedback", label: "משוב על האתר" },
-    { value: "bug_report", label: "דיווח על תקלה" },
-  ];
 
   return (
     <footer
@@ -186,27 +141,23 @@ export default function Footer() {
                   פרטי התקשרות
                 </h3>
                 <ul className="space-y-2.5 text-sm text-foreground/85" role="list">
-                  <li className="flex items-center gap-2.5">
-                    <Phone className="size-4 text-primary shrink-0" aria-hidden="true" />
-                    <a
-                      href="tel:02-555-0100"
-                      className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                    >
-                      טלפון: 02-555-0100
-                    </a>
+                  <li>
+                    <button type="button" onClick={() => openContact("contact")}
+                      className="inline-flex items-center gap-2.5 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                      <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />צור קשר
+                    </button>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Mail className="size-4 text-primary shrink-0" aria-hidden="true" />
-                    <a
-                      href="mailto:shalom@tili.co.il"
-                      className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                    >
-                      דוא"ל: shalom@tili.co.il
-                    </a>
+                  <li>
+                    <button type="button" onClick={() => openContact("place_suggestion")}
+                      className="inline-flex items-center gap-2.5 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                      <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />הצעת מקום חדש
+                    </button>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <MapPin className="size-4 text-primary shrink-0" aria-hidden="true" />
-                    <span>כתובת: רחוב נחל שורק 12, בית שמש</span>
+                  <li>
+                    <button type="button" onClick={() => openContact("bug_report")}
+                      className="inline-flex items-center gap-2.5 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                      <AlertCircle className="size-4 shrink-0 text-primary" aria-hidden="true" />דיווח על תקלה
+                    </button>
                   </li>
                 </ul>
               </div>
@@ -232,80 +183,7 @@ export default function Footer() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {formState === "success" ? (
-                  <div className="flex flex-col items-center justify-center gap-3 py-6 text-center" role="status">
-                    <CheckCircle2 className="size-10 text-primary" aria-hidden="true" />
-                    <p className="text-sm font-medium text-foreground">
-                      {statusMessage || "תודה על המשוב! הודעתכם התקבלה ותסייע לנו להשתפר."}
-                    </p>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="mt-2 text-xs"
-                      onClick={() => {
-                        setFormState("idle");
-                        setStatusMessage("");
-                      }}
-                    >
-                      שליחת משוב נוסף
-                    </Button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="space-y-2">
-                      <Label className="text-xs text-muted-foreground font-medium">
-                        סוג הפנייה <span aria-hidden="true">*</span>
-                      </Label>
-                      <RadioGroup
-                        value={feedbackType}
-                        onValueChange={setFeedbackType}
-                        className="flex flex-row gap-4 pt-0.5"
-                      >
-                        {typeOptions.map((opt) => (
-                          <div key={opt.value} className="flex items-center gap-2">
-                            <RadioGroupItem value={opt.value} id={`fb-type-${opt.value}`} />
-                            <Label
-                              htmlFor={`fb-type-${opt.value}`}
-                              className="text-xs cursor-pointer text-foreground/90 font-normal"
-                            >
-                              {opt.label}
-                            </Label>
-                          </div>
-                        ))}
-                      </RadioGroup>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label htmlFor="fb-message" className="text-xs text-muted-foreground font-medium">
-                        תוכן הפנייה <span aria-hidden="true">*</span>
-                      </Label>
-                      <Textarea
-                        id="fb-message"
-                        required
-                        rows={3}
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder="נשמח לשמוע את דעתכם או על מקום חדש שכדאי לנו להוסיף..."
-                        className="text-xs leading-relaxed resize-none focus-visible:ring-1 focus-visible:ring-primary"
-                      />
-                    </div>
-
-                    {formState === "error" && (
-                      <div className="flex items-center gap-2 text-xs text-destructive" role="alert">
-                        <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
-                        <span>{statusMessage}</span>
-                      </div>
-                    )}
-
-                    <Button
-                      type="submit"
-                      disabled={formState === "submitting" || !message.trim()}
-                      className="w-full text-xs font-semibold rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-150"
-                    >
-                      {formState === "submitting" ? "שולח משוב..." : "שליחת משוב"}
-                    </Button>
-                  </form>
-                )}
+                <ContactForm initialTopic="feedback" compact />
               </CardContent>
             </Card>
           </div>
@@ -313,7 +191,12 @@ export default function Footer() {
 
         {/* Bottom bar: Copyright & Modesty Declaration */}
         <div className="mt-14 border-t border-border/40 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Tili. כל הזכויות שמורות. כל המקומות שומרי שבת וכשרים.</p>
+          <p>© {new Date().getFullYear()} Tili. כל הזכויות שמורות.</p>
+          <nav aria-label="מסמכים משפטיים" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link to="/terms" className="hover:text-primary">תנאי שימוש</Link>
+            <Link to="/privacy" className="hover:text-primary">מדיניות פרטיות</Link>
+            <Link to="/accessibility" className="hover:text-primary">הצהרת נגישות</Link>
+          </nav>
           <p className="text-center sm:text-left">
             מדריך פנאי, קולינריה ונופש כשר למהדרין בבית שמש, אשדוד ורחובות.
           </p>

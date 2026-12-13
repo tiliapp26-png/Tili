@@ -12,6 +12,8 @@ import {
   Tag,
   Ticket,
   Bookmark,
+  Lock,
+  Loader2,
 } from "lucide-react";
 import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import { A11y, Navigation } from "swiper/modules";
@@ -33,6 +35,9 @@ import {
 import { ImageWithFallback, useImagePreloader, useSmartImagePreload } from "@/components/ui/ImageWithFallback";
 import { COUPONS_IMAGES } from "@/lib/images/imageConfig";
 import { getSavedItems, subscribeToSavedItems, toggleSaved } from "@/lib/storage/savedItems";
+import { useAuth } from "@/lib/auth/authContext";
+import { revealCoupon } from "@/lib/services/api";
+import { ProBadge } from "@/components/auth/AuthMenuButton";
 
 interface CouponItem {
   id: string;
@@ -40,7 +45,6 @@ interface CouponItem {
   city: string;
   deal: string;
   validity: string;
-  code: string;
   image: {
     src: string;
     srcset: string;
@@ -56,7 +60,6 @@ const couponsData: CouponItem[] = [
     city: "בית שמש",
     deal: "1+1 בכניסה",
     validity: "בתוקף עד 31.12",
-    code: "TILI-PLAY-11",
     image: {
       src: COUPONS_IMAGES.coupon_playpark.src,
       srcset: COUPONS_IMAGES.coupon_playpark.src,
@@ -70,7 +73,6 @@ const couponsData: CouponItem[] = [
     city: "בית שמש",
     deal: "20% הנחה למשפחה",
     validity: "תקף בימים א׳-ה׳",
-    code: "TILI-MEAT-22",
     image: {
       src: COUPONS_IMAGES.coupon_restaurant_a.src,
       srcset: COUPONS_IMAGES.coupon_restaurant_a.src,
@@ -84,7 +86,6 @@ const couponsData: CouponItem[] = [
     city: "רחובות",
     deal: "כרטיס ילד שני חינם",
     validity: "בתוקף עד סוף החודש",
-    code: "TILI-FARM-33",
     image: {
       src: COUPONS_IMAGES.coupon_animal_farm.src,
       srcset: COUPONS_IMAGES.coupon_animal_farm.src,
@@ -98,7 +99,6 @@ const couponsData: CouponItem[] = [
     city: "אשדוד",
     deal: '50 ש"ח הנחה לטיפול',
     validity: "בהזמנה מראש בלבד",
-    code: "TILI-SPA-44",
     image: {
       src: COUPONS_IMAGES.coupon_spa_center.src,
       srcset: COUPONS_IMAGES.coupon_spa_center.src,
@@ -112,7 +112,6 @@ const couponsData: CouponItem[] = [
     city: "אשדוד",
     deal: "15% הנחה למשפחות",
     validity: "חל בימים ראשונים עד חמישי",
-    code: "TILI-FISH-55",
     image: {
       src: COUPONS_IMAGES.coupon_restaurant_b.src,
       srcset: COUPONS_IMAGES.coupon_restaurant_b.src,
@@ -126,7 +125,6 @@ const couponsData: CouponItem[] = [
     city: "בית שמש",
     deal: "בקבוק יין שי",
     validity: "בתיאום מראש בלבד",
-    code: "TILI-WINE-66",
     image: {
       src: COUPONS_IMAGES.coupon_winery_tasting.src,
       srcset: COUPONS_IMAGES.coupon_winery_tasting.src,
@@ -140,7 +138,6 @@ const couponsData: CouponItem[] = [
     city: "בבחירתכם",
     deal: "הנחה מיוחדת לחברי VIP",
     validity: "בתוקף כל השנה",
-    code: "TILI-VIP-77",
     image: {
       src: COUPONS_IMAGES.coupon_family_deal.src,
       srcset: COUPONS_IMAGES.coupon_family_deal.src,
@@ -159,7 +156,7 @@ function CarouselControls() {
         variant="outline"
         size="icon"
         className="size-11 rounded-full border-border bg-card text-foreground hover:bg-muted"
-        aria-label="לקופון הבא"
+        aria-label="לקופון הקודם"
         onClick={() => swiper.slidePrev()}
       >
         <ChevronRight className="size-4" />
@@ -168,7 +165,7 @@ function CarouselControls() {
         variant="outline"
         size="icon"
         className="size-11 rounded-full border-border bg-card text-foreground hover:bg-muted"
-        aria-label="לקופון הקודם"
+        aria-label="לקופון הבא"
         onClick={() => swiper.slideNext()}
       >
         <ChevronLeft className="size-4" />
@@ -180,6 +177,9 @@ function CarouselControls() {
 export default function HotCoupons() {
   const [selectedCoupon, setSelectedCoupon] = useState<CouponItem | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [code, setCode] = useState<string | null>(null);
+  const [codeError, setCodeError] = useState("");
+  const { user, isPro, isDemoMode, openLogin, openUpgrade } = useAuth();
   const [savedCouponIds, setSavedCouponIds] = useState<string[]>(() =>
     getSavedItems().filter((saved) => saved.type === "coupon").map((saved) => saved.id)
   );
@@ -205,7 +205,6 @@ export default function HotCoupons() {
     city: "בית שמש",
     deal: "40% הנחה",
     validity: "תוקף ההטבה: עד סוף החודש הנוכחי",
-    code: "TILI-WEEK-40",
     image: {
       src: "/images/topics/coupon-featured-banner.svg",
       srcset: "/images/topics/coupon-featured-banner.svg",
@@ -214,9 +213,19 @@ export default function HotCoupons() {
     },
   };
 
-  const handleOpenDialog = (item: CouponItem) => {
+  // Free → upgrade dialog; signed out → sign-in; Pro → reveal the code from the server.
+  const handleOpenDialog = async (item: CouponItem) => {
+    if (!user) return openLogin("coupon");
+    if (!isPro) return openUpgrade("locked_coupon");
     setSelectedCoupon(item);
     setCopiedCode(false);
+    setCode(null);
+    setCodeError("");
+    if (isDemoMode) { setCode("DEMO-1234"); return; }
+    const res = await revealCoupon(item.id);
+    if (res.code) setCode(res.code);
+    else if (res.error === "pro_required") { setSelectedCoupon(null); openUpgrade("locked_coupon"); }
+    else setCodeError("לא הצלחנו לטעון את הקוד. נסו שוב בעוד רגע.");
   };
 
   const handleCopyCode = async (code: string) => {
@@ -225,8 +234,7 @@ export default function HotCoupons() {
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 2400);
     } catch {
-      // Fallback if clipboard API is restricted
-      setCopiedCode(true);
+      setCopiedCode(false); // clipboard blocked: the code stays visible and selectable
     }
   };
 
@@ -301,11 +309,11 @@ export default function HotCoupons() {
                   <span>תוקף ההטבה: עד סוף החודש הנוכחי</span>
                 </div>
                 <Button
-                  onClick={() => handleOpenDialog(bannerItem)}
+                  onClick={() => void handleOpenDialog(bannerItem)}
                   className="rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-secondary/90 shadow-sm"
                 >
-                  <Ticket className="size-4" />
-                  <span>למימוש ההטבה המרכזית</span>
+                  {isPro ? <Ticket className="size-4" /> : <Lock className="size-4" aria-hidden="true" />}
+                  <span>{isPro ? "למימוש ההטבה המרכזית" : "פתיחת דיל השבוע עם Pro"}</span>
                 </Button>
               </div>
             </div>
@@ -367,6 +375,7 @@ export default function HotCoupons() {
                       height={300}
                       aspectRatio="4/3"
                     />
+                    <div className="absolute left-3 top-3 z-10"><ProBadge /></div>
                     {/* Gold Ribbon discount tag pinned to top right */}
                     <div className="absolute top-3 right-3 z-10">
                       <Badge
@@ -396,12 +405,12 @@ export default function HotCoupons() {
                       </div>
                       <div className="flex gap-2">
                         <Button
-                          onClick={() => handleOpenDialog(item)}
+                          onClick={() => void handleOpenDialog(item)}
                           variant="default"
                           className="min-h-11 flex-1 rounded-full bg-primary font-medium text-primary-foreground hover:bg-primary/90 animation-hover-lift"
                         >
-                          <Ticket className="size-4" />
-                          <span>קבלת קופון</span>
+                          {isPro ? <Ticket className="size-4" /> : <Lock className="size-4" aria-hidden="true" />}
+                          <span>{isPro ? "קבלת קופון" : "פתיחה עם Pro"}</span>
                         </Button>
                         <Button
                           type="button"
@@ -410,7 +419,7 @@ export default function HotCoupons() {
                           className="size-11 shrink-0 rounded-full"
                           aria-label={savedCouponIds.includes(item.id) ? `הסר את ${item.name} מהשמורים` : `שמור את ${item.name}`}
                           aria-pressed={savedCouponIds.includes(item.id)}
-                          onClick={() => toggleSaved(item.id, "coupon", item.name)}
+                          onClick={() => toggleSaved(item.id, "coupon", item.name, { image: item.image.src, city: item.city, subtitle: item.deal })}
                         >
                           <Bookmark className={`size-4 ${savedCouponIds.includes(item.id) ? "fill-current text-primary" : ""}`} aria-hidden="true" />
                         </Button>
@@ -465,13 +474,18 @@ export default function HotCoupons() {
                     הציגו את הקוד הבא בקופה / בעת ההזמנה:
                   </span>
                   <div className="mt-2 flex items-center justify-center gap-3">
-                    <span className="font-mono text-2xl font-bold tracking-widest text-primary">
-                      {selectedCoupon.code}
-                    </span>
+                    {code ? (
+                      <span dir="ltr" className="select-all font-mono text-2xl font-bold tracking-widest text-primary">{code}</span>
+                    ) : codeError ? (
+                      <span role="alert" className="text-sm text-destructive">{codeError}</span>
+                    ) : (
+                      <Loader2 className="size-6 animate-spin text-primary" aria-label="טוען קוד" />
+                    )}
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => handleCopyCode(selectedCoupon.code)}
+                      disabled={!code}
+                      onClick={() => code && handleCopyCode(code)}
                       className="rounded-md border-border bg-card hover:bg-muted"
                       aria-label="העתקת קוד קופון"
                     >

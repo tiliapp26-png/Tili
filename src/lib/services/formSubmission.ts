@@ -1,8 +1,9 @@
 /**
  * Form Submission Service
  * Handles business onboarding and other form submissions
- * Supports multiple backends: Formspree, Supabase, EmailJS, Webhooks
+ * All forms go through the submit-form Edge Function (stored + emailed by topic).
  */
+import { submitForm } from "./api";
 
 export interface BusinessSubmission {
   businessName: string;
@@ -30,173 +31,31 @@ export interface SubmissionResult {
   error?: string;
 }
 
-/**
- * Get submission endpoint from environment or config
- * Falls back gracefully if not configured
- */
-function getSubmissionConfig() {
-  return {
-    // Formspree endpoint: https://formspree.io/f/YOUR_FORM_ID
-    formspreeId: import.meta.env.VITE_FORMSPREE_ID || "",
-    // Supabase: direct insert via REST API
-    supabaseUrl: import.meta.env.VITE_SUPABASE_URL || "",
-    supabaseKey: import.meta.env.VITE_SUPABASE_ANON_KEY || "",
-    // Generic webhook endpoint
-    webhookUrl: import.meta.env.VITE_WEBHOOK_URL || "",
-    // EmailJS service
-    emailjsServiceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || "",
-    emailjsTemplateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "",
-    emailjsUserId: import.meta.env.VITE_EMAILJS_USER_ID || "",
-  };
-}
+const CITY: Record<BusinessSubmission["city"], string> = { bet_shemesh: "בית שמש", ashdod: "אשדוד", rehovot: "רחובות" };
+const TYPE: Record<BusinessSubmission["businessType"], string> = {
+  restaurant: "מסעדה / קפה", attractions: "אטרקציה", accommodation: "אירוח", farm: "חווה", shop: "חנות", other: "אחר",
+};
 
-/**
- * Submit business onboarding form
- * Tries configured backend in priority order
- */
-export async function submitBusinessForm(
-  data: BusinessSubmission
-): Promise<SubmissionResult> {
-  const config = getSubmissionConfig();
-  const payload = {
-    ...data,
-    timestamp: data.timestamp || new Date().toISOString(),
-  };
-
-  try {
-    // Try Formspree first
-    if (config.formspreeId) {
-      return await submitToFormspree(config.formspreeId, payload);
-    }
-
-    // Try Supabase second
-    if (config.supabaseUrl && config.supabaseKey) {
-      return await submitToSupabase(config.supabaseUrl, config.supabaseKey, payload);
-    }
-
-    // Try generic webhook
-    if (config.webhookUrl) {
-      return await submitToWebhook(config.webhookUrl, payload);
-    }
-
-    // Try EmailJS
-    if (config.emailjsServiceId && config.emailjsTemplateId) {
-      return await submitToEmailJS(config, payload);
-    }
-
-    // No backend configured: return success with mock ID
-    console.warn(
-      "No submission backend configured. Form data logged to console."
-    );
-    console.log("Business submission:", payload);
-
-    return {
-      success: true,
-      message:
-        "פנייתכם התקבלה (מצב פיתוח). צוות Tili ייצור עמכם קשר בהקדם.",
-      id: `mock_${Date.now()}`,
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      message: "חלה שגיאה בשליחת הטופס. אנא נסו שנית בעוד מספר רגעים.",
-      error: error?.message,
-    };
-  }
-}
-
-async function submitToFormspree(
-  formspreeId: string,
-  data: BusinessSubmission
-): Promise<SubmissionResult> {
-  const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-
-  if (!response.ok) {
-    throw new Error("Formspree submission failed");
-  }
-
-  return {
-    success: true,
-    message: "תודה רבה! פנייתכם התקבלה בהצלחה. צוות Tili ייצור עמכם קשר בהקדם.",
-    id: `formspree_${Date.now()}`,
-  };
-}
-
-async function submitToSupabase(
-  supabaseUrl: string,
-  supabaseKey: string,
-  data: BusinessSubmission
-): Promise<SubmissionResult> {
-  const response = await fetch(`${supabaseUrl}/rest/v1/business_submissions`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: supabaseKey,
-      Authorization: `Bearer ${supabaseKey}`,
+/** Business onboarding → stored + emailed to the owner as "[Tili · עסק חדש]". */
+export async function submitBusinessForm(data: BusinessSubmission): Promise<SubmissionResult> {
+  const res = await submitForm({
+    topic: "business_signup",
+    name: data.contactName,
+    email: data.email,
+    phone: data.phone,
+    subject: `${data.businessName} · ${CITY[data.city] ?? data.city}`,
+    message: data.dealOffer,
+    fields: {
+      "שם העסק": data.businessName,
+      "קטגוריה": TYPE[data.businessType] ?? data.businessType,
+      "עיר": CITY[data.city] ?? data.city,
+      "כשרות": data.kashrut ?? "",
+      "חבילה": data.tier ?? "",
+      "הטבה לקהילה": data.dealOffer,
     },
-    body: JSON.stringify(data),
   });
-
-  if (!response.ok) {
-    throw new Error("Supabase insertion failed");
+  if (res.ok) {
+    return { success: true, id: res.data.id, message: "הבקשה התקבלה! צוות Tili יבדוק את פרטי העסק ויחזור אליכם תוך יום עסקים." };
   }
-
-  const result = await response.json();
-  return {
-    success: true,
-    message: "תודה רבה! פנייתכם התקבלה בהצלחה. צוות Tili ייצור עמכם קשר בהקדם.",
-    id: result[0]?.id || `supabase_${Date.now()}`,
-  };
-}
-
-async function submitToWebhook(
-  webhookUrl: string,
-  data: BusinessSubmission
-): Promise<SubmissionResult> {
-  const response = await fetch(webhookUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-
-  if (!response.ok) {
-    throw new Error("Webhook submission failed");
-  }
-
-  return {
-    success: true,
-    message: "תודה רבה! פנייתכם התקבלה בהצלחה. צוות Tili ייצור עמכם קשר בהקדם.",
-    id: `webhook_${Date.now()}`,
-  };
-}
-
-async function submitToEmailJS(
-  config: ReturnType<typeof getSubmissionConfig>,
-  data: BusinessSubmission
-): Promise<SubmissionResult> {
-  // EmailJS requires their SDK, so we'll make a direct API call instead
-  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      service_id: config.emailjsServiceId,
-      template_id: config.emailjsTemplateId,
-      user_id: config.emailjsUserId,
-      template_params: data,
-    }),
-  });
-
-  if (!response.ok) {
-    throw new Error("EmailJS submission failed");
-  }
-
-  return {
-    success: true,
-    message: "תודה רבה! פנייתכם התקבלה בהצלחה. צוות Tili ייצור עמכם קשר בהקדם.",
-    id: `emailjs_${Date.now()}`,
-  };
+  return { success: false, message: res.error, error: res.error };
 }

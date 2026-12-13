@@ -39,6 +39,8 @@ import {
 } from "lucide-react";
 import { submitBusinessFormSupabase } from "@/lib/services/businessSubmissionSupabase";
 import { useAuth } from "@/lib/auth/authContext";
+import { BUSINESS_PLANS } from "@/lib/billing/plans";
+import { startCheckout } from "@/lib/services/api";
 import type { BusinessSubmission } from "@/lib/services/formSubmission";
 
 interface BusinessSignupModalProps {
@@ -92,7 +94,11 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
   const [category, setCategory] = useState("");
   const [kashrut, setKashrut] = useState("");
   const [couponOffer, setCouponOffer] = useState("");
-  const [tier, setTier] = useState("standard");
+  const [tier, setTier] = useState<"business_basic" | "business_featured">("business_basic");
+  const [submissionId, setSubmissionId] = useState<string | null>(null);
+  const [payBusy, setPayBusy] = useState(false);
+  const [payError, setPayError] = useState("");
+  const [payer, setPayer] = useState({ name: "", phone: "", email: "" });
 
   const bizNameId = useId();
   const ownerNameId = useId();
@@ -191,6 +197,8 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
       const result = await submitBusinessFormSupabase(submission, user?.id);
 
       if (result.success) {
+        setPayer({ name: ownerName, phone, email });
+        setSubmissionId(result.id ?? null);
         setSuccessMessage(result.message);
         // Reset fields
         setBusinessName("");
@@ -201,7 +209,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
         setCategory("");
         setKashrut("");
         setCouponOffer("");
-        setTier("standard");
+
       } else {
         setGeneralError(result.message);
       }
@@ -237,6 +245,21 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
             </div>
             <h3 className="text-lg font-bold text-foreground">ההרשמה בוצעה בהצלחה!</h3>
             <p className="text-sm text-muted-foreground max-w-sm">{successMessage}</p>
+            <div className="mt-2 w-full max-w-sm rounded-2xl border border-border bg-card p-4 text-right">
+              <p className="text-sm font-semibold">רוצים לעלות לאוויר מהר יותר?</p>
+              <p className="mt-1 text-xs text-muted-foreground">אפשר לשלם כבר עכשיו על חבילת {BUSINESS_PLANS.find((p) => p.key === tier)?.name}. אם העסק לא יאושר, יבוצע החזר מלא.</p>
+              {payError && <p role="alert" className="mt-2 text-xs text-destructive">{payError}</p>}
+              <Button type="button" disabled={payBusy} className="mt-3 w-full rounded-full bg-[#C8963E] font-bold text-[#1A1A1A] hover:bg-[#C8963E]/90"
+                onClick={async () => {
+                  setPayBusy(true); setPayError("");
+                  const res = await startCheckout({ product: tier, fullName: payer.name, phone: payer.phone.replace(/\D/g, ""), email: payer.email, businessSubmissionId: submissionId ?? undefined });
+                  if (res.ok) { window.location.assign(res.data.url); return; }
+                  setPayBusy(false); setPayError(res.error);
+                }}>
+                {payBusy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+                תשלום ₪{BUSINESS_PLANS.find((p) => p.key === tier)?.price} בדף מאובטח
+              </Button>
+            </div>
             <Button
               variant="secondary"
               onClick={() => onOpenChange(false)}
@@ -471,7 +494,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                     <SelectContent>
                       <SelectItem value="kosher">כשר</SelectItem>
                       <SelectItem value="mehadrin">כשר למהדרין</SelectItem>
-                      <SelectItem value="mehadrin-strict">כשר למהדרין אוד מהודרת</SelectItem>
+                      <SelectItem value="mehadrin-strict">מהדרין מהודר (בד"ץ)</SelectItem>
                     </SelectContent>
                   </Select>
                   {fieldErrors.kashrut && (
@@ -479,28 +502,24 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                   )}
                 </div>
 
-                <div className="space-y-1.5">
-                  <Label className="text-xs font-medium">חבילת רשימה</Label>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      aria-pressed={tier === "standard"}
-                      className={`flex min-h-11 items-center rounded-full border px-4 text-sm ${tier === "standard" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
-                      onClick={() => setTier("standard")}
-                    >
-                      סטנדרטי
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={tier === "premium"}
-                      className={`flex min-h-11 items-center rounded-full border px-4 text-sm ${tier === "premium" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
-                      onClick={() => setTier("premium")}
-                    >
-                      <Star className="ml-1 size-4" aria-hidden="true" />
-                      פרימיום
-                    </button>
+                <fieldset className="space-y-2">
+                  <legend className="mb-1.5 text-xs font-medium">חבילת פרסום</legend>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {BUSINESS_PLANS.map((plan) => (
+                      <button key={plan.key} type="button" aria-pressed={tier === plan.key} onClick={() => setTier(plan.key)}
+                        className={`rounded-2xl border-2 p-4 text-right transition ${tier === plan.key ? "border-[#C8963E] bg-[#C8963E]/8" : "border-border bg-card hover:border-[#C8963E]/50"}`}>
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5 font-semibold">{plan.key === "business_featured" && <Star className="size-4 text-[#8A6420]" aria-hidden="true" />}{plan.name}</span>
+                          <span className="font-serif text-lg font-bold">₪{plan.price}<span className="text-xs font-normal text-muted-foreground"> / חודש</span></span>
+                        </span>
+                        <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                          {plan.features.map((f) => <li key={f} className="flex items-center gap-1.5"><Check className="size-3.5 text-primary" aria-hidden="true" />{f}</li>)}
+                        </ul>
+                      </button>
+                    ))}
                   </div>
-                </div>
+                  <p className="text-xs text-muted-foreground">התשלום רק אחרי שהעסק אושר, או מיד בסיום אם תרצו.</p>
+                </fieldset>
               </div>
             </section>}
 
@@ -541,7 +560,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                   <div><dt className="text-muted-foreground">קטגוריה</dt><dd className="font-semibold">{CATEGORY_LABELS[category as BusinessSubmission["businessType"]] ?? category}</dd></div>
                   <div><dt className="text-muted-foreground">עיר</dt><dd className="font-semibold">{CITY_LABELS[city as BusinessSubmission["city"]] ?? city}</dd></div>
                   <div><dt className="text-muted-foreground">כשרות</dt><dd className="font-semibold">{KASHRUT_LABELS[kashrut] ?? kashrut}</dd></div>
-                  <div><dt className="text-muted-foreground">חבילה</dt><dd className="font-semibold">{tier === "premium" ? "פרימיום" : "סטנדרטי"}</dd></div>
+                  <div><dt className="text-muted-foreground">חבילה</dt><dd className="font-semibold">{BUSINESS_PLANS.find((p) => p.key === tier)?.name}</dd></div>
                   <div className="sm:col-span-2"><dt className="text-muted-foreground">ההטבה</dt><dd className="whitespace-pre-wrap font-semibold">{couponOffer}</dd></div>
                 </dl>
               </section>

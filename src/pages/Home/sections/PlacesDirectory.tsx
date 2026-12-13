@@ -2,6 +2,7 @@
 
 import React, { useState, useId, useEffect, useRef } from "react";
 import {
+  Lock,
   MapPin,
   Star,
   CheckCircle2,
@@ -37,6 +38,8 @@ import {
 import { ImageWithFallback, useLazyImageLoad } from "@/components/ui/ImageWithFallback";
 import { PLACES_IMAGES } from "@/lib/images/imageConfig";
 import { isSaved, toggleSaved } from "@/lib/storage/savedItems";
+import { useAuth } from "@/lib/auth/authContext";
+import { revealCoupon } from "@/lib/services/api";
 import { PLACES_FILTER_EVENT, type PlacesFilterDetail } from "../placesFilter";
 
 interface PlaceItem {
@@ -51,7 +54,6 @@ interface PlaceItem {
   accessText: string;
   deal: string;
   caption: string;
-  code: string;
   image: {
     src: string;
     srcset: string;
@@ -74,7 +76,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגיש מלא לנכים ולעגלות",
     deal: "1+1 על המנות העיקריות",
     caption: "חלל ישיבה פנימי מרווח וממוזג",
-    code: "BS-MEAT-101",
     image: {
       src: PLACES_IMAGES.restaurant_a_interior.src,
       srcset: PLACES_IMAGES.restaurant_a_interior.src,
@@ -95,7 +96,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגיש מלא",
     deal: "20% הנחה למשפחות",
     caption: "מרפסת ישיבה מול הגלים והמרינה",
-    code: "ASH-FISH-202",
     image: {
       src: PLACES_IMAGES.restaurant_b_marina.src,
       srcset: PLACES_IMAGES.restaurant_b_marina.src,
@@ -116,7 +116,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגישות חלקית",
     deal: "קינוח משפחתי במתנה",
     caption: "הכניסה הראשית וחצר הישיבה",
-    code: "REH-DAIRY-303",
     image: {
       src: PLACES_IMAGES.restaurant_c_patio.src,
       srcset: PLACES_IMAGES.restaurant_c_patio.src,
@@ -137,7 +136,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגיש מלא",
     deal: "כרטיס שני ב-50%",
     caption: "אזור פעילות ייעודי לפעוטות",
-    code: "BS-PLAY-404",
     image: {
       src: PLACES_IMAGES.family_playpark.src,
       srcset: PLACES_IMAGES.family_playpark.src,
@@ -158,7 +156,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגישות חלקית",
     deal: "שקית האכלה חינם לכל ילד",
     caption: "מתחם ליטוף והאכלת בעלי חיים",
-    code: "REH-FARM-505",
     image: {
       src: PLACES_IMAGES.animal_farm.src,
       srcset: PLACES_IMAGES.animal_farm.src,
@@ -179,7 +176,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגישות חלקית",
     deal: "מדריך טיול חינם לקבוצות",
     caption: "נוף פנורמי של הרי יהודה",
-    code: "BS-NATURE-606",
     image: {
       src: PLACES_IMAGES.nature_hiking.src,
       srcset: PLACES_IMAGES.nature_hiking.src,
@@ -200,7 +196,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגיש מלא",
     deal: "15% הנחה לטיפול זוגי",
     caption: "מתחם הבריכה והרוגע",
-    code: "ASH-SPA-707",
     image: {
       src: PLACES_IMAGES.spa_wellness.src,
       srcset: PLACES_IMAGES.spa_wellness.src,
@@ -221,7 +216,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגישות חלקית",
     deal: "בקבוק יין שי ברכישת סיור",
     caption: "טעימות יין עם אווירה עלומה",
-    code: "BS-WINE-808",
     image: {
       src: PLACES_IMAGES.winery_tasting.src,
       srcset: PLACES_IMAGES.winery_tasting.src,
@@ -242,7 +236,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגיש מלא",
     deal: "כניסה 1+1 למבקרים",
     caption: "אולם הגלריה והמיצגים התרבותיים",
-    code: "REH-ART-909",
     image: {
       src: PLACES_IMAGES.cultural_site.src,
       srcset: PLACES_IMAGES.cultural_site.src,
@@ -263,7 +256,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "לא מונגש (דרך עפר)",
     deal: "מפת מסלול מפורטת להורדה",
     caption: "שביל עפר שקט לאורך הנחל",
-    code: "BS-TRACK-010",
     image: {
       src: PLACES_IMAGES.nature_stream_trail.src,
       srcset: PLACES_IMAGES.nature_stream_trail.src,
@@ -284,7 +276,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגישות חלקית לרכבים",
     deal: "מדריך כיס לצמחיית הדיונה",
     caption: "דיונות חול זהובות בשקיעה",
-    code: "ASH-DUNE-011",
     image: {
       src: PLACES_IMAGES.nature_dunes.src,
       srcset: PLACES_IMAGES.nature_dunes.src,
@@ -305,7 +296,6 @@ const PLACES_DATA: PlaceItem[] = [
     accessText: "נגיש מלא לעגלות",
     deal: "ערכת פעילות וחידון טבע",
     caption: "שביל הליכה נוח בין גבעות ירוקות",
-    code: "REH-HILL-012",
     image: {
       src: PLACES_IMAGES.nature_hills.src,
       srcset: PLACES_IMAGES.nature_hills.src,
@@ -321,6 +311,22 @@ export default function PlacesDirectory() {
   const [selectedCity, setSelectedCity] = useState<string>("all");
   const [accessibleOnly, setAccessibleOnly] = useState<boolean>(false);
   const [activeCouponPlace, setActiveCouponPlace] = useState<PlaceItem | null>(null);
+  const [placeCode, setPlaceCode] = useState<string | null>(null);
+  const [placeCodeError, setPlaceCodeError] = useState("");
+  const { user, isPro, isDemoMode, openLogin, openUpgrade } = useAuth();
+  // Codes live on the server: signed out → sign in, Free → upgrade, Pro → fetch the code.
+  const openPlaceCoupon = async (place: PlaceItem) => {
+    if (!user) return openLogin("coupon");
+    if (!isPro) return openUpgrade("locked_coupon");
+    setActiveCouponPlace(place);
+    setPlaceCode(null);
+    setPlaceCodeError("");
+    if (isDemoMode) { setPlaceCode("DEMO-1234"); return; }
+    const res = await revealCoupon(`place-${place.id.replace("card-", "")}`);
+    if (res.code) setPlaceCode(res.code);
+    else if (res.error === "pro_required") { setActiveCouponPlace(null); openUpgrade("locked_coupon"); }
+    else setPlaceCodeError("לא הצלחנו לטעון את הקוד. נסו שוב בעוד רגע.");
+  };
   const [detailPlace, setDetailPlace] = useState<PlaceItem | null>(null);
   const [detailPlaceSaved, setDetailPlaceSaved] = useState(false);
   const [ratings, setRatings] = useState<Record<string, number>>(() =>
@@ -639,11 +645,11 @@ export default function PlacesDirectory() {
                     <Button
                       variant="default"
                       size="sm"
-                      onClick={() => setActiveCouponPlace(place)}
+                      onClick={() => void openPlaceCoupon(place)}
                       className="w-full text-xs font-medium rounded-full mt-1 bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5"
                     >
-                      <Ticket className="size-3.5" aria-hidden="true" />
-                      קבלת קופון
+                      {isPro ? <Ticket className="size-3.5" aria-hidden="true" /> : <Lock className="size-3.5" aria-hidden="true" />}
+                      {isPro ? "קבלת קופון" : "קופון לחברי Pro"}
                     </Button>
                     <Button
                       type="button"
@@ -691,7 +697,7 @@ export default function PlacesDirectory() {
                 variant={detailPlaceSaved ? "secondary" : "outline"}
                 className="min-h-11 w-full rounded-full"
                 onClick={() => {
-                  const saved = toggleSaved(detailPlace.id, "place", detailPlace.name);
+                  const saved = toggleSaved(detailPlace.id, "place", detailPlace.name, { image: detailPlace.image.src, city: detailPlace.city, subtitle: detailPlace.deal });
                   setDetailPlaceSaved(saved);
                 }}
               >
@@ -742,9 +748,13 @@ export default function PlacesDirectory() {
                 <span className="text-xs text-muted-foreground block mb-1">
                   קוד הקופון להצגה במקום:
                 </span>
-                <span className="font-mono text-xl sm:text-2xl font-bold tracking-wider text-foreground select-all">
-                  {activeCouponPlace.code}
-                </span>
+                {placeCode ? (
+                  <span dir="ltr" className="font-mono text-xl sm:text-2xl font-bold tracking-wider text-foreground select-all">{placeCode}</span>
+                ) : placeCodeError ? (
+                  <span role="alert" className="text-sm text-destructive">{placeCodeError}</span>
+                ) : (
+                  <span className="text-sm text-muted-foreground" role="status">טוען קוד…</span>
+                )}
               </div>
 
               {/* Conditions & Validity */}

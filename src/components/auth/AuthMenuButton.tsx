@@ -1,136 +1,86 @@
 /**
- * Header Auth Menu Button
- * Displays user name/avatar when signed in, sign-in button otherwise
- * Opens user menu with membership badge, saved favorites, and sign-out
+ * Header account control. Signed out: "התחברות" (opens the sign-in dialog).
+ * Signed in: avatar + a visible plan badge (gold PRO, or an "שדרוג" chip for free users) and a menu.
  */
-
-"use client";
-
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/lib/auth/authContext";
-import { Button } from "@/components/ui/button";
+import { Bookmark, Crown, LogIn, LogOut, UserRound } from "lucide-react";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSeparator,
-  DropdownMenuLabel,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LogOut, User, Heart, Sparkles, LogIn } from "lucide-react";
-import { ProUpgradeModal } from "@/components/modals/ProUpgradeModal";
+import { useAuth } from "@/lib/auth/authContext";
+
+export function ProBadge({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full bg-gradient-to-b from-[#E2B866] to-[#C8963E] px-2 py-0.5 text-[11px] font-extrabold leading-none text-[#1A1A1A] shadow-[0_2px_6px_rgba(200,150,62,0.35)] ${className}`}>
+      <Crown className="size-3" aria-hidden="true" />PRO
+    </span>
+  );
+}
 
 export function AuthMenuButton() {
-  const { user, signInWithGoogle, signOut, isDemoMode } = useAuth();
+  const { user, isPro, signOut, openLogin, openUpgrade, isDemoMode } = useAuth();
   const navigate = useNavigate();
-  const [isOpen, setIsOpen] = useState(false);
-  const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   if (!user) {
     return (
-      <Button
-        onClick={signInWithGoogle}
-        variant="outline"
-        size="sm"
-        className="rounded-full border-border text-xs sm:text-sm font-medium gap-1.5 px-3 sm:px-5 hover:bg-primary hover:text-primary-foreground hover:border-primary"
-      >
+      <button type="button" onClick={() => openLogin("general")}
+        className="hdr-auth inline-flex min-h-10 items-center gap-1.5 rounded-full border border-current/20 px-3.5 text-sm font-semibold transition hover:bg-primary hover:text-primary-foreground sm:px-4">
         <LogIn className="size-4 shrink-0" aria-hidden="true" />
-        <span>התחברות עם Google</span>
-      </Button>
+        <span>התחברות</span>
+      </button>
     );
   }
 
+  const initial = (user.name || user.email || "?").trim()[0]?.toUpperCase();
+
   return (
-    <>
-    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="outline"
-          size="sm"
-          className="rounded-full border-border text-xs sm:text-sm font-medium gap-2 px-2 sm:px-4 hover:border-primary hover:bg-muted"
-        >
-          {user.avatar ? (
-            <img
-              src={user.avatar}
-              alt={user.name || "User"}
-              className="size-6 rounded-full object-cover"
-            />
-          ) : (
-            <div className="size-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
-              {user.name?.[0] || "👤"}
-            </div>
-          )}
-          <span className="hidden sm:inline">{user.name || "משתמש"}</span>
-          {user.membership === "pro" && (
-            <span className="inline-flex items-center gap-0.5 ml-1 px-1.5 py-0 rounded-full bg-secondary/20 text-secondary-foreground text-xs font-bold">
-              <Sparkles className="size-3" aria-hidden="true" />
-              Pro
-            </span>
-          )}
-        </Button>
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent align="end" className="bg-card text-card-foreground border-border w-48" dir="rtl">
-        <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
-          {isDemoMode ? "מצב דמו (חישוב אופציונלי)" : "החשבון שלך"}
-        </DropdownMenuLabel>
-
-        <DropdownMenuSeparator className="bg-border/50" />
-
-        <DropdownMenuItem
-          className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted"
-          onClick={() => { setIsOpen(false); navigate("/account"); }}
-        >
-          <User className="size-4 ml-2 text-primary" aria-hidden="true" />
-          <span>{user.name}</span>
-        </DropdownMenuItem>
-
-        <DropdownMenuItem
-          className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted"
-          onClick={() => {
-            setIsOpen(false);
-            navigate("/saved");
-          }}
-        >
-          <Heart className="size-4 ml-2 text-secondary" aria-hidden="true" />
-          <span>הפריטים השמורים שלי</span>
-        </DropdownMenuItem>
-
-        {user.membership === "free" && (
-          <DropdownMenuItem
-            className="cursor-pointer text-sm p-2.5 rounded-md hover:bg-muted text-primary font-semibold"
-            onClick={() => {
-              setIsOpen(false);
-              setUpgradeOpen(true);
-            }}
-          >
-            <Sparkles className="size-4 ml-2 text-secondary" aria-hidden="true" />
-            <span>עדכון ל-Pro</span>
+    <div className="flex items-center gap-2">
+      {!isPro && (
+        <button type="button" onClick={() => openUpgrade("menu")}
+          className="hidden min-h-9 items-center gap-1 rounded-full border border-[#C8963E]/60 px-3 text-xs font-bold text-[#8A6420] transition hover:bg-[#C8963E] hover:text-[#1A1A1A] md:inline-flex hdr-upgrade">
+          <Crown className="size-3.5" aria-hidden="true" />שדרוג ל-Pro
+        </button>
+      )}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button type="button" aria-label={`תפריט החשבון של ${user.name ?? "המשתמש"}${isPro ? ", מנוי Pro" : ""}`}
+            className="relative inline-flex min-h-10 items-center gap-2 rounded-full border border-current/15 bg-card/80 p-1 pe-3 text-foreground backdrop-blur transition hover:border-primary">
+            {user.avatar ? (
+              <img src={user.avatar} alt="" referrerPolicy="no-referrer" className={`size-8 rounded-full object-cover ${isPro ? "ring-2 ring-[#C8963E]" : ""}`} />
+            ) : (
+              <span className={`flex size-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground ${isPro ? "ring-2 ring-[#C8963E]" : ""}`}>{initial}</span>
+            )}
+            {isPro ? <ProBadge /> : <span className="hidden text-sm font-medium sm:inline">{user.name?.split(" ")[0]}</span>}
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-60 rounded-2xl border-border bg-card p-1.5 text-card-foreground">
+          <DropdownMenuLabel className="px-2.5 py-2">
+            <span className="block truncate text-sm font-semibold">{user.name}</span>
+            <span className="block truncate text-xs font-normal text-muted-foreground" dir="ltr">{user.email}</span>
+            <span className="mt-2 inline-flex">{isPro ? <ProBadge /> : <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">מסלול חינם</span>}</span>
+            {isDemoMode && <span className="mt-1 block text-[11px] font-normal text-muted-foreground">מצב תצוגה מקדימה</span>}
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="min-h-10 cursor-pointer gap-2 rounded-xl" onSelect={() => navigate("/saved")}>
+            <Bookmark className="size-4 text-primary" aria-hidden="true" />השמורים שלי
           </DropdownMenuItem>
-        )}
-
-        {user.membership === "pro" && user.proExpires && (
-          <DropdownMenuItem disabled className="text-xs p-2.5 text-muted-foreground">
-            <span>Tili Pro עד: {new Date(user.proExpires).toLocaleDateString("he-IL")}</span>
+          <DropdownMenuItem className="min-h-10 cursor-pointer gap-2 rounded-xl" onSelect={() => navigate("/account")}>
+            <UserRound className="size-4 text-primary" aria-hidden="true" />החשבון והמנוי
           </DropdownMenuItem>
-        )}
-
-        <DropdownMenuSeparator className="bg-border/50" />
-
-        <DropdownMenuItem
-          onClick={() => {
-            void signOut();
-            setIsOpen(false);
-          }}
-          className="cursor-pointer text-xs text-muted-foreground p-2.5 rounded-md hover:bg-destructive/10 hover:text-destructive"
-        >
-          <LogOut className="size-4 ml-2" aria-hidden="true" />
-          <span>התנתקות</span>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-    <ProUpgradeModal open={upgradeOpen} onOpenChange={setUpgradeOpen} triggeredBy="menu" />
-    </>
+          {!isPro && (
+            <DropdownMenuItem className="min-h-10 cursor-pointer gap-2 rounded-xl font-semibold text-[#8A6420]" onSelect={() => openUpgrade("menu")}>
+              <Crown className="size-4" aria-hidden="true" />שדרוג ל-Pro
+            </DropdownMenuItem>
+          )}
+          {isPro && user.proExpires && (
+            <p className="px-2.5 py-1.5 text-xs text-muted-foreground">Pro בתוקף עד {new Date(user.proExpires).toLocaleDateString("he-IL")}</p>
+          )}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="min-h-10 cursor-pointer gap-2 rounded-xl text-muted-foreground focus:text-destructive" onSelect={() => void signOut()}>
+            <LogOut className="size-4" aria-hidden="true" />התנתקות
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }

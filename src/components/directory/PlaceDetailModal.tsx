@@ -43,7 +43,7 @@ export function PlaceDetailModal({
   if (!place) return null;
 
   const handleSave = () => {
-    const newState = toggleSaved(place.id, "place", place.name);
+    const newState = toggleSaved(place.id, "place", place.name, { image: place.image, subtitle: place.description });
     setIsSaved(newState);
   };
 

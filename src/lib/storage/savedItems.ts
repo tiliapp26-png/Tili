@@ -10,7 +10,13 @@ export interface SavedItem {
   type: SavedItemType;
   name: string;
   timestamp: number;
+  /** Optional details captured when saving, so the saved screen can show rich cards. */
+  image?: string;
+  city?: string;
+  subtitle?: string;
 }
+
+export type SavedItemMeta = Pick<SavedItem, "image" | "city" | "subtitle">;
 
 const STORAGE_KEY = "tili_saved_items";
 const SAVED_ITEMS_EVENT = "tili-saved-items-updated";
@@ -51,7 +57,7 @@ export function isSaved(id: string): boolean {
 /**
  * Add item to saved list
  */
-export function addSavedItem(id: string, type: SavedItemType, name: string): void {
+export function addSavedItem(id: string, type: SavedItemType, name: string, meta: SavedItemMeta = {}): void {
   const items = getSavedItems();
   if (!items.find((item) => item.id === id)) {
     items.push({
@@ -59,6 +65,7 @@ export function addSavedItem(id: string, type: SavedItemType, name: string): voi
       type,
       name,
       timestamp: Date.now(),
+      ...meta,
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     notifySavedItemsUpdated();
@@ -80,13 +87,14 @@ export function removeSavedItem(id: string): void {
 export function toggleSaved(
   id: string,
   type: SavedItemType,
-  name: string
+  name: string,
+  meta: SavedItemMeta = {}
 ): boolean {
   if (isSaved(id)) {
     removeSavedItem(id);
     return false;
   } else {
-    addSavedItem(id, type, name);
+    addSavedItem(id, type, name, meta);
     return true;
   }
 }
@@ -113,4 +121,13 @@ export function subscribeToSavedItems(listener: () => void): () => void {
     window.removeEventListener(SAVED_ITEMS_EVENT, listener);
     window.removeEventListener("storage", listener);
   };
+}
+
+/** Puts back an item removed by mistake (undo), keeping its original details and date. */
+export function restoreSavedItem(item: SavedItem): void {
+  const items = getSavedItems();
+  if (items.some((i) => i.id === item.id)) return;
+  items.push(item);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  notifySavedItemsUpdated();
 }
