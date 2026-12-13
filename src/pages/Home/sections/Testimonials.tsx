@@ -65,7 +65,7 @@ export default function Testimonials() {
       color: "from-primary/10 to-primary/5",
     },
     {
-      quote: "הקופונים החסכו לנו הרבה כסף, והחברה היא מדהימה — משפחות שחוזרות שוב ושוב",
+      quote: "הקופונים חסכו לנו הרבה כסף, והקהילה מדהימה — משפחות שחוזרות שוב ושוב",
       author: "דוד ישראלי",
       role: "אבא, אשדוד",
       avatar: "די",
@@ -73,7 +73,7 @@ export default function Testimonials() {
       color: "from-secondary/10 to-secondary/5",
     },
     {
-      quote: "כל מקום בדוק לנגישות וקדושה — בדיוק מה שהצפנו. קהילה שמבינה את הצרכים שלנו",
+      quote: "כל מקום בדוק לנגישות וקדושה — בדיוק מה שציפינו לו. קהילה שמבינה את הצרכים שלנו",
       author: "רחל גולדברג",
       role: "אמא, רחובות",
       avatar: "רג",
@@ -81,7 +81,7 @@ export default function Testimonials() {
       color: "from-accent/20 to-accent/5",
     },
     {
-      quote: "הפלטפורמה עוזרת לנו להתחבר עם משפחות שדומות לנו — היחידות שמבינות את הערכים שלנו",
+      quote: "הפלטפורמה עוזרת לנו להתחבר עם משפחות כמונו — שמבינות את הערכים שלנו",
       author: "יעקב רוטמן",
       role: "אבא, בית שמש",
       avatar: "יר",

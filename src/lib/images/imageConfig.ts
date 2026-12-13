@@ -57,36 +57,36 @@ export const HERO_BACKGROUND_IMAGE = {
  */
 export const PLACES_IMAGES = {
   restaurant_a_interior: {
-    src: "/images/topics/place-restaurant-interior-illustration.svg",
-    alt: "איור של מסעדה משפחתית חמימה עם שולחנות עץ ואור חם",
+    src: "/images/generated/02-restaurant-768.webp",
+    alt: "מסעדה משפחתית חמימה עם שולחנות עץ ליד חלונות גדולים, שולחן ערוך במנות על האש וסלטים ואור שקיעה רך",
   },
   restaurant_b_marina: {
     src: "/images/topics/patio-restaurant-seating.webp",
     alt: "חצר ישיבה עם שולחנות צהובים ופרחים ליד המים",
   },
   restaurant_c_patio: {
-    src: "/images/topics/restaurant-outdoor-empty.webp",
-    alt: "מרפסת ישיבה חוצה מסודרת עם כיסאות קש ועציצים ירוקים",
+    src: "/images/generated/07-bakery-cafe-768.webp",
+    alt: "בית קפה חלבי מואר בבוקר עם סלי לחמים ומאפים טריים על דלפק עץ וכוס קפה",
   },
   family_playpark: {
     src: "/images/topics/playground-toddlers-safe.webp",
     alt: "אזור משחקים מקורה לפעוטות עם מתקני טיפוס צבעוניים ורצפה רכה",
   },
   animal_farm: {
-    src: "/images/topics/place-farm-illustration.svg",
-    alt: "איור של חווה ירוקה עם עיזים ומשק",
+    src: "/images/generated/04-kids-farm-768.webp",
+    alt: "ילדים מאכילים עז בחוות ליטוף ליד גדר עץ וחבילות חציר, בשעת אור הזהב",
   },
   nature_hiking: {
-    src: "/images/topics/place-nature-hiking-illustration.svg",
-    alt: "איור של משפחה מטיילת בשביל ירוק בין הרים ועצים",
+    src: "/images/generated/01-hero-olive-grove-768.webp",
+    alt: "משפחה דתית צועדת יד ביד בשביל עפר בין עצי זית וגדרות אבן בהרי יהודה",
   },
   spa_wellness: {
     src: "/images/topics/museum-hall-interior.webp",
     alt: "אולם רחב ידיים עם תאורה עדינה ואווירה שקטה ומזמינה",
   },
   winery_tasting: {
-    src: "/images/topics/place-winery-illustration.svg",
-    alt: "איור של יקב בוטיק בין כרמים וחביות יין",
+    src: "/images/generated/06-winery-768.webp",
+    alt: "מרתף יין מאבן עם חביות עץ ומרפסת המשקיפה על כרמים, ושולחן עם שתי כוסות יין אדום בשעת בין הערביים",
   },
   family_cafe: {
     src: "/images/topics/place-family-cafe-illustration.svg",
@@ -110,16 +110,16 @@ export const PLACES_IMAGES = {
   },
   // Three nature trails — now using correct local images
   nature_stream_trail: {
-    src: "/images/topics/stream-calm-nature.webp",
-    alt: "שביל עפר לאורך נחל שקט עם צמחייה ירוקה ואור מסנן",
+    src: "/images/generated/03-nature-spring-768.webp",
+    alt: "ילדים טובלים רגליים בבריכת מעיין צלולה בין סלעי גיר ועץ תאנה, ואבא עם כיפה יושב לצידם",
   },
   nature_dunes: {
-    src: "/images/topics/dunes-sand-landscape.webp",
-    alt: "דיונות חול זהובות עם שביל צר ושמיים כחולים",
+    src: "/images/generated/05-ashdod-dunes-768.webp",
+    alt: "דיונות חול רכות באשדוד הנושקות לים התיכון בשקיעה, ומשפחה קטנה עם שמיכת פיקניק על הרכס",
   },
   nature_hills: {
-    src: "/images/topics/hills-walking-trail.webp",
-    alt: "שביל הליכה בין גבעות ירוקות עם צמחייה עונתית",
+    src: "/images/generated/08-accessible-orchard-path-768.webp",
+    alt: "שביל סלול ורחב בין פרדסי הדרים ליד רחובות, ואמא עם עגלת תינוק וילד קטן צועדים בו",
   },
 };
 
@@ -148,12 +148,12 @@ export const COUPONS_IMAGES = {
     alt: "זוג בעל עסק מכין ארוחה במטבח",
   },
   coupon_winery_tasting: {
-    src: "/images/topics/coupon-winery-illustration.svg",
-    alt: "איור של בקבוק יין וכוסות לחיים בהטבת יקב",
+    src: "/images/generated/06-winery-768.webp",
+    alt: "מרפסת יקב בוטיק עם כוסות יין אדום ומגש גבינות ולחם מול נוף הכרמים",
   },
   coupon_family_deal: {
-    src: "/images/topics/coupon-family-deal-illustration.svg",
-    alt: "איור משפחה נהנית מפיקניק משותף בטבע",
+    src: "/images/generated/01-hero-olive-grove-768.webp",
+    alt: "משפחה דתית צועדת יחד בשביל בין עצי זית בשעת אור הזהב",
   },
 };
 

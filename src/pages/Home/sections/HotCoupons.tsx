@@ -136,7 +136,7 @@ const couponsData: CouponItem[] = [
   },
   {
     id: "coupon-7",
-    name: "חזקה משפחתית בלעדית",
+    name: "חבילה משפחתית בלעדית",
     city: "בבחירתכם",
     deal: "הנחה מיוחדת לחברי VIP",
     validity: "בתוקף כל השנה",

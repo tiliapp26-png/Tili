@@ -171,20 +171,34 @@ function MobileMenuConsumer({ onClose }: { onClose: () => void }) {
   return <MobileMenuItemsList items={displayItems} onNavigate={onClose} />;
 }
 
-export default function Header() {
+/**
+ * @param overlay  Home page only: the header floats (fixed) over the full-screen
+ *                 hero and stays transparent with light text until the hero
+ *                 (#hero-flight) has scrolled away.
+ */
+export default function Header({ overlay = false }: { overlay?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(overlay);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [businessModalOpen, setBusinessModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
+      if (overlay) {
+        const hero = document.getElementById("hero-flight");
+        setOverHero(hero ? hero.getBoundingClientRect().bottom > 96 : false);
+      }
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [overlay]);
 
   // Smooth scroll support for internal section anchors
   useEffect(() => {
@@ -242,25 +256,28 @@ export default function Header() {
       id="כותרת-עליונה"
       data-nav="light"
       dir="rtl"
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-xs"
-          : "bg-background/80 backdrop-blur-xs border-b border-transparent"
+      data-over={overlay && overHero ? "true" : undefined}
+      className={`tili-header ${overlay ? "fixed inset-x-0" : "sticky"} top-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-300 ${
+        overlay && overHero
+          ? "border-b border-transparent"
+          : scrolled
+            ? "bg-background/95 backdrop-blur-md border-b border-border shadow-xs"
+            : "bg-background/80 backdrop-blur-xs border-b border-transparent"
       }`}
     >
-      <div className="mx-auto max-w-[960px] px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
         {/* Right Flank: Logo & Verified Kosher Community Tag */}
         <div className="flex items-center gap-3">
           <Link
             to="/"
-            className="flex items-center outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg py-1"
+            className="hdr-logo flex items-center outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg py-1"
             aria-label="דף הבית של טילי"
           >
             <TiliLogo iconClassName="size-8" textClassName="font-serif text-xl font-bold text-primary" />
           </Link>
 
           {/* Signature Mehadrin & Jewish Leisure Tag */}
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-card/70 text-xs font-medium text-foreground">
+          <div className="hdr-tag hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-card/70 text-xs font-medium text-foreground">
             <span
               className="size-1.5 rounded-full bg-secondary shrink-0"
               aria-hidden="true"
@@ -284,7 +301,7 @@ export default function Header() {
           <Button
             onClick={() => setBusinessModalOpen(true)}
             variant="secondary"
-            className="rounded-full font-medium px-3.5 sm:px-6 py-2 shadow-xs transition-colors hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary min-h-9 pointer-coarse:min-h-11"
+            className="hidden sm:inline-flex rounded-full font-medium px-3.5 sm:px-6 py-2 shadow-xs transition-colors hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary min-h-9 pointer-coarse:min-h-11"
           >
             <PlusCircle className="size-4 shrink-0 text-secondary-foreground" aria-hidden="true" />
             <span className="text-xs sm:text-sm font-semibold text-secondary-foreground">

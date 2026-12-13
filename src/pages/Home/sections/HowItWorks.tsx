@@ -80,7 +80,7 @@ export default function HowItWorks() {
       number: "3",
       title: "חסוך",
       subtitle: "קופונים בלעדיים",
-      description: "הצעות מיוחדות רק לחברי Tili — כל שבוע עודכנים",
+      description: "הצעות מיוחדות רק לחברי Tili — מתעדכנות בכל שבוע",
       icon: Sparkles,
       color: "from-accent/20 to-accent/5",
     },
@@ -118,7 +118,7 @@ export default function HowItWorks() {
             איך זה עובד?
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            ארבע שלבים קלים כדי למצוא את המקומות המושלמים ולחסוך על בילויים איכותיים
+            ארבעה שלבים קלים כדי למצוא את המקומות המושלמים ולחסוך על בילויים איכותיים
           </p>
         </div>
 

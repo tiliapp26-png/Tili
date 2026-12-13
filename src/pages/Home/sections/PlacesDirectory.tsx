@@ -37,6 +37,7 @@ import {
 import { ImageWithFallback, useLazyImageLoad } from "@/components/ui/ImageWithFallback";
 import { PLACES_IMAGES } from "@/lib/images/imageConfig";
 import { isSaved, toggleSaved } from "@/lib/storage/savedItems";
+import { PLACES_FILTER_EVENT, type PlacesFilterDetail } from "../placesFilter";
 
 interface PlaceItem {
   id: string;
@@ -171,7 +172,7 @@ const PLACES_DATA: PlaceItem[] = [
     category: "nature",
     name: "טיול בטבע לדוגמה",
     city: "בית שמש",
-    desc: "מסלול טיול קל וטוב משפחתי עם נופים של הר יהודה, טבע ירוק וחווית היקה של הטבע הישראלי.",
+    desc: "מסלול טיול קל ומתאים למשפחות, עם נופי הרי יהודה, טבע ירוק וחוויה של הטבע הישראלי.",
     kashrut: "בטבע",
     shabbat: "אתר טבע פתוח",
     accessible: true,
@@ -341,6 +342,18 @@ export default function PlacesDirectory() {
     }
   }, []);
 
+  // Live filters from the hero search bar and the experience cards
+  useEffect(() => {
+    const onFilter = (e: Event) => {
+      const { category, city, accessible } = (e as CustomEvent<PlacesFilterDetail>).detail ?? {};
+      if (category) setActiveCategory(category);
+      if (city) setSelectedCity(city);
+      if (typeof accessible === "boolean") setAccessibleOnly(accessible);
+    };
+    window.addEventListener(PLACES_FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(PLACES_FILTER_EVENT, onFilter);
+  }, []);
+
   const handleRating = (id: string, newRate: number) => {
     setRatings((prev) => ({ ...prev, [id]: newRate }));
   };
@@ -366,24 +379,17 @@ export default function PlacesDirectory() {
       ref={directorySectionRef}
       className="relative bg-background text-foreground py-16 md:py-20 overflow-x-clip"
     >
-      <div className="max-w-[960px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 md:pt-8">
         {/* Section Header */}
-        <div className="text-center mb-10 md:mb-12">
-          {/* Signature Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-medium mb-4 shadow-2xs">
-            <span
-              className="size-2 rounded-full bg-secondary shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-primary font-bold">אינדקס המקומות המפוקחים</span>
-            <span className="text-muted-foreground text-[11px]">|</span>
-            <span className="text-muted-foreground">התאמה לשומרי מסורת</span>
-          </div>
+        <div className="text-center mb-10 md:mb-14">
+          <p className="mb-3 text-sm font-bold text-[#8A6420]">
+            אינדקס המקומות המפוקחים · התאמה לשומרי מסורת
+          </p>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground font-serif">
+          <h2 className="font-serif font-black text-primary text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-balance">
             ספריית המקומות והבילויים
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-sans">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-sans">
             בחרו קטגוריה ועיר, סננו לפי נגישות ומצאו את המקום המושלם לבילוי משפחתי כשר
           </p>
         </div>

@@ -1,74 +1,63 @@
 "use client";
 
-import React from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowUpLeft, Sparkles } from "lucide-react";
+import { useReveal } from "./useReveal";
 
 export default function FinalCTA() {
+  const ref = useReveal<HTMLDivElement>();
   return (
     <section
       id="תחילה"
       dir="rtl"
-      className="relative py-16 md:py-24 px-4 sm:px-6 bg-gradient-to-r from-primary via-primary/95 to-primary shadow-2xl overflow-hidden"
+      aria-labelledby="final-cta-title"
+      className="relative isolate overflow-hidden bg-[#1b2a1d] px-4 sm:px-6 py-28 md:py-40"
     >
-      {/* Background pattern (subtle animation) */}
-      <div
+      <img
+        src="/images/generated/05-ashdod-dunes.webp"
+        alt=""
         aria-hidden="true"
-        className="absolute inset-0 opacity-10"
-        style={{
-          background: `radial-gradient(circle at 20% 50%, rgba(200, 150, 62, 0.4) 0%, transparent 50%), 
-                       radial-gradient(circle at 80% 50%, rgba(200, 150, 62, 0.4) 0%, transparent 50%)`,
-        }}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/45 to-black/75" />
 
-      <div className="mx-auto max-w-[1200px] relative z-10">
-        <div className="text-center">
-          {/* Main headline */}
-          <h2 className="text-3xl md:text-5xl font-bold font-serif text-white mb-4 drop-shadow-lg">
-            מוכנים ללתור יחד?
-          </h2>
+      <div ref={ref} className="mx-auto max-w-[900px] text-center text-white">
+        <p className="reveal mb-4 text-sm font-bold text-[#EBC98A]">500+ משפחות כבר יוצאות איתנו</p>
+        <h2
+          id="final-cta-title"
+          className="reveal font-serif font-black text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
+        >
+          מוכנים לטייל יחד?
+        </h2>
+        <p className="reveal mx-auto mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/90">
+          הצטרפו ל-Tili היום והתחילו לגלות מקומות מדהימים, חסכו עם קופונים בלעדיים, והיו חלק מקהילה חמה של משפחות דומות
+        </p>
 
-          {/* Subheading */}
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed">
-            הצטרפו ל-Tili היום והתחילו לגלות מקומות מדהימים, חסכו עם קופונים בלעדיים, והיו חלק מקהילה חמה של משפחות דומות
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            {/* Primary CTA */}
-            <a
-              href="#ספריית-מקומות"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-primary font-bold text-lg shadow-lg hover:shadow-2xl hover:scale-105 transition-all active:scale-95 group"
-            >
-              <span>התחילו עכשיו</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-            </a>
-
-            {/* Secondary CTA */}
-            <a
-              href="#איך-זה-עובד"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/20 text-white font-bold text-lg border-2 border-white hover:bg-white/30 transition-all"
-            >
-              <Sparkles className="w-5 h-5" aria-hidden="true" />
-              <span>למד עוד</span>
-            </a>
-          </div>
-
-          {/* Trust indicator */}
-          <div className="mt-10 pt-8 border-t border-white/30">
-            <p className="text-sm text-white/80 mb-3">מהימנים על ידי משפחות רבות:</p>
-            <div className="flex justify-center items-center gap-4 flex-wrap">
-              <span className="bg-white/20 px-4 py-2 rounded-full text-white text-sm font-semibold">
-                500+ משפחות
-              </span>
-              <span className="bg-white/20 px-4 py-2 rounded-full text-white text-sm font-semibold">
-                50+ מקומות מאומתים
-              </span>
-              <span className="bg-white/20 px-4 py-2 rounded-full text-white text-sm font-semibold">
-                קוד בחברה
-              </span>
-            </div>
-          </div>
+        <div className="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href="#ספריית-מקומות"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-secondary px-8 text-lg font-bold text-[#1A1A1A] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            התחילו עכשיו
+            <ArrowUpLeft className="size-5 transition-transform motion-safe:group-hover:-translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
+          </a>
+          <a
+            href="#איך-זה-עובד"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-lg font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <Sparkles className="size-5 text-[#EBC98A]" aria-hidden="true" />
+            איך זה עובד
+          </a>
         </div>
+
+        <ul className="reveal mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-white/25 pt-8 text-sm font-semibold text-white/90">
+          <li>500+ משפחות</li>
+          <li aria-hidden="true" className="text-[#EBC98A]">·</li>
+          <li>50+ מקומות מאומתים</li>
+          <li aria-hidden="true" className="text-[#EBC98A]">·</li>
+          <li>בדיקת כשרות ושבת</li>
+        </ul>
       </div>
     </section>
   );

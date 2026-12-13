@@ -303,10 +303,10 @@ export default function Hero() {
               {/* Responsive aspect ratio: 3:2 mobile, 4:3 tablet+ */}
               <div className="aspect-[3/2] sm:aspect-[4/3] w-full overflow-hidden">
                 <VideoShowcase
-                  mp4Src="/videos/hero-hiking.mp4"
-                  webmSrc="/videos/hero-hiking.webm"
-                  posterSrc="/images/topics/family-hiking-nature.webp"
-                  alt="משפחה טיילת ביער בשעות הזהב — בילוי טבע איכותי למשפחה דתית"
+                  mp4Src="/videos/hero-olive-grove.mp4"
+                  webmSrc="/videos/hero-olive-grove.webm"
+                  posterSrc="/images/generated/hero-olive-grove-poster.webp"
+                  alt="משפחה דתית צועדת בשביל בין עצי זית בהרי יהודה בשעת השקיעה, והמצלמה עולה אל נוף הגבעות"
                   muted={true}
                   playsInline={true}
                   autoPlay={true}
