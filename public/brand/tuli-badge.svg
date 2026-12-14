@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Tuli</title><defs>
+  <radialGradient id="tulim-body" cx="36%" cy="26%" r="82%">
+    <stop offset="0" stop-color="#FFF0C2"/><stop offset=".42" stop-color="#F2C25E"/>
+    <stop offset=".86" stop-color="#D89A31"/><stop offset="1" stop-color="#A8731F"/>
+  </radialGradient>
+  <linearGradient id="tulim-shine" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="tulim-face" cx="42%" cy="34%" r="70%">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F0DFC6"/>
+  </radialGradient>
+  <radialGradient id="tulim-eye" cx="40%" cy="35%" r="70%">
+    <stop offset="0" stop-color="#4A3A33"/><stop offset="1" stop-color="#2A1712"/>
+  </radialGradient>
+  <linearGradient id="tulim-leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DBA6A"/><stop offset="1" stop-color="#3E6B3A"/></linearGradient>
+  <linearGradient id="tulim-leafB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CF82"/><stop offset="1" stop-color="#4F7E45"/></linearGradient>
+  <radialGradient id="tulim-sun" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".55" stop-color="#E2B866"/><stop offset="1" stop-color="#C8963E"/></radialGradient>
+  <radialGradient id="tulim-heart" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".6" stop-color="#E2B866"/><stop offset="1" stop-color="#C8963E"/></radialGradient>
+  <radialGradient id="tulim-ground" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2D4A2F" stop-opacity=".28"/><stop offset="1" stop-color="#2D4A2F" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tbg" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#47734C"/><stop offset="1" stop-color="#1E3321"/></radialGradient></defs>
+    <clipPath id="tclip"><circle cx="128" cy="128" r="128"/></clipPath>
+    <circle cx="128" cy="128" r="128" fill="url(#tbg)"/>
+    <g clip-path="url(#tclip)"><g transform="translate(-7 6) scale(1.35)">
+  
+    <path d="M100 34V24" stroke="#D89A31" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M100 -2C101.6 7.5 105.5 11.4 115 13C105.5 14.6 101.6 18.5 100 28C98.4 18.5 94.5 14.6 85 13C94.5 11.4 98.4 7.5 100 -2Z" fill="#FDFAF4" stroke="#A8731F" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="119" cy="1" r="3" fill="#FDFAF4"/><circle cx="81" cy="25" r="2" fill="#FDFAF4" opacity=".85"/>
+  <path d="M100 202C80 174 38 142 38 92A62 62 0 1 1 162 92C162 142 120 174 100 202Z" fill="url(#tulim-body)"/>
+  <path d="M100 202C80 174 38 142 38 92A62 62 0 1 1 162 92C162 142 120 174 100 202Z" fill="none" stroke="#A8731F" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M58 70C66 46 86 34 106 33C88 41 74 54 68 72C66 79 56 78 58 70Z" fill="url(#tulim-shine)" opacity=".75"/>
+  <ellipse cx="146" cy="128" rx="6" ry="16" transform="rotate(28 146 128)" fill="#fff" opacity=".12"/>
+  
+  <circle cx="100" cy="91" r="41" fill="#A8731F" opacity=".18" transform="translate(1.5 3)"/>
+  <circle cx="100" cy="90" r="41" fill="url(#tulim-face)"/>
+  <ellipse cx="86" cy="84" rx="5.2" ry="7" fill="url(#tulim-eye)"/>
+  <ellipse cx="114" cy="84" rx="5.2" ry="7" fill="url(#tulim-eye)"/>
+  <circle cx="84.3" cy="81.2" r="2" fill="#fff"/><circle cx="112.3" cy="81.2" r="2" fill="#fff"/>
+  <circle cx="87.6" cy="86.8" r=".9" fill="#fff" opacity=".8"/><circle cx="115.6" cy="86.8" r=".9" fill="#fff" opacity=".8"/>
+  <path d="M85 99C89 112 111 112 115 99C108 102 92 102 85 99Z" fill="#8E3424"/>
+  <path d="M92 106.5C96 103.5 104 103.5 108 106.5C104 109.5 96 109.5 92 106.5Z" fill="#F27B6B"/>
+  <ellipse cx="72" cy="98" rx="7.5" ry="4.8" fill="#FF9E7E" opacity=".55"/>
+  <ellipse cx="128" cy="98" rx="7.5" ry="4.8" fill="#FF9E7E" opacity=".55"/>
+  </g></g></svg>

@@ -228,6 +228,11 @@
 
 .tuli-mascot {
   animation: tuli-float 2.8s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuli-mascot { animation: none; }
 }
 
 html.a11y-large-text {

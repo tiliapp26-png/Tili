@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Tili</title><path d="M29 59C21.5 50 13 41.5 13 28A16 16 0 0 1 45 28C45 41.5 36.5 50 29 59Z" fill="#2D4A2F"/><path d="M18.5 37.5C19.5 26 28 18 40 18C40 29.5 31 37.5 18.5 37.5Z" fill="#FDFAF4"/><path d="M21.3 34.7L35 22.8" stroke="#2D4A2F" stroke-width="1.7" stroke-linecap="round"/><circle cx="47.6" cy="12.6" r="6" fill="#C8963E"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 -6 166 214"><title>Tili</title><defs>
+  <radialGradient id="tilic-body" cx="36%" cy="26%" r="82%">
+    <stop offset="0" stop-color="#FFC2A8"/><stop offset=".42" stop-color="#F2805F"/>
+    <stop offset=".86" stop-color="#D45B3E"/><stop offset="1" stop-color="#A9412B"/>
+  </radialGradient>
+  <linearGradient id="tilic-shine" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="tilic-face" cx="42%" cy="34%" r="70%">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F0DFC6"/>
+  </radialGradient>
+  <radialGradient id="tilic-eye" cx="40%" cy="35%" r="70%">
+    <stop offset="0" stop-color="#4A3A33"/><stop offset="1" stop-color="#2A1712"/>
+  </radialGradient>
+  <linearGradient id="tilic-leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DBA6A"/><stop offset="1" stop-color="#3E6B3A"/></linearGradient>
+  <linearGradient id="tilic-leafB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CF82"/><stop offset="1" stop-color="#4F7E45"/></linearGradient>
+  <radialGradient id="tilic-sun" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".55" stop-color="#E2B866"/><stop offset="1" stop-color="#C8963E"/></radialGradient>
+  <radialGradient id="tilic-heart" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".6" stop-color="#E2B866"/><stop offset="1" stop-color="#C8963E"/></radialGradient>
+  <radialGradient id="tilic-ground" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2D4A2F" stop-opacity=".28"/><stop offset="1" stop-color="#2D4A2F" stop-opacity="0"/></radialGradient></defs>
+  
+    <path d="M100 32C100 24 101 18 104 12" stroke="#4F7E45" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M103 16C107 6 118 2 128 4C125 14 115 19 103 16Z" fill="url(#tilic-leafA)"/>
+    <path d="M106.5 13.5L121 6.5" stroke="#E9F3D8" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
+    <path d="M101 20C95 11 84 9 76 13C80 21 90 24 101 20Z" fill="url(#tilic-leafB)"/>
+  <path d="M100 202C80 174 38 142 38 92A62 62 0 1 1 162 92C162 142 120 174 100 202Z" fill="url(#tilic-body)"/>
+  <path d="M100 202C80 174 38 142 38 92A62 62 0 1 1 162 92C162 142 120 174 100 202Z" fill="none" stroke="#A9412B" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M58 70C66 46 86 34 106 33C88 41 74 54 68 72C66 79 56 78 58 70Z" fill="url(#tilic-shine)" opacity=".75"/>
+  <ellipse cx="146" cy="128" rx="6" ry="16" transform="rotate(28 146 128)" fill="#fff" opacity=".12"/>
+  
+  <circle cx="100" cy="91" r="41" fill="#A9412B" opacity=".18" transform="translate(1.5 3)"/>
+  <circle cx="100" cy="90" r="41" fill="url(#tilic-face)"/>
+  <ellipse cx="86" cy="84" rx="5.2" ry="7" fill="url(#tilic-eye)"/>
+  <ellipse cx="114" cy="84" rx="5.2" ry="7" fill="url(#tilic-eye)"/>
+  <circle cx="84.3" cy="81.2" r="2" fill="#fff"/><circle cx="112.3" cy="81.2" r="2" fill="#fff"/>
+  <circle cx="87.6" cy="86.8" r=".9" fill="#fff" opacity=".8"/><circle cx="115.6" cy="86.8" r=".9" fill="#fff" opacity=".8"/>
+  <path d="M85 99C89 112 111 112 115 99C108 102 92 102 85 99Z" fill="#8E3424"/>
+  <path d="M92 106.5C96 103.5 104 103.5 108 106.5C104 109.5 96 109.5 92 106.5Z" fill="#F27B6B"/>
+  <ellipse cx="72" cy="98" rx="7.5" ry="4.8" fill="#FF8E78" opacity=".55"/>
+  <ellipse cx="128" cy="98" rx="7.5" ry="4.8" fill="#FF8E78" opacity=".55"/>
+  <path d="M177.0 22.0L183.0 22.0" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><path d="M172.6 32.6L176.8 36.8" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><path d="M162.0 37.0L162.0 43.0" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><path d="M151.4 32.6L147.2 36.8" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><path d="M147.0 22.0L141.0 22.0" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><path d="M151.4 11.4L147.2 7.2" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><path d="M162.0 7.0L162.0 1.0" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><path d="M172.6 11.4L176.8 7.2" stroke="#E2B866" stroke-width="3" stroke-linecap="round"/><circle cx="162" cy="22" r="11" fill="url(#tilic-sun)"/><circle cx="158.15" cy="18.15" r="2.75" fill="#fff" opacity=".55"/></svg>

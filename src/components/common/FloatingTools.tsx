@@ -1,4 +1,4 @@
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Eye } from "lucide-react";
 import { TuliChat, TuliMark } from "./TuliChat";
 import {
@@ -17,7 +17,9 @@ interface Position {
 
 interface DraggableButtonProps {
   label: string;
-  bottomOffset: number;
+  /** Default spot: "top-right" sits just under the site header; "bottom-left" is bottomOffset px above the bottom edge. */
+  corner: "top-right" | "bottom-left";
+  bottomOffset?: number;
   onClick: () => void;
   className: string;
   children: React.ReactNode;
@@ -25,7 +27,8 @@ interface DraggableButtonProps {
 
 function DraggableButton({
   label,
-  bottomOffset,
+  corner,
+  bottomOffset = 24,
   onClick,
   className,
   children,
@@ -43,14 +46,36 @@ function DraggableButton({
     moved: boolean;
   } | null>(null);
   const ignoreClick = useRef(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const dragged = useRef(false);
+  // Keep the whole button on screen, whatever its size (Tuli is taller than a round icon).
+  const maxX = () => window.innerWidth - (button.current?.offsetWidth ?? 64) - 8;
+  const maxY = () => window.innerHeight - (button.current?.offsetHeight ?? 64) - 8;
+
+  // The default spot, measured from the real button and header sizes.
+  const home = (): Position => {
+    const w = button.current?.offsetWidth ?? 48;
+    const h = button.current?.offsetHeight ?? 48;
+    if (corner === "top-right") {
+      const header = document.querySelector<HTMLElement>(".tili-header")?.offsetHeight ?? 72;
+      return { x: window.innerWidth - w - 16, y: header + 12 };
+    }
+    return { x: 16, y: window.innerHeight - bottomOffset - h };
+  };
+
+  useLayoutEffect(() => {
+    setPosition(home());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
-    const reposition = () => setPosition((current) => ({
-      x: Math.min(current.x, Math.max(8, window.innerWidth - 72)),
-      y: Math.min(current.y, Math.max(8, window.innerHeight - 72)),
-    }));
+    // Until the visitor drags it, the button stays in its corner; after that it only stays on screen.
+    const reposition = () => setPosition((current) => dragged.current
+      ? { x: Math.min(current.x, Math.max(8, maxX())), y: Math.min(current.y, Math.max(8, maxY())) }
+      : home());
     window.addEventListener("resize", reposition);
     return () => window.removeEventListener("resize", reposition);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
@@ -70,11 +95,11 @@ function DraggableButton({
     if (!current || current.pointerId !== event.pointerId) return;
     const dx = event.clientX - current.startX;
     const dy = event.clientY - current.startY;
-    if (Math.abs(dx) + Math.abs(dy) > 5) current.moved = true;
+    if (Math.abs(dx) + Math.abs(dy) > 5) current.moved = dragged.current = true;
     if (!current.moved) return;
     setPosition({
-      x: Math.max(8, Math.min(window.innerWidth - 72, current.left + dx)),
-      y: Math.max(8, Math.min(window.innerHeight - 72, current.top + dy)),
+      x: Math.max(8, Math.min(maxX(), current.left + dx)),
+      y: Math.max(8, Math.min(maxY(), current.top + dy)),
     });
   };
 
@@ -86,6 +111,7 @@ function DraggableButton({
 
   return (
     <button
+      ref={button}
       type="button"
       aria-label={`${label}. אפשר לגרור את הכפתור למיקום נוח`}
       title={`${label} — גררו למיקום נוח`}
@@ -165,7 +191,7 @@ function AccessibilityWidget() {
     <>
       <DraggableButton
         label="אפשרויות נגישות"
-        bottomOffset={window.matchMedia("(max-width: 767px)").matches ? 176 : 100}
+        corner="top-right"
         onClick={() => setOpen(true)}
         className="fixed z-40 flex size-12 items-center justify-center rounded-full bg-[#1f5fa8] text-white shadow-[0_8px_24px_rgba(31,95,168,0.35)] ring-2 ring-white transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
       >
@@ -238,12 +264,14 @@ function TuliAIWidget() {
     <>
       <DraggableButton
         label="טולי, העוזרת החכמה"
-        bottomOffset={window.matchMedia("(max-width: 767px)").matches ? 98 : 24}
+        corner="bottom-left"
+        bottomOffset={window.matchMedia("(max-width: 767px)").matches ? 100 : 24}
         onClick={() => setOpen(true)}
-        className="tuli-fab fixed z-40 flex h-14 items-center gap-2 rounded-full bg-[#2D4A2F] p-2 md:pe-5 text-[#FDFAF4] shadow-[0_10px_30px_rgba(45,74,47,0.35)] ring-1 ring-white/15 transition-transform hover:scale-[1.04] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+        className="tuli-fab group fixed z-40 flex items-end gap-1 rounded-2xl bg-transparent p-0 transition-transform hover:scale-[1.06] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
       >
-        <span className="flex size-10 items-center justify-center rounded-full bg-white/10"><TuliMark className="size-9" /></span>
-        <span className="hidden text-sm font-bold md:inline">טולי</span>
+        {/* RTL: the label comes first so it sits on the page side and Tuli stays at the screen edge. */}
+        <span className="mb-3 hidden rounded-full bg-[#2D4A2F] px-3 py-1 text-sm font-bold text-[#FDFAF4] shadow-[0_6px_16px_rgba(45,74,47,0.3)] md:inline">טולי</span>
+        <TuliMark variant="full" className="tuli-mascot h-[84px] w-[74px]" />
       </DraggableButton>
       <TuliChat open={open} onOpenChange={setOpen} />
     </>
