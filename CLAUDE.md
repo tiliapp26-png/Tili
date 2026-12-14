@@ -19,15 +19,10 @@
 - **Muted (Sage)**: `#6B8E7F` — Secondary text, borders‏
 
 ### ‏Typography‏
-- **Display Font**: Playfair Display (serif, elegant, authoritative)‏
-  - Headings: 48px-64px, font-weight: 700, letter-spacing: -1.5px‏
-  - Line-height: 1.2‏
-  - Used for: H1, H2, Hero Taglines‏
-
-- **Body Font**: Inter (sans-serif, modern, readable)‏
-  - Body text: 16px, font-weight: 400, line-height: 1.7‏
-  - Small text: 14px‏
-  - Accent text: 14px, font-weight: 600‏
+- **Font**: Rubik everywhere (Hebrew + Latin), headings and body alike‏
+  - Headings: 48px-64px, font-weight: 800-900, letter-spacing: -1px, line-height: 1.2‏
+  - Body text: 16px, font-weight: 400, line-height: 1.7; small text 14px; accent text 14px/600‏
+  - Loaded once in `src/globals.css`; `--font-sans` and `--font-serif` both point to Rubik (`src/index.css`)‏
 
 ### ‏Spacing & Depth‏
 - **Spacing Scale**: 4px, 8px, 16px, 24px, 32px, 48px, 64px‏

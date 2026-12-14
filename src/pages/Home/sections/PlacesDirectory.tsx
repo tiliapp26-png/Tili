@@ -14,18 +14,15 @@ import {
   SearchX,
   Info,
   Bookmark,
+  LocateFixed,
+  Loader2,
+  Search,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import {
   Dialog,
@@ -41,12 +38,29 @@ import { isSaved, toggleSaved } from "@/lib/storage/savedItems";
 import { useAuth } from "@/lib/auth/authContext";
 import { revealCoupon } from "@/lib/services/api";
 import { PLACES_FILTER_EVENT, type PlacesFilterDetail } from "../placesFilter";
+import { CityInput } from "@/components/common/CityInput";
+import { openContact } from "@/components/modals/ContactDialog";
+import {
+  FOOD_SUGGESTIONS,
+  distanceKm,
+  formatKm,
+  locateErrorText,
+  locateMe,
+  matchesQuery,
+  resolveCity,
+  type Coords,
+} from "@/lib/data/places-search";
 
 interface PlaceItem {
   id: string;
   category: "restaurants" | "family" | "adults" | "nature";
   name: string;
   city: string;
+  /** Approximate location, for "near me" distances. */
+  lat: number;
+  lng: number;
+  /** Dishes and food styles, for searching by what you feel like eating. */
+  foods?: string[];
   desc: string;
   kashrut: string;
   shabbat: string;
@@ -69,6 +83,9 @@ const PLACES_DATA: PlaceItem[] = [
     category: "restaurants",
     name: "מסעדה לדוגמה א׳",
     city: "בית שמש",
+    lat: 31.7516,
+    lng: 34.989,
+    foods: ["בשרי", "גריל", "סטייק", "שניצל", "המבורגר", "שווארמה", "אוכל לילדים"],
     desc: "מסעדה בשרית משפחתית באווירה רגועה וחמה, המציעה תפריט עשיר ומגוון לילדים ולהורים.",
     kashrut: "כשר למהדרין (בד\"ץ)",
     shabbat: "שומר שבת",
@@ -89,6 +106,9 @@ const PLACES_DATA: PlaceItem[] = [
     category: "restaurants",
     name: "מסעדה לדוגמה ב׳",
     city: "אשדוד",
+    lat: 31.809,
+    lng: 34.638,
+    foods: ["דגים", "ים-תיכוני", "מאפים", "סלטים"],
     desc: "מסעדת דגים ים-תיכונית כשרה ומשובחת המשקיפה למרינה, עם דגים טריים ומאפים חמים.",
     kashrut: "כשרות רבנות מהדרין",
     shabbat: "שומר שבת",
@@ -109,6 +129,9 @@ const PLACES_DATA: PlaceItem[] = [
     category: "restaurants",
     name: "מסעדה לדוגמה ג׳",
     city: "רחובות",
+    lat: 31.896,
+    lng: 34.808,
+    foods: ["חלבי", "בית קפה", "פסטה", "פיצה", "מאפים", "ארוחת בוקר", "קינוחים"],
     desc: "בית קפה ומסעדה חלבית נעימה עם מאפי בוטיק, פסטות טריות וארוחות עסקיות משתלמות.",
     kashrut: "רבנות רחובות",
     shabbat: "שומר שבת",
@@ -129,6 +152,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "family",
     name: "פארק משחקים לדוגמה",
     city: "בית שמש",
+    lat: 31.7385,
+    lng: 34.977,
     desc: "מתחם ג'ימבורי ומשחקים מקורה וממוזג לגילאי שנתיים עד עשר, עם מתקני טיפוס ואתגר.",
     kashrut: "מתאים לימי בין הזמנים / חול המועד",
     shabbat: "סגור בשבת",
@@ -149,6 +174,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "family",
     name: "חוות חיות לדוגמה",
     city: "רחובות",
+    lat: 31.88,
+    lng: 34.83,
     desc: "חוות ליטוף והאכלה חינוכית בטבע עם פינות יצירה, רכיבה על פוני והדרכות על עולם החי.",
     kashrut: "מתאים לימי בין הזמנים / חול המועד",
     shabbat: "שומר שבת",
@@ -169,6 +196,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "nature",
     name: "טיול בטבע לדוגמה",
     city: "בית שמש",
+    lat: 31.724,
+    lng: 35.005,
     desc: "מסלול טיול קל ומתאים למשפחות, עם נופי הרי יהודה, טבע ירוק וחוויה של הטבע הישראלי.",
     kashrut: "בטבע",
     shabbat: "אתר טבע פתוח",
@@ -189,6 +218,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "adults",
     name: "מרכז ספא לדוגמה",
     city: "אשדוד",
+    lat: 31.796,
+    lng: 34.653,
     desc: "מתחם בריאות, ספא וטיפולים באווירה שקטה ומפנקת למבוגרים וזוגות בתיאום מראש בלבד.",
     kashrut: "שעות רחצה נפרדות / ימי זוגות",
     shabbat: "שומר שבת",
@@ -209,6 +240,9 @@ const PLACES_DATA: PlaceItem[] = [
     category: "adults",
     name: "יקב בוטיק לדוגמה",
     city: "בית שמש",
+    lat: 31.705,
+    lng: 34.993,
+    foods: ["יין", "גבינות", "טעימות"],
     desc: "סיור כרמים מודרך, הסבר על תהליך הייצור וטעימות יין כשרות למבוגרים בנוף הרי יהודה.",
     kashrut: "כשר למהדרין",
     shabbat: "סגור בשבת",
@@ -229,6 +263,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "adults",
     name: "גלריה לדוגמה",
     city: "רחובות",
+    lat: 31.897,
+    lng: 34.811,
     desc: "גלריית אמנות יהודית עכשווית ותערוכות מתחלפות של יוצרים מקומיים באווירה תרבותית צנועה.",
     kashrut: "אווירה צנועה ומכבדת",
     shabbat: "שומר שבת",
@@ -249,6 +285,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "nature",
     name: "מסלול נחל לדוגמה",
     city: "בית שמש",
+    lat: 31.76,
+    lng: 35.03,
     desc: "מסלול שטח בדרגת קושי בינונית לרכבי שטח ומשפחות אוהבות לכת, בין עצי חורש ומעיינות.",
     kashrut: "מתאים לחול המועד",
     shabbat: "פתוח ללא תשלום",
@@ -269,6 +307,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "nature",
     name: "מסלול דיונות לדוגמה",
     city: "אשדוד",
+    lat: 31.779,
+    lng: 34.627,
     desc: "טיול שטח בדיונות החול הנושקות לים, הכולל עצירה לפיקניק משפחתי ותצפית שקיעה.",
     kashrut: "טבע פתוח לכולם",
     shabbat: "ללא תשלום",
@@ -289,6 +329,8 @@ const PLACES_DATA: PlaceItem[] = [
     category: "nature",
     name: "מסלול גבעות לדוגמה",
     city: "רחובות",
+    lat: 31.905,
+    lng: 34.79,
     desc: "שביל הליכה קל, נעים ומונגש בין שדות ופרדסים, מושלם לטיול קצר עם עגלות וילדים קטנים.",
     kashrut: "מתאים למשפחות עם פעוטות",
     shabbat: "ללא חילול שבת",
@@ -308,7 +350,28 @@ const PLACES_DATA: PlaceItem[] = [
 
 export default function PlacesDirectory() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [selectedCity, setSelectedCity] = useState<string>("all");
+  // The city box holds what was typed; the filter uses the locality it resolves to.
+  const [cityText, setCityText] = useState<string>("");
+  const selectedCity = resolveCity(cityText);
+  const setSelectedCity = (city: string) => setCityText(city === "all" ? "" : city);
+  const [query, setQuery] = useState<string>("");
+  // "Near me": the position stays in this browser tab; it is never sent anywhere.
+  const [me, setMe] = useState<Coords | null>(null);
+  const [radius, setRadius] = useState<number>(0); // km, 0 = all
+  const [locating, setLocating] = useState(false);
+  const [locError, setLocError] = useState("");
+  const findNearMe = async () => {
+    setLocating(true);
+    setLocError("");
+    try {
+      setMe(await locateMe());
+      setSelectedCity("all");
+    } catch (err) {
+      setLocError(locateErrorText(err));
+    } finally {
+      setLocating(false);
+    }
+  };
   const [accessibleOnly, setAccessibleOnly] = useState<boolean>(false);
   const [activeCouponPlace, setActiveCouponPlace] = useState<PlaceItem | null>(null);
   const [placeCode, setPlaceCode] = useState<string | null>(null);
@@ -351,10 +414,12 @@ export default function PlacesDirectory() {
   // Live filters from the hero search bar and the experience cards
   useEffect(() => {
     const onFilter = (e: Event) => {
-      const { category, city, accessible } = (e as CustomEvent<PlacesFilterDetail>).detail ?? {};
+      const { category, city, accessible, query: q, nearMe } = (e as CustomEvent<PlacesFilterDetail>).detail ?? {};
       if (category) setActiveCategory(category);
       if (city) setSelectedCity(city);
       if (typeof accessible === "boolean") setAccessibleOnly(accessible);
+      if (typeof q === "string") setQuery(q);
+      if (nearMe) void findNearMe();
     };
     window.addEventListener(PLACES_FILTER_EVENT, onFilter);
     return () => window.removeEventListener(PLACES_FILTER_EVENT, onFilter);
@@ -374,8 +439,23 @@ export default function PlacesDirectory() {
     if (accessibleOnly && !place.accessible) {
       return false;
     }
+    if (!matchesQuery(place, query)) {
+      return false;
+    }
+    if (me && radius > 0 && distanceKm(me, place) > radius) {
+      return false;
+    }
     return true;
   });
+  const distanceOf = (place: PlaceItem) => (me ? distanceKm(me, place) : null);
+  if (me) filteredPlaces.sort((a, b) => distanceKm(me, a) - distanceKm(me, b));
+  const resetFilters = () => {
+    setActiveCategory("all");
+    setSelectedCity("all");
+    setAccessibleOnly(false);
+    setQuery("");
+    setRadius(0);
+  };
 
   return (
     <section
@@ -447,27 +527,73 @@ export default function PlacesDirectory() {
               </Button>
             </div>
 
-            {/* City & Accessibility Row */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-3 border-t border-border">
-              {/* City selector */}
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-                  סינון לפי עיר:
-                </span>
-                <Select
-                  value={selectedCity}
-                  onValueChange={(val) => setSelectedCity(val)}
+            {/* Food search */}
+            <div className="space-y-2.5">
+              <label className="flex items-center gap-2 rounded-full border border-border bg-background px-4 min-h-11 focus-within:ring-2 focus-within:ring-primary/30">
+                <Search className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span className="sr-only">חיפוש לפי מאכל, סגנון או שם</span>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="מה בא לכם? פיצה, בשרי, חלבי, דגים…"
+                  enterKeyHint="search"
+                  className="w-full min-w-0 bg-transparent text-sm outline-none [&::-webkit-search-cancel-button]:hidden"
+                />
+                {query && (
+                  <button type="button" onClick={() => setQuery("")} aria-label="ניקוי החיפוש" className="grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-primary/10">
+                    <X className="size-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </label>
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none" aria-label="הצעות לחיפוש לפי מאכל">
+                {FOOD_SUGGESTIONS.map((food) => (
+                  <button
+                    key={food}
+                    type="button"
+                    onClick={() => setQuery(query === food ? "" : food)}
+                    aria-pressed={query === food}
+                    className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${query === food ? "border-secondary bg-secondary text-secondary-foreground" : "border-border bg-background text-foreground hover:border-secondary/60"}`}
+                  >
+                    {food}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* City, near me & accessibility row */}
+            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-3 border-t border-border">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+                <label className="flex items-center gap-2 rounded-full border border-border bg-background px-4 min-h-11 sm:w-72 focus-within:ring-2 focus-within:ring-primary/30">
+                  <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <CityInput value={cityText} onChange={(t) => { setCityText(t); if (t) setMe(null); }} aria-label="סינון לפי עיר או יישוב" className="text-sm" />
+                </label>
+                <Button
+                  type="button"
+                  variant={me ? "default" : "outline"}
+                  onClick={() => (me ? (setMe(null), setRadius(0)) : void findNearMe())}
+                  disabled={locating}
+                  aria-pressed={!!me}
+                  className="min-h-11 rounded-full gap-1.5 text-sm"
                 >
-                  <SelectTrigger className="w-full sm:w-44 bg-background border-border text-xs sm:text-sm">
-                    <SelectValue placeholder="כל הערים" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-popover border-border">
-                    <SelectItem value="all">כל הערים</SelectItem>
-                    <SelectItem value="בית שמש">בית שמש</SelectItem>
-                    <SelectItem value="אשדוד">אשדוד</SelectItem>
-                    <SelectItem value="רחובות">רחובות</SelectItem>
-                  </SelectContent>
-                </Select>
+                  {locating ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <LocateFixed className="size-4" aria-hidden="true" />}
+                  {locating ? "מאתרים…" : me ? "קרוב אליי ✓" : "קרוב אליי"}
+                </Button>
+                {me && (
+                  <div className="flex items-center gap-1" role="group" aria-label="מרחק מקסימלי">
+                    {[5, 15, 30, 0].map((km) => (
+                      <button
+                        key={km}
+                        type="button"
+                        onClick={() => setRadius(km)}
+                        aria-pressed={radius === km}
+                        className={`rounded-full border px-3 py-1.5 text-xs font-medium ${radius === km ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:border-primary/50"}`}
+                      >
+                        {km ? `עד ${km} ק״מ` : "הכול"}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Accessibility Checkbox */}
@@ -486,6 +612,12 @@ export default function PlacesDirectory() {
                 </Label>
               </div>
             </div>
+            {locError && <p role="alert" className="text-xs text-destructive">{locError}</p>}
+            {me && !locError && (
+              <p className="text-xs text-muted-foreground" role="status">
+                מסודר לפי המרחק מכם. המיקום נשאר במכשיר שלכם ולא נשלח לשום מקום.
+              </p>
+            )}
           </div>
         </div>
 
@@ -496,23 +628,25 @@ export default function PlacesDirectory() {
               <SearchX className="size-6" aria-hidden="true" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-2">
-              לא נמצאו מקומות התואמים את הסינון
+              {selectedCity !== "all" && !PLACES_DATA.some((p) => p.city === selectedCity)
+                ? `עדיין אין לנו מקומות ב${selectedCity}`
+                : query
+                  ? `לא מצאנו מקום עם "${query}"`
+                  : "לא נמצאו מקומות התואמים את הסינון"}
             </h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto mb-5">
-              נסו לבחור עיר אחרת או להסיר את סינון הנגישות כדי לצפות בכל ההצעות.
+              {selectedCity !== "all" && !PLACES_DATA.some((p) => p.city === selectedCity)
+                ? "אנחנו מתרחבים לעוד ערים ויישובים. מכירים מקום טוב באזור? ספרו לנו ונוסיף אותו."
+                : "נסו מילה אחרת, עיר אחרת או מרחק גדול יותר, או הסירו חלק מהסינונים."}
             </p>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setActiveCategory("all");
-                setSelectedCity("all");
-                setAccessibleOnly(false);
-              }}
-              className="rounded-full"
-            >
-              איפוס כל הסינונים
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button variant="outline" size="sm" onClick={resetFilters} className="rounded-full">
+                איפוס כל הסינונים
+              </Button>
+              <Button variant="default" size="sm" onClick={() => openContact("place_suggestion")} className="rounded-full">
+                הציעו מקום
+              </Button>
+            </div>
           </div>
         ) : (
           <div
@@ -559,6 +693,7 @@ export default function PlacesDirectory() {
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 text-foreground text-[11px] font-semibold backdrop-blur-xs shadow-xs">
                       <MapPin className="size-3 text-primary" aria-hidden="true" />
                       {place.city}
+                      {distanceOf(place) !== null && <span className="text-primary"> · {formatKm(distanceOf(place)!)}</span>}
                     </span>
                   </div>
                 </div>

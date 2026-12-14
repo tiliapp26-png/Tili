@@ -6,8 +6,12 @@ export type PlaceCategory = "all" | "restaurants" | "family" | "adults" | "natur
 
 export interface PlacesFilterDetail {
   category?: PlaceCategory;
-  city?: string; // "all" | "בית שמש" | "אשדוד" | "רחובות"
+  city?: string; // "all" or any locality name
   accessible?: boolean;
+  /** Free text: a dish, a food style or a name ("פיצה", "חלבי"). */
+  query?: string;
+  /** Ask for the user's location and sort by distance. */
+  nearMe?: boolean;
 }
 
 export const PLACES_FILTER_EVENT = "tili:places-filter";

@@ -1,13 +1,8 @@
 import { useId, useState, type FormEvent } from "react";
-import { ChevronDown, MapPin, Search, Shapes, Accessibility } from "lucide-react";
+import { ChevronDown, MapPin, Search, Shapes, Accessibility, UtensilsCrossed, LocateFixed } from "lucide-react";
 import { applyPlacesFilter, type PlaceCategory } from "../placesFilter";
-
-const CITIES = [
-  { value: "all", label: "כל הערים" },
-  { value: "בית שמש", label: "בית שמש" },
-  { value: "אשדוד", label: "אשדוד" },
-  { value: "רחובות", label: "רחובות" },
-];
+import { CityInput } from "@/components/common/CityInput";
+import { FOOD_SUGGESTIONS, resolveCity } from "@/lib/data/places-search";
 
 const CATEGORIES: { value: PlaceCategory; label: string }[] = [
   { value: "all", label: "כל סוגי הבילוי" },
@@ -23,13 +18,14 @@ const CATEGORIES: { value: PlaceCategory; label: string }[] = [
  */
 export default function HeroSearch() {
   const id = useId();
-  const [city, setCity] = useState("all");
+  const [city, setCity] = useState("");
+  const [food, setFood] = useState("");
   const [category, setCategory] = useState<PlaceCategory>("all");
   const [accessible, setAccessible] = useState(false);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    applyPlacesFilter({ city, category, accessible });
+    applyPlacesFilter({ city: resolveCity(city), category, accessible, query: food.trim() });
   };
 
   const field =
@@ -42,7 +38,7 @@ export default function HeroSearch() {
       role="search"
       aria-label="חיפוש מקומות ובילויים"
       onSubmit={onSubmit}
-      className="w-full max-w-3xl rounded-3xl md:rounded-full bg-[#FDFAF4]/95 backdrop-blur-md p-2 shadow-[0_20px_50px_rgba(10,20,12,0.35)] ring-1 ring-white/40"
+      className="w-full max-w-4xl rounded-3xl md:rounded-full bg-[#FDFAF4]/95 backdrop-blur-md p-2 shadow-[0_20px_50px_rgba(10,20,12,0.35)] ring-1 ring-white/40"
     >
       <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-0">
         <div className={field}>
@@ -51,15 +47,41 @@ export default function HeroSearch() {
             <label htmlFor={`${id}-city`} className="text-[11px] font-bold text-primary/70">
               עיר
             </label>
-            <select id={`${id}-city`} value={city} onChange={(e) => setCity(e.target.value)} className={select}>
-              {CITIES.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
+            <CityInput id={`${id}-city`} value={city} onChange={setCity} placeholder="כל הערים והיישובים" className="text-[15px] font-semibold text-foreground placeholder:text-foreground/80 pe-7" />
           </div>
-          <ChevronDown className="pointer-events-none absolute left-4 size-4 text-primary/50" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => applyPlacesFilter({ nearMe: true, category, accessible, query: food.trim() })}
+            className="shrink-0 inline-flex items-center gap-1 rounded-full border border-primary/20 px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-primary/10 min-h-9"
+            aria-label="מקומות קרובים אליי"
+          >
+            <LocateFixed className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">קרוב אליי</span>
+          </button>
+        </div>
+
+        <span aria-hidden="true" className="hidden md:block h-9 w-px bg-primary/15" />
+
+        <div className={field}>
+          <UtensilsCrossed className="size-5 shrink-0 text-secondary" aria-hidden="true" />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <label htmlFor={`${id}-food`} className="text-[11px] font-bold text-primary/70">
+              מה בא לכם?
+            </label>
+            <input
+              id={`${id}-food`}
+              type="search"
+              list={`${id}-food-list`}
+              value={food}
+              onChange={(e) => setFood(e.target.value)}
+              placeholder="פיצה, בשרי, חלבי…"
+              autoComplete="off"
+              className="w-full min-w-0 bg-transparent text-[15px] font-semibold text-foreground outline-none placeholder:text-foreground/50 [&::-webkit-search-cancel-button]:hidden"
+            />
+            <datalist id={`${id}-food-list`}>
+              {FOOD_SUGGESTIONS.map((f) => <option key={f} value={f} />)}
+            </datalist>
+          </div>
         </div>
 
         <span aria-hidden="true" className="hidden md:block h-9 w-px bg-primary/15" />

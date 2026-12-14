@@ -40,3 +40,17 @@ assets/raw/videos/*.avi
 # ⚠️ IMPORTANT: Keeping public/videos/*.mp4 and *.webm tracked for deployment!
 # These are optimized hero videos (2.0 MB MP4, 4.3 MB WebM) needed for production
 !.env.example
+
+# Promo video build output
+promo/build/
+promo/out/
+supabase/.temp/
+# Remotion promo: dependencies and generated media (rebuilt by its scripts)
+promo/remotion/node_modules/
+promo/remotion/public/screens/
+promo/remotion/public/voice/
+promo/remotion/public/sfx/
+promo/remotion/public/flight.mp4
+promo/remotion/public/grain.png
+promo/remotion/.tts/
+promo/remotion/public/app-icon.png

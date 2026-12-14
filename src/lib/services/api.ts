@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 /**
  * Client for Tili's Supabase Edge Functions: forms, payments, coupon reveal, Tuli.
- * All secrets (email address, Grow keys, Anthropic key) live on the server, never here.
+ * All secrets (email address, Grow keys, Gemini key) live on the server, never here.
  */
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 
