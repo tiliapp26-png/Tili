@@ -2,12 +2,13 @@ interface TiliLogoProps {
   className?: string;
   iconClassName?: string;
   textClassName?: string;
-  /** Use the cream tile on dark backgrounds, where the green tile would disappear. */
+  /** Kept for callers; the panda mark works on both light and dark backgrounds. */
   onDark?: boolean;
 }
 
-/** Tili lockup: the Tet mark (cream ט on a forest-green tile, leaf and coral dot) beside the wordmark.
- *  The mark is a static SVG (public/brand/tili-mark.svg, built by promo/logo/refresh/build-tet.mjs). */
+/** Tili lockup: the 3D panda head (Tuli) beside the wordmark.
+ *  The mark is public/brand/tili-panda-mark.webp (source: promo/logo/tuli/source/tili-panda-mark-512.png).
+ *  It has a transparent background, so it reads on both light and dark surfaces. */
 export function TiliLogo({
   className = "",
   iconClassName = "size-8",
@@ -17,7 +18,8 @@ export function TiliLogo({
   return (
     <span className={`inline-flex items-center gap-2 ${className}`} dir="ltr">
       <img
-        src={onDark ? "/brand/tili-mark-on-dark.svg" : "/brand/tili-mark.svg"}
+        src="/brand/tili-panda-mark.webp"
+        data-on-dark={onDark || undefined}
         alt=""
         aria-hidden="true"
         draggable={false}
