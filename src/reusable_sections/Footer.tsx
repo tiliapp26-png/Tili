@@ -117,7 +117,7 @@ export default function Footer() {
           <div className="lg:col-span-8 space-y-10">
             <div className="space-y-4">
               <Link to="/" className="inline-block" aria-label="Tili - דף הבית">
-                <TiliLogo iconClassName="size-9" textClassName="font-serif text-2xl font-bold text-primary" />
+                <TiliLogo onDark iconClassName="size-9" textClassName="font-serif text-2xl font-bold text-primary" />
               </Link>
               <h2 className="text-lg font-bold font-serif text-foreground">
                 Tili — מדריך הנופש, הקולינריה והפנאי

@@ -271,7 +271,7 @@ function TuliAIWidget() {
       >
         {/* RTL: the label comes first so it sits on the page side and Tuli stays at the screen edge. */}
         <span className="mb-3 hidden rounded-full bg-[#2D4A2F] px-3 py-1 text-sm font-bold text-[#FDFAF4] shadow-[0_6px_16px_rgba(45,74,47,0.3)] md:inline">טולי</span>
-        <TuliMark variant="full" className="tuli-mascot h-[84px] w-[74px]" />
+        <TuliMark variant="full" className="tuli-mascot size-[84px]" />
       </DraggableButton>
       <TuliChat open={open} onOpenChange={setOpen} />
     </>

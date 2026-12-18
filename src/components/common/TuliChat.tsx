@@ -13,12 +13,12 @@ import { openContact } from "@/components/modals/ContactDialog";
 
 type Msg = { role: "user" | "assistant"; text: string };
 
-/** Tuli: the honey-gold 3D pin character with an AI spark (built by promo/logo/build.mjs).
- *  "pin" is the head-and-body mark; "full" is the whole character with arms, legs and her chat bubble. */
+/** Tuli: the 3D brick panda (source and cutouts in promo/logo/tuli/source).
+ *  "pin" is the round face avatar for small places; "full" is the whole badge with the ring and bamboo. */
 export function TuliMark({ className = "size-7", variant = "pin" }: { className?: string; variant?: "pin" | "full" }) {
   return (
     <img
-      src={variant === "full" ? "/brand/tuli-fab.svg" : "/brand/tuli-mark.svg"}
+      src={variant === "full" ? "/brand/tuli-badge.webp" : "/brand/tuli-avatar.webp"}
       alt=""
       aria-hidden="true"
       draggable={false}
@@ -106,7 +106,7 @@ export function TuliChat({ open, onOpenChange }: { open: boolean; onOpenChange: 
         className="[&>button]:left-4 [&>button]:right-auto [&>button]:!top-3.5 [&>button]:!rounded-full [&>button]:!bg-white/15 [&>button]:!p-2 [&>button]:!text-[#FDFAF4] [&>button]:!opacity-100 !bottom-3 !left-3 !right-3 !top-auto !max-w-none !translate-x-0 !translate-y-0 flex h-[min(40rem,calc(100dvh-1.5rem))] flex-col gap-0 overflow-hidden rounded-[28px] border-border bg-card p-0 shadow-[0_20px_50px_rgba(45,74,47,0.3)] sm:!bottom-6 sm:!left-6 sm:!right-auto sm:!w-[420px]">
         <DialogHeader className="bg-gradient-to-br from-[#2D4A2F] to-[#1d311f] px-5 py-4 text-right">
           <div className="flex items-center gap-3">
-            <TuliMark className="tuli-mascot -my-2 h-14 w-12 shrink-0" />
+            <TuliMark className="tuli-mascot -my-2 size-12 shrink-0" />
             <div className="min-w-0">
               <DialogTitle className="flex items-center gap-2 text-lg font-bold text-[#FDFAF4]">
                 טולי {isPro && <span className="rounded-full bg-[#C8963E] px-1.5 py-0.5 text-[10px] font-extrabold text-[#1A1A1A]">PRO</span>}
