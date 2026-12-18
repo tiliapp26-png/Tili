@@ -57,7 +57,6 @@ export function ImageWithFallback({
     "loading"
   );
   const [imageSrc, setImageSrc] = useState(src);
-  const [showPlaceholder, setShowPlaceholder] = useState(!!placeholderSrc);
 
   // Auto-set loading priority
   const finalLoading = priority ? "eager" : loading;
@@ -67,12 +66,10 @@ export function ImageWithFallback({
   useEffect(() => {
     setImageState("loading");
     setImageSrc(src);
-    setShowPlaceholder(!!placeholderSrc);
   }, [src, placeholderSrc]);
 
   const handleLoad = () => {
     setImageState("loaded");
-    setShowPlaceholder(false);
     onLoad?.();
     onLoadingComplete?.();
   };
@@ -96,117 +93,52 @@ export function ImageWithFallback({
     objectPosition,
   };
 
-  // If image loaded successfully, show it
-  if (imageState === "loaded" && !showPlaceholder) {
+  // Error: a calm branded tile instead of a broken-image icon.
+  if (imageState === "error") {
     return (
-      <img
-        src={imageSrc}
-        alt={alt}
+      <div
         className={className}
-        style={imgStyle}
-        sizes={sizes}
-        loading={finalLoading}
-        decoding={decoding}
-        fetchPriority={finalFetchPriority}
-        width={width}
-        height={height}
-      />
-    );
-  }
-
-  // Show placeholder while loading
-  if (showPlaceholder && placeholderSrc) {
-    return (
-      <div className={className} style={{ position: "relative" }}>
-        {/* Placeholder image */}
-        <img
-          src={placeholderSrc}
-          alt=""
-          aria-hidden="true"
-          className={className}
-          style={{
-            ...imgStyle,
-            filter: "blur(10px)",
-            position: "absolute",
-            inset: 0,
-          }}
-          decoding="async"
-        />
-
-        {/* Hidden main image to handle loading */}
-        <img
-          src={imageSrc}
-          alt={alt}
-          onLoad={handleLoad}
-          onError={handleError}
-          style={{ display: "none" }}
-          loading={finalLoading}
-          decoding={decoding}
-          fetchPriority={finalFetchPriority}
-        />
-
-        {/* Fallback gradient + content */}
-        <div
-          className={className}
-          style={{
-            backgroundColor: placeholderColor || fallbackBgColor,
-            backgroundImage: `linear-gradient(135deg, ${placeholderColor || fallbackBgColor}, hsl(0 0% 100% / 0.1))`,
-            position: "absolute",
-            inset: 0,
-          }}
-          role="img"
-          aria-label={`תמונה: ${alt} (טוענת...)`}
-        />
-      </div>
-    );
-  }
-
-  // If image failed or loading, show fallback
-  return (
-    <div
-      className={className}
-      style={{
-        backgroundColor: fallbackBgColor,
-        backgroundImage: `linear-gradient(135deg, ${fallbackBgColor}, hsl(0 0% 100% / 0.1))`,
-        ...(aspectRatio && { aspectRatio }),
-      }}
-      role="img"
-      aria-label={`תמונה: ${alt} (טוענת...)`}
-    >
-      {/* Hidden image element to handle loading/error events.
-          Must use loading="eager" — browsers skip fetching display:none lazy images,
-          which causes onLoad to never fire and the spinner to hang forever. */}
-      <img
-        src={imageSrc}
-        alt={alt}
-        onLoad={handleLoad}
-        onError={handleError}
-        style={{ display: "none" }}
-        loading="eager"
-        decoding="async"
-        fetchPriority="auto"
-      />
-
-      {/* Loading skeleton or placeholder content */}
-      {imageState === "loading" && (
-        <div className="flex items-center justify-center h-full w-full">
-          <div className="flex flex-col items-center gap-2">
-            <div className="size-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
-            <span className="text-xs text-white/40">טוענת תמונה...</span>
-          </div>
-        </div>
-      )}
-
-      {/* Error state: Show Tili logo or neutral message */}
-      {imageState === "error" && (
+        style={{
+          backgroundColor: fallbackBgColor,
+          backgroundImage: `linear-gradient(135deg, ${fallbackBgColor}, hsl(0 0% 100% / 0.1))`,
+          ...(aspectRatio && { aspectRatio }),
+        }}
+        role="img"
+        aria-label={`תמונה: ${alt} (לא זמינה כעת)`}
+      >
         <div className="flex items-center justify-center h-full w-full flex-col gap-3">
           <div className="inline-flex items-center justify-center size-12 rounded-lg bg-white/10">
             <span className="text-xl font-bold text-white/60">ט</span>
           </div>
           <span className="text-xs text-white/40">תמונה אינה זמינה כעת</span>
         </div>
-      )}
-    </div>
+      </div>
+    );
+  }
+
+  // The real image from the start: the browser lazy-loads it natively (only near the
+  // viewport), a cached image paints at once, and a soft tint fills the box meanwhile.
+  return (
+    <img
+      src={imageSrc}
+      alt={alt}
+      className={className}
+      style={{
+        ...imgStyle,
+        backgroundColor: imageState === "loaded" ? undefined : placeholderColor || "var(--muted, #EDE8DC)",
+        ...(placeholderSrc && imageState !== "loaded"
+          ? { backgroundImage: `url(${placeholderSrc})`, backgroundSize: "cover" }
+          : null),
+      }}
+      sizes={sizes}
+      loading={finalLoading}
+      decoding={decoding}
+      fetchPriority={finalFetchPriority}
+      width={width}
+      height={height}
+      onLoad={handleLoad}
+      onError={handleError}
+    />
   );
 }
 
@@ -294,5 +226,7 @@ export function useLazyImageLoad(ref: React.RefObject<HTMLElement>, urls: string
     observer.observe(ref.current);
 
     return () => observer.disconnect();
-  }, [ref, urls]);
+    // Keyed on the URL list's content: callers pass a fresh array on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref, urls.join("|")]);
 }

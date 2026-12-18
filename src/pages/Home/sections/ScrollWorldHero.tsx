@@ -161,12 +161,22 @@ export default function ScrollWorldHero() {
     for (let i = 8; i < FRAME_COUNT; i += 8) order.push(i);
     order.push(FRAME_COUNT - 1);
     for (let i = 1; i < FRAME_COUNT; i++) if (!order.includes(i)) order.push(i);
+    // The sparse pass (≈25 frames) is enough to scrub. The rest wait until the page itself
+    // (cards, photos) has loaded, and are skipped on data-saver or slow connections, so the
+    // fly-through never competes with the images people are looking at.
+    const sparseCount = order.indexOf(FRAME_COUNT - 1) + 1;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lightMode = !!conn && (conn.saveData === true || /(^|-)(2g|3g)$/.test(conn.effectiveType ?? ""));
+    let limit = sparseCount;
     let next = 0;
+    let inFlight = 0;
     const loadNext = () => {
-      if (disposed || next >= order.length) return;
+      if (disposed || next >= limit) return;
       const i = order[next++];
+      inFlight++;
       const img = new Image();
       img.decoding = "async";
+      if (i !== 0) img.fetchPriority = "low";
       img.onload = () => {
         // Decode off the main thread before the frame is ever drawn: drawing an undecoded
         // image forces a synchronous decode mid-scroll, which is what caused the hitches.
@@ -174,16 +184,34 @@ export default function ScrollWorldHero() {
           .decode()
           .catch(() => undefined)
           .then(() => {
+            inFlight--;
             if (disposed) return;
             frames[i] = img;
             schedule();
             loadNext();
           });
       };
-      img.onerror = () => loadNext();
+      img.onerror = () => {
+        inFlight--;
+        loadNext();
+      };
       img.src = framePath(set, i);
     };
-    for (let k = 0; k < 6; k++) loadNext();
+    for (let k = 0; k < 4; k++) loadNext();
+
+    // Full pass: after window load, when the browser is idle.
+    let idleId = 0;
+    const startFullPass = () => {
+      if (disposed || lightMode) return;
+      const go = () => {
+        limit = order.length;
+        for (let k = inFlight; k < 4; k++) loadNext();
+      };
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(go, { timeout: 3000 });
+      else idleId = setTimeout(go, 1500) as unknown as number;
+    };
+    if (document.readyState === "complete") startFullPass();
+    else window.addEventListener("load", startFullPass, { once: true });
 
     readTarget();
     pos = target; // start where the page is (e.g. after a reload mid-hero), no glide
@@ -193,6 +221,9 @@ export default function ScrollWorldHero() {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      window.removeEventListener("load", startFullPass);
+      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      window.clearTimeout(idleId);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", resize);
     };

@@ -215,10 +215,10 @@ export async function deletePlace(id: string): Promise<void> {
   if (error) throw new Error(friendlyError(error.message));
 }
 
-/** Shrinks a photo to at most 1600px wide as WebP, then uploads it. Returns its public address. */
+/** Shrinks a photo to at most 1200px wide as WebP, then uploads it. Returns its public address. */
 export async function uploadPlaceImage(file: File): Promise<string> {
   if (!file.type.startsWith("image/")) throw new Error("אפשר להעלות רק קובצי תמונה.");
-  const blob = await shrinkImage(file, 1600);
+  const blob = await shrinkImage(file, 1200);
   if (!db) return await blobToDataUrl(blob);
   const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.webp`;
   const { error } = await db.storage.from(BUCKET).upload(path, blob, {
