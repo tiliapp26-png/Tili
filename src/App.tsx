@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/lib/auth/authContext";
 import { AuthGuard } from "@/components/auth/AuthGuard";
@@ -17,6 +18,9 @@ import LegalPage from "./pages/LegalPage";
 import { FloatingTools } from "@/components/common/FloatingTools";
 import "@/animations";
 
+// Staff only: loaded on demand so visitors never download it.
+const AdminPlacesPage = lazy(() => import("./pages/admin/AdminPlacesPage"));
+
 // The site is public: anyone can browse. Signing in is asked for only when it's needed
 // (saving across devices, coupon codes, Tuli, Pro) through the global sign-in dialog.
 function AppRoutes() {
@@ -35,6 +39,7 @@ function AppRoutes() {
         <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route path="/privacy" element={<LegalPage kind="privacy" />} />
         <Route path="/accessibility" element={<LegalPage kind="accessibility" />} />
+        <Route path="/admin" element={<Suspense fallback={null}><AdminPlacesPage /></Suspense>} />
         <Route path="/404" element={<NotFoundTemplatePage />} />
         <Route path="*" element={<NotFoundTemplatePage />} />
       </Routes>

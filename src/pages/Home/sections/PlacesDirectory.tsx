@@ -33,7 +33,9 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { ImageWithFallback, useLazyImageLoad } from "@/components/ui/ImageWithFallback";
-import { PLACES_IMAGES } from "@/lib/images/imageConfig";
+import { SAMPLE_PLACES, type PlaceItem } from "@/lib/data/directoryPlaces";
+import { fetchPublishedPlaces } from "@/lib/data/placesDb";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { isSaved, toggleSaved } from "@/lib/storage/savedItems";
 import { useAuth } from "@/lib/auth/authContext";
 import { revealCoupon } from "@/lib/services/api";
@@ -51,302 +53,6 @@ import {
   type Coords,
 } from "@/lib/data/places-search";
 
-interface PlaceItem {
-  id: string;
-  category: "restaurants" | "family" | "adults" | "nature";
-  name: string;
-  city: string;
-  /** Approximate location, for "near me" distances. */
-  lat: number;
-  lng: number;
-  /** Dishes and food styles, for searching by what you feel like eating. */
-  foods?: string[];
-  desc: string;
-  kashrut: string;
-  shabbat: string;
-  accessible: boolean;
-  accessText: string;
-  deal: string;
-  caption: string;
-  image: {
-    src: string;
-    srcset: string;
-    sizes: string;
-    alt: string;
-  };
-  initialRating: number;
-}
-
-const PLACES_DATA: PlaceItem[] = [
-  {
-    id: "card-1",
-    category: "restaurants",
-    name: "מסעדה לדוגמה א׳",
-    city: "בית שמש",
-    lat: 31.7516,
-    lng: 34.989,
-    foods: ["בשרי", "גריל", "סטייק", "שניצל", "המבורגר", "שווארמה", "אוכל לילדים"],
-    desc: "מסעדה בשרית משפחתית באווירה רגועה וחמה, המציעה תפריט עשיר ומגוון לילדים ולהורים.",
-    kashrut: "כשר למהדרין (בד\"ץ)",
-    shabbat: "שומר שבת",
-    accessible: true,
-    accessText: "נגיש מלא לנכים ולעגלות",
-    deal: "1+1 על המנות העיקריות",
-    caption: "חלל ישיבה פנימי מרווח וממוזג",
-    image: {
-      src: PLACES_IMAGES.restaurant_a_interior.src,
-      srcset: PLACES_IMAGES.restaurant_a_interior.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.restaurant_a_interior.alt,
-    },
-    initialRating: 5,
-  },
-  {
-    id: "card-2",
-    category: "restaurants",
-    name: "מסעדה לדוגמה ב׳",
-    city: "אשדוד",
-    lat: 31.809,
-    lng: 34.638,
-    foods: ["דגים", "ים-תיכוני", "מאפים", "סלטים"],
-    desc: "מסעדת דגים ים-תיכונית כשרה ומשובחת המשקיפה למרינה, עם דגים טריים ומאפים חמים.",
-    kashrut: "כשרות רבנות מהדרין",
-    shabbat: "שומר שבת",
-    accessible: true,
-    accessText: "נגיש מלא",
-    deal: "20% הנחה למשפחות",
-    caption: "מרפסת ישיבה מול הגלים והמרינה",
-    image: {
-      src: PLACES_IMAGES.restaurant_b_marina.src,
-      srcset: PLACES_IMAGES.restaurant_b_marina.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.restaurant_b_marina.alt,
-    },
-    initialRating: 5,
-  },
-  {
-    id: "card-3",
-    category: "restaurants",
-    name: "מסעדה לדוגמה ג׳",
-    city: "רחובות",
-    lat: 31.896,
-    lng: 34.808,
-    foods: ["חלבי", "בית קפה", "פסטה", "פיצה", "מאפים", "ארוחת בוקר", "קינוחים"],
-    desc: "בית קפה ומסעדה חלבית נעימה עם מאפי בוטיק, פסטות טריות וארוחות עסקיות משתלמות.",
-    kashrut: "רבנות רחובות",
-    shabbat: "שומר שבת",
-    accessible: false,
-    accessText: "נגישות חלקית",
-    deal: "קינוח משפחתי במתנה",
-    caption: "הכניסה הראשית וחצר הישיבה",
-    image: {
-      src: PLACES_IMAGES.restaurant_c_patio.src,
-      srcset: PLACES_IMAGES.restaurant_c_patio.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.restaurant_c_patio.alt,
-    },
-    initialRating: 4,
-  },
-  {
-    id: "card-4",
-    category: "family",
-    name: "פארק משחקים לדוגמה",
-    city: "בית שמש",
-    lat: 31.7385,
-    lng: 34.977,
-    desc: "מתחם ג'ימבורי ומשחקים מקורה וממוזג לגילאי שנתיים עד עשר, עם מתקני טיפוס ואתגר.",
-    kashrut: "מתאים לימי בין הזמנים / חול המועד",
-    shabbat: "סגור בשבת",
-    accessible: true,
-    accessText: "נגיש מלא",
-    deal: "כרטיס שני ב-50%",
-    caption: "אזור פעילות ייעודי לפעוטות",
-    image: {
-      src: PLACES_IMAGES.family_playpark.src,
-      srcset: PLACES_IMAGES.family_playpark.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.family_playpark.alt,
-    },
-    initialRating: 5,
-  },
-  {
-    id: "card-5",
-    category: "family",
-    name: "חוות חיות לדוגמה",
-    city: "רחובות",
-    lat: 31.88,
-    lng: 34.83,
-    desc: "חוות ליטוף והאכלה חינוכית בטבע עם פינות יצירה, רכיבה על פוני והדרכות על עולם החי.",
-    kashrut: "מתאים לימי בין הזמנים / חול המועד",
-    shabbat: "שומר שבת",
-    accessible: false,
-    accessText: "נגישות חלקית",
-    deal: "שקית האכלה חינם לכל ילד",
-    caption: "מתחם ליטוף והאכלת בעלי חיים",
-    image: {
-      src: PLACES_IMAGES.animal_farm.src,
-      srcset: PLACES_IMAGES.animal_farm.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.animal_farm.alt,
-    },
-    initialRating: 4,
-  },
-  {
-    id: "card-6",
-    category: "nature",
-    name: "טיול בטבע לדוגמה",
-    city: "בית שמש",
-    lat: 31.724,
-    lng: 35.005,
-    desc: "מסלול טיול קל ומתאים למשפחות, עם נופי הרי יהודה, טבע ירוק וחוויה של הטבע הישראלי.",
-    kashrut: "בטבע",
-    shabbat: "אתר טבע פתוח",
-    accessible: true,
-    accessText: "נגישות חלקית",
-    deal: "מדריך טיול חינם לקבוצות",
-    caption: "נוף פנורמי של הרי יהודה",
-    image: {
-      src: PLACES_IMAGES.nature_hiking.src,
-      srcset: PLACES_IMAGES.nature_hiking.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.nature_hiking.alt,
-    },
-    initialRating: 5,
-  },
-  {
-    id: "card-7",
-    category: "adults",
-    name: "מרכז ספא לדוגמה",
-    city: "אשדוד",
-    lat: 31.796,
-    lng: 34.653,
-    desc: "מתחם בריאות, ספא וטיפולים באווירה שקטה ומפנקת למבוגרים וזוגות בתיאום מראש בלבד.",
-    kashrut: "שעות רחצה נפרדות / ימי זוגות",
-    shabbat: "שומר שבת",
-    accessible: true,
-    accessText: "נגיש מלא",
-    deal: "15% הנחה לטיפול זוגי",
-    caption: "מתחם הבריכה והרוגע",
-    image: {
-      src: PLACES_IMAGES.spa_wellness.src,
-      srcset: PLACES_IMAGES.spa_wellness.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.spa_wellness.alt,
-    },
-    initialRating: 4,
-  },
-  {
-    id: "card-8",
-    category: "adults",
-    name: "יקב בוטיק לדוגמה",
-    city: "בית שמש",
-    lat: 31.705,
-    lng: 34.993,
-    foods: ["יין", "גבינות", "טעימות"],
-    desc: "סיור כרמים מודרך, הסבר על תהליך הייצור וטעימות יין כשרות למבוגרים בנוף הרי יהודה.",
-    kashrut: "כשר למהדרין",
-    shabbat: "סגור בשבת",
-    accessible: false,
-    accessText: "נגישות חלקית",
-    deal: "בקבוק יין שי ברכישת סיור",
-    caption: "טעימות יין עם אווירה עלומה",
-    image: {
-      src: PLACES_IMAGES.winery_tasting.src,
-      srcset: PLACES_IMAGES.winery_tasting.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.winery_tasting.alt,
-    },
-    initialRating: 5,
-  },
-  {
-    id: "card-9",
-    category: "adults",
-    name: "גלריה לדוגמה",
-    city: "רחובות",
-    lat: 31.897,
-    lng: 34.811,
-    desc: "גלריית אמנות יהודית עכשווית ותערוכות מתחלפות של יוצרים מקומיים באווירה תרבותית צנועה.",
-    kashrut: "אווירה צנועה ומכבדת",
-    shabbat: "שומר שבת",
-    accessible: true,
-    accessText: "נגיש מלא",
-    deal: "כניסה 1+1 למבקרים",
-    caption: "אולם הגלריה והמיצגים התרבותיים",
-    image: {
-      src: PLACES_IMAGES.cultural_site.src,
-      srcset: PLACES_IMAGES.cultural_site.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: "גלריית אמנות יהודית עכשווית עם תערוכות מתחלפות",
-    },
-    initialRating: 4,
-  },
-  {
-    id: "card-10",
-    category: "nature",
-    name: "מסלול נחל לדוגמה",
-    city: "בית שמש",
-    lat: 31.76,
-    lng: 35.03,
-    desc: "מסלול שטח בדרגת קושי בינונית לרכבי שטח ומשפחות אוהבות לכת, בין עצי חורש ומעיינות.",
-    kashrut: "מתאים לחול המועד",
-    shabbat: "פתוח ללא תשלום",
-    accessible: false,
-    accessText: "לא מונגש (דרך עפר)",
-    deal: "מפת מסלול מפורטת להורדה",
-    caption: "שביל עפר שקט לאורך הנחל",
-    image: {
-      src: PLACES_IMAGES.nature_stream_trail.src,
-      srcset: PLACES_IMAGES.nature_stream_trail.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.nature_stream_trail.alt,
-    },
-    initialRating: 5,
-  },
-  {
-    id: "card-11",
-    category: "nature",
-    name: "מסלול דיונות לדוגמה",
-    city: "אשדוד",
-    lat: 31.779,
-    lng: 34.627,
-    desc: "טיול שטח בדיונות החול הנושקות לים, הכולל עצירה לפיקניק משפחתי ותצפית שקיעה.",
-    kashrut: "טבע פתוח לכולם",
-    shabbat: "ללא תשלום",
-    accessible: false,
-    accessText: "נגישות חלקית לרכבים",
-    deal: "מדריך כיס לצמחיית הדיונה",
-    caption: "דיונות חול זהובות בשקיעה",
-    image: {
-      src: PLACES_IMAGES.nature_dunes.src,
-      srcset: PLACES_IMAGES.nature_dunes.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.nature_dunes.alt,
-    },
-    initialRating: 4,
-  },
-  {
-    id: "card-12",
-    category: "nature",
-    name: "מסלול גבעות לדוגמה",
-    city: "רחובות",
-    lat: 31.905,
-    lng: 34.79,
-    desc: "שביל הליכה קל, נעים ומונגש בין שדות ופרדסים, מושלם לטיול קצר עם עגלות וילדים קטנים.",
-    kashrut: "מתאים למשפחות עם פעוטות",
-    shabbat: "ללא חילול שבת",
-    accessible: true,
-    accessText: "נגיש מלא לעגלות",
-    deal: "ערכת פעילות וחידון טבע",
-    caption: "שביל הליכה נוח בין גבעות ירוקות",
-    image: {
-      src: PLACES_IMAGES.nature_hills.src,
-      srcset: PLACES_IMAGES.nature_hills.src,
-      sizes: "(max-width: 640px) 480px, (max-width: 1024px) 768px, 1200px",
-      alt: PLACES_IMAGES.nature_hills.alt,
-    },
-    initialRating: 5,
-  },
-];
 
 export default function PlacesDirectory() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -392,15 +98,25 @@ export default function PlacesDirectory() {
   };
   const [detailPlace, setDetailPlace] = useState<PlaceItem | null>(null);
   const [detailPlaceSaved, setDetailPlaceSaved] = useState(false);
-  const [ratings, setRatings] = useState<Record<string, number>>(() =>
-    PLACES_DATA.reduce((acc, place) => ({ ...acc, [place.id]: place.initialRating }), {})
-  );
+  const [ratings, setRatings] = useState<Record<string, number>>({});
+  // Places come from the database (managed in /admin); the built-in samples show only without Supabase.
+  const [places, setPlaces] = useState<PlaceItem[]>(isSupabaseConfigured ? [] : SAMPLE_PLACES);
+  const [placesLoaded, setPlacesLoaded] = useState(!isSupabaseConfigured);
+  useEffect(() => {
+    let alive = true;
+    fetchPublishedPlaces().then((list) => {
+      if (!alive) return;
+      setPlaces(list);
+      setPlacesLoaded(true);
+    });
+    return () => { alive = false; };
+  }, []);
 
   const accessibilityInputId = useId();
   const directorySectionRef = useRef<HTMLDivElement>(null);
 
   // Preload all place images but use lazy loading for below-fold gallery
-  useLazyImageLoad(directorySectionRef, PLACES_DATA.map((place) => place.image.src));
+  useLazyImageLoad(directorySectionRef, places.map((place) => place.image.src).filter(Boolean));
 
   // Check sessionStorage for pre-selected category from Hero quick filters
   useEffect(() => {
@@ -429,7 +145,12 @@ export default function PlacesDirectory() {
     setRatings((prev) => ({ ...prev, [id]: newRate }));
   };
 
-  const filteredPlaces = PLACES_DATA.filter((place) => {
+  // Places without a location count as far away: last in "near me", and outside any radius.
+  const kmTo = (from: Coords, place: PlaceItem) => {
+    const km = distanceKm(from, place);
+    return Number.isFinite(km) ? km : Infinity;
+  };
+  const filteredPlaces = places.filter((place) => {
     if (activeCategory !== "all" && place.category !== activeCategory) {
       return false;
     }
@@ -442,13 +163,17 @@ export default function PlacesDirectory() {
     if (!matchesQuery(place, query)) {
       return false;
     }
-    if (me && radius > 0 && distanceKm(me, place) > radius) {
+    if (me && radius > 0 && kmTo(me, place) > radius) {
       return false;
     }
     return true;
   });
-  const distanceOf = (place: PlaceItem) => (me ? distanceKm(me, place) : null);
-  if (me) filteredPlaces.sort((a, b) => distanceKm(me, a) - distanceKm(me, b));
+  const distanceOf = (place: PlaceItem) => {
+    if (!me) return null;
+    const km = kmTo(me, place);
+    return Number.isFinite(km) ? km : null;
+  };
+  if (me) filteredPlaces.sort((a, b) => kmTo(me, a) - kmTo(me, b));
   const resetFilters = () => {
     setActiveCategory("all");
     setSelectedCity("all");
@@ -622,20 +347,26 @@ export default function PlacesDirectory() {
         </div>
 
         {/* Places Grid or Empty State */}
-        {filteredPlaces.length === 0 ? (
+        {!placesLoaded ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" role="status" aria-label="טוען מקומות">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-80 rounded-2xl border border-border/60 bg-muted/60 animate-pulse" />
+            ))}
+          </div>
+        ) : filteredPlaces.length === 0 ? (
           <div className="bg-card border border-border rounded-xl p-10 text-center shadow-xs">
             <div className="size-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-4 text-muted-foreground">
               <SearchX className="size-6" aria-hidden="true" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-2">
-              {selectedCity !== "all" && !PLACES_DATA.some((p) => p.city === selectedCity)
+              {selectedCity !== "all" && !places.some((p) => p.city === selectedCity)
                 ? `עדיין אין לנו מקומות ב${selectedCity}`
                 : query
                   ? `לא מצאנו מקום עם "${query}"`
                   : "לא נמצאו מקומות התואמים את הסינון"}
             </h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto mb-5">
-              {selectedCity !== "all" && !PLACES_DATA.some((p) => p.city === selectedCity)
+              {selectedCity !== "all" && !places.some((p) => p.city === selectedCity)
                 ? "אנחנו מתרחבים לעוד ערים ויישובים. מכירים מקום טוב באזור? ספרו לנו ונוסיף אותו."
                 : "נסו מילה אחרת, עיר אחרת או מרחק גדול יותר, או הסירו חלק מהסינונים."}
             </p>
@@ -694,6 +425,7 @@ export default function PlacesDirectory() {
                       <MapPin className="size-3 text-primary" aria-hidden="true" />
                       {place.city}
                       {distanceOf(place) !== null && <span className="text-primary"> · {formatKm(distanceOf(place)!)}</span>}
+                      {place.priceLevel ? <span aria-label={`רמת מחיר ${place.priceLevel} מתוך 3`}> · {"₪".repeat(place.priceLevel)}</span> : null}
                     </span>
                   </div>
                 </div>
@@ -826,6 +558,21 @@ export default function PlacesDirectory() {
                 <div><dt className="text-muted-foreground">נגישות</dt><dd className="font-semibold">{detailPlace.accessText}</dd></div>
                 <div><dt className="text-muted-foreground">אווירה</dt><dd className="font-semibold">{detailPlace.caption}</dd></div>
                 <div className="sm:col-span-2"><dt className="text-muted-foreground">הטבה בלעדית</dt><dd className="font-semibold text-primary">{detailPlace.deal}</dd></div>
+                {(detailPlace.priceLevel || (detailPlace.prices?.length ?? 0) > 0) && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-muted-foreground">מחירים</dt>
+                    <dd className="font-semibold">
+                      {detailPlace.priceLevel ? <span aria-label={`רמת מחיר ${detailPlace.priceLevel} מתוך 3`}>{"₪".repeat(detailPlace.priceLevel)}</span> : null}
+                      {(detailPlace.prices?.length ?? 0) > 0 && (
+                        <ul className="mt-1 space-y-0.5 font-normal">
+                          {detailPlace.prices!.map((x, i) => (
+                            <li key={i} className="flex justify-between gap-4"><span>{x.label}</span><span className="font-semibold tabular-nums">{x.price}</span></li>
+                          ))}
+                        </ul>
+                      )}
+                    </dd>
+                  </div>
+                )}
               </dl>
               <Button
                 type="button"
