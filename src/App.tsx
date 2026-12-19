@@ -16,6 +16,7 @@ import LoginPage from "./pages/LoginPage";
 import PaymentResultPage from "./pages/PaymentResultPage";
 import LegalPage from "./pages/LegalPage";
 import { FloatingTools } from "@/components/common/FloatingTools";
+import { SeoHead } from "@/components/seo/SeoHead";
 import "@/animations";
 
 // Staff only: loaded on demand so visitors never download it.
@@ -26,6 +27,7 @@ const AdminPlacesPage = lazy(() => import("./pages/admin/AdminPlacesPage"));
 function AppRoutes() {
   return (
     <>
+      <SeoHead />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/HomePage" element={<Navigate to="/" replace />} />

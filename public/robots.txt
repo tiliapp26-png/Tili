@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /payment/
+Disallow: /login
+Disallow: /saved
+
+Sitemap: https://tiliapp.co.il/sitemap.xml
