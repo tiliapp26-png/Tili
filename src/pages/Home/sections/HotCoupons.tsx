@@ -37,7 +37,8 @@ import { COUPONS_IMAGES } from "@/lib/images/imageConfig";
 import { getSavedItems, subscribeToSavedItems, toggleSaved } from "@/lib/storage/savedItems";
 import { useAuth } from "@/lib/auth/authContext";
 import { revealCoupon } from "@/lib/services/api";
-import { ProBadge } from "@/components/auth/AuthMenuButton";
+import { FreeBadge, ProBadge } from "@/components/auth/AuthMenuButton";
+import { useFreeCoupons } from "@/lib/billing/freeCoupons";
 
 interface CouponItem {
   id: string;
@@ -180,6 +181,7 @@ export default function HotCoupons() {
   const [code, setCode] = useState<string | null>(null);
   const [codeError, setCodeError] = useState("");
   const { user, isPro, isDemoMode, openLogin, openUpgrade } = useAuth();
+  const isFree = useFreeCoupons();
   const [savedCouponIds, setSavedCouponIds] = useState<string[]>(() =>
     getSavedItems().filter((saved) => saved.type === "coupon").map((saved) => saved.id)
   );
@@ -213,10 +215,10 @@ export default function HotCoupons() {
     },
   };
 
-  // Free → upgrade dialog; signed out → sign-in; Pro → reveal the code from the server.
+  // Signed out → sign-in; a Pro-only coupon without Pro → upgrade dialog; otherwise reveal the code from the server.
   const handleOpenDialog = async (item: CouponItem) => {
     if (!user) return openLogin("coupon");
-    if (!isPro) return openUpgrade("locked_coupon");
+    if (!isPro && !isFree(item.id)) return openUpgrade("locked_coupon");
     setSelectedCoupon(item);
     setCopiedCode(false);
     setCode(null);
@@ -312,8 +314,8 @@ export default function HotCoupons() {
                   onClick={() => void handleOpenDialog(bannerItem)}
                   className="rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-secondary/90 shadow-sm"
                 >
-                  {isPro ? <Ticket className="size-4" /> : <Lock className="size-4" aria-hidden="true" />}
-                  <span>{isPro ? "למימוש ההטבה המרכזית" : "פתיחת דיל השבוע עם Pro"}</span>
+                  {isPro || isFree(bannerItem.id) ? <Ticket className="size-4" /> : <Lock className="size-4" aria-hidden="true" />}
+                  <span>{isPro || isFree(bannerItem.id) ? "למימוש ההטבה המרכזית" : "פתיחת דיל השבוע עם Pro"}</span>
                 </Button>
               </div>
             </div>
@@ -375,7 +377,7 @@ export default function HotCoupons() {
                       height={300}
                       aspectRatio="4/3"
                     />
-                    <div className="absolute left-3 top-3 z-10"><ProBadge /></div>
+                    <div className="absolute left-3 top-3 z-10">{isFree(item.id) ? <FreeBadge /> : <ProBadge />}</div>
                     {/* Gold Ribbon discount tag pinned to top right */}
                     <div className="absolute top-3 right-3 z-10">
                       <Badge
@@ -409,8 +411,8 @@ export default function HotCoupons() {
                           variant="default"
                           className="min-h-11 flex-1 rounded-full bg-primary font-medium text-primary-foreground hover:bg-primary/90 animation-hover-lift"
                         >
-                          {isPro ? <Ticket className="size-4" /> : <Lock className="size-4" aria-hidden="true" />}
-                          <span>{isPro ? "קבלת קופון" : "פתיחה עם Pro"}</span>
+                          {isPro || isFree(item.id) ? <Ticket className="size-4" /> : <Lock className="size-4" aria-hidden="true" />}
+                          <span>{isPro || isFree(item.id) ? "קבלת קופון" : "פתיחה עם Pro"}</span>
                         </Button>
                         <Button
                           type="button"
@@ -457,7 +459,7 @@ export default function HotCoupons() {
               <DialogHeader className="text-right sm:text-right">
                 <div className="mb-1 inline-flex w-fit items-center gap-1 rounded-full bg-secondary/20 px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
                   <Tag className="size-3 text-secondary" />
-                  <span>קופון בלעדי לקהילת Tili</span>
+                  <span>קופון בלעדי למשתמשי Tili</span>
                 </div>
                 <DialogTitle className="font-serif text-2xl font-bold text-foreground">
                   {selectedCoupon.deal}

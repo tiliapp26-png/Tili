@@ -1,6 +1,6 @@
-import { type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Eye } from "lucide-react";
-import { TuliChat, TuliMark } from "./TuliChat";
+import { TuliChat } from "./TuliChat";
 import {
   Dialog,
   DialogContent,
@@ -150,8 +150,20 @@ const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
   visualAlerts: false,
 };
 
+/** Window events the phone's bottom menu uses to open these panels (the floating buttons hide there). */
+export const OPEN_A11Y_EVENT = "tili:open-a11y";
+export const OPEN_TULI_EVENT = "tili:open-tuli";
+
+function useOpenOnEvent(name: string, open: () => void) {
+  useEffect(() => {
+    window.addEventListener(name, open);
+    return () => window.removeEventListener(name, open);
+  }, [name, open]);
+}
+
 function AccessibilityWidget() {
   const [open, setOpen] = useState(false);
+  useOpenOnEvent(OPEN_A11Y_EVENT, useCallback(() => setOpen(true), []));
   const [settings, setSettings] = useState<AccessibilitySettings>(() => {
     try {
       const saved = localStorage.getItem("tili_accessibility");
@@ -260,48 +272,33 @@ function AccessMark({ className = "size-7" }: { className?: string }) {
 
 function TuliAIWidget() {
   const [open, setOpen] = useState(false);
+  useOpenOnEvent(OPEN_TULI_EVENT, useCallback(() => setOpen(true), []));
   return (
     <>
       <DraggableButton
         label="טולי, העוזרת החכמה"
         corner="bottom-left"
-        bottomOffset={window.matchMedia("(max-width: 767px)").matches ? 100 : 24}
+        bottomOffset={window.matchMedia("(max-width: 767px)").matches ? 104 : 24}
         onClick={() => setOpen(true)}
         className="tuli-fab group fixed z-40 flex items-end gap-1 rounded-2xl bg-transparent p-0 transition-transform hover:scale-[1.06] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
       >
-        {/* RTL: the label comes first so it sits on the page side and Tuli stays at the screen edge. */}
-        <span className="mb-3 hidden rounded-full bg-[#2D4A2F] px-3 py-1 text-sm font-bold text-[#FDFAF4] shadow-[0_6px_16px_rgba(45,74,47,0.3)] md:inline">טולי</span>
-        <TuliMark variant="full" className="tuli-mascot size-[84px]" />
+        {/* Tuli stands still; only his raised arm waves (separate layer). His name sits on his belly. */}
+        <span className="tuli-wave relative block size-[80px] md:size-[96px]">
+          <img src="/brand/tuli-wave-body.webp" alt="" aria-hidden="true" draggable={false} className="absolute inset-0 size-full" />
+          <img src="/brand/tuli-wave-arm.webp" alt="" aria-hidden="true" draggable={false} className="tuli-wave-arm absolute inset-0 size-full" />
+          <span className="absolute inset-x-0 bottom-0.5 mx-auto w-fit rounded-full bg-[#2D4A2F] px-2.5 py-0.5 text-[13px] font-bold leading-5 text-[#FDFAF4] shadow-[0_3px_8px_rgba(45,74,47,0.35)] ring-1 ring-[#FDFAF4]/70">טולי</span>
+        </span>
       </DraggableButton>
       <TuliChat open={open} onOpenChange={setOpen} />
     </>
   );
 }
 
-/** On phones, the first screen of the home page belongs to the search box: the floating
- *  buttons step aside there and come back as soon as the visitor scrolls. */
-function useClearHeroOnMobile() {
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setHidden(mq.matches && window.location.pathname === "/" && window.scrollY < 80);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    mq.addEventListener("change", update);
-    window.addEventListener("popstate", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      mq.removeEventListener("change", update);
-      window.removeEventListener("popstate", update);
-    };
-  }, []);
-  return hidden;
-}
-
+/** On phones the home page has a bottom menu with Tuli and accessibility in it, so the
+ *  floating buttons stay out of the way there (they covered cards and headings). */
 export function FloatingTools() {
-  const hidden = useClearHeroOnMobile();
   return (
-    <div className={`transition-opacity duration-300 ${hidden ? "pointer-events-none opacity-0" : "opacity-100"}`} aria-hidden={hidden || undefined}>
+    <div>
       <AccessibilityWidget />
       <TuliAIWidget />
     </div>

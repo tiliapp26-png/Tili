@@ -84,3 +84,12 @@ export function AuthMenuButton() {
     </div>
   );
 }
+
+/** Marks a coupon anyone signed in can open, without Pro. */
+export function FreeBadge({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center rounded-full bg-[#2D4A2F] px-2 py-0.5 text-[11px] font-extrabold leading-none text-[#FDFAF4] shadow-[0_2px_6px_rgba(45,74,47,0.3)] ${className}`}>
+      חינם
+    </span>
+  );
+}

@@ -103,7 +103,7 @@ export function TuliChat({ open, onOpenChange }: { open: boolean; onOpenChange: 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent dir="rtl"
-        className="[&>button]:left-4 [&>button]:right-auto [&>button]:!top-3.5 [&>button]:!rounded-full [&>button]:!bg-white/15 [&>button]:!p-2 [&>button]:!text-[#FDFAF4] [&>button]:!opacity-100 !bottom-3 !left-3 !right-3 !top-auto !max-w-none !translate-x-0 !translate-y-0 flex h-[min(40rem,calc(100dvh-1.5rem))] flex-col gap-0 overflow-hidden rounded-[28px] border-border bg-card p-0 shadow-[0_20px_50px_rgba(45,74,47,0.3)] sm:!bottom-6 sm:!left-6 sm:!right-auto sm:!w-[420px]">
+        className="[&>button]:left-4 [&>button]:right-auto [&>button]:!top-3.5 [&>button]:!rounded-full [&>button]:!bg-white/15 [&>button]:!p-2 [&>button]:!text-[#FDFAF4] [&>button]:!opacity-100 !bottom-3 !left-3 !right-3 !top-auto !max-w-none !translate-x-0 !translate-y-0 flex h-[min(40rem,calc(100dvh-1.5rem))] flex-col gap-0 overflow-hidden rounded-[28px] border-border bg-card p-0 shadow-[0_20px_50px_rgba(45,74,47,0.3)] sm:!bottom-6 sm:!left-6 sm:!right-auto sm:!w-[420px] max-sm:!bottom-0 max-sm:!left-0 max-sm:!right-0 max-sm:!h-[92svh] max-sm:!rounded-b-none max-sm:!pt-0 max-sm:!pb-[env(safe-area-inset-bottom)] [&>.ios-grabber]:z-10 [&>.ios-grabber]:!bg-white/45">
         <DialogHeader className="bg-gradient-to-br from-[#2D4A2F] to-[#1d311f] px-5 py-4 text-right">
           <div className="flex items-center gap-3">
             <TuliMark className="tuli-mascot -my-2 size-12 shrink-0" />
@@ -120,7 +120,7 @@ export function TuliChat({ open, onOpenChange }: { open: boolean; onOpenChange: 
 
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#FDFAF4] px-4 py-4 dark:bg-background" aria-live="polite" aria-busy={streaming}>
           <div className="max-w-[88%] rounded-2xl rounded-tr-md bg-white px-4 py-3 text-[15px] leading-relaxed shadow-[0_2px_4px_rgba(45,74,47,0.08)] dark:bg-muted">
-            שלום! אני טולי. אפשר לשאול אותי איך משתמשים באתר, על קופונים ומסלולים{isPro ? ", או לתכנן יחד יום כיף כשר באזור" : ""}.
+            שלום! אני טולי. אפשר לשאול אותי איך משתמשים באתר, על קופונים ומסלולים{isPro ? ", או לתכנן יחד יום כיף באזור" : ""}.
           </div>
           {messages.length === 0 && (
             <div className="flex flex-wrap gap-2 pt-1">

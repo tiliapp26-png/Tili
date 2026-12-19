@@ -17,8 +17,8 @@ export const LOGIN_CAROUSEL_IMAGES = [
   },
   {
     src: "/images/topics/family-hiking-nature.webp",
-    headline: "בילוי משפחתי מעניין וכשר",
-    caption: "גלו פעילויות ואטרקציות שמתאימות לערכים שלכם",
+    headline: "בילוי משפחתי מעניין",
+    caption: "גלו פעילויות ואטרקציות שמתאימות למשפחה שלכם",
     alt: "משפחה עם ילד קטן מטיילת בין עצי זית בנוף הררי",
   },
   {
@@ -57,48 +57,48 @@ export const HERO_BACKGROUND_IMAGE = {
  */
 export const PLACES_IMAGES = {
   restaurant_a_interior: {
-    src: "/images/generated/02-restaurant-768.webp",
-    alt: "מסעדה משפחתית חמימה עם שולחנות עץ ליד חלונות גדולים, שולחן ערוך במנות על האש וסלטים ואור שקיעה רך",
+    src: "/images/cards/restaurant_a-800.webp",
+    alt: "מסעדה משפחתית חמימה בשקיעה: משפחה עם ילדים וסבא וסבתא סביב שולחן עם שיפודים, סלטים, חומוס ופיתות, ומלצר מגיש צלחת",
   },
   restaurant_b_marina: {
-    src: "/images/topics/patio-restaurant-seating.webp",
-    alt: "חצר ישיבה עם שולחנות צהובים ופרחים ליד המים",
+    src: "/images/cards/restaurant_b-800.webp",
+    alt: "מרפסת מסעדה במרינה עם שולחנות ושמשיות צהובים, זוג ומשפחה אוכלים דגים וסלטים מול סירות המפרש",
   },
   restaurant_c_patio: {
-    src: "/images/generated/07-bakery-cafe-768.webp",
-    alt: "בית קפה חלבי מואר בבוקר עם סלי לחמים ומאפים טריים על דלפק עץ וכוס קפה",
+    src: "/images/cards/cafe-800.webp",
+    alt: "מאפייה ובית קפה בבוקר: אמא וילדה בוחרות מאפה מתוך ויטרינה מלאה קרואסונים ורוגלך, וברמנית מכינה קפה",
   },
   family_playpark: {
-    src: "/images/topics/playground-toddlers-safe.webp",
-    alt: "אזור משחקים מקורה לפעוטות עם מתקני טיפוס צבעוניים ורצפה רכה",
+    src: "/images/cards/playpark-800.webp",
+    alt: "פארק משחקים מקורה ומואר עם מגלשה, מנהרות רכות ובריכת כדורים, ילדים קטנים משחקים והורים מנופפים",
   },
   animal_farm: {
-    src: "/images/generated/04-kids-farm-768.webp",
-    alt: "ילדים מאכילים עז בחוות ליטוף ליד גדר עץ וחבילות חציר, בשעת אור הזהב",
+    src: "/images/cards/farm-800.webp",
+    alt: "חוות חיות בשעת אור הזהב: ילדים מלטפים פוני, עזים וארנבים, ואבא מרים פעוט לראות כבשה",
   },
   nature_hiking: {
-    src: "/images/generated/01-hero-olive-grove-768.webp",
-    alt: "משפחה דתית צועדת יד ביד בשביל עפר בין עצי זית וגדרות אבן בהרי יהודה",
+    src: "/images/cards/hiking-800.webp",
+    alt: "משפחה עם שני ילדים צועדת יד ביד בשביל עפר בין עצי זית וטרסות אבן, פרחי בר ונוף גבעות",
   },
   spa_wellness: {
-    src: "/images/topics/museum-hall-interior.webp",
-    alt: "אולם רחב ידיים עם תאורה עדינה ואווירה שקטה ומזמינה",
+    src: "/images/cards/spa-800.webp",
+    alt: "טרקלין ספא שקט עם קירות אבן, מיטות עץ עם מגבות לבנות, נרות, צמחייה ומגש תה צמחים",
   },
   winery_tasting: {
-    src: "/images/generated/06-winery-768.webp",
-    alt: "מרתף יין מאבן עם חביות עץ ומרפסת המשקיפה על כרמים, ושולחן עם שתי כוסות יין אדום בשעת בין הערביים",
+    src: "/images/cards/winery-800.webp",
+    alt: "זוג משיק כוסות יין אדום על מרפסת יקב מאבן עם חביות עץ, מגש גבינות ולחם ונוף כרמים בשקיעה",
   },
   family_cafe: {
     src: "/images/topics/place-family-cafe-illustration.svg",
     alt: "איור של בית קפה משפחתי מואר עם חלונות גדולים וצמחייה",
   },
   cultural_site: {
-    src: "/images/topics/gallery-art-exhibition.webp",
-    alt: "אולם גלריה עם יצירות אמנות על קירות לבנים ואור מלאכותי",
+    src: "/images/cards/gallery-800.webp",
+    alt: "סבתא ונכד מתבוננים יחד בציור צבעוני בגלריה מוארת עם קירות לבנים ופסל",
   },
   kosher_food: {
     src: "/images/topics/building-exterior-historic.webp",
-    alt: "חזית בניין היסטורי עם כניסה מסורתית ואווירה כשרה",
+    alt: "חזית בניין היסטורי עם כניסה מסורתית ואווירה חמה",
   },
   family_dinner: {
     src: "/images/topics/family-deal-featured.webp",
@@ -110,16 +110,16 @@ export const PLACES_IMAGES = {
   },
   // Three nature trails — now using correct local images
   nature_stream_trail: {
-    src: "/images/generated/03-nature-spring-768.webp",
-    alt: "ילדים טובלים רגליים בבריכת מעיין צלולה בין סלעי גיר ועץ תאנה, ואבא עם כיפה יושב לצידם",
+    src: "/images/cards/stream-800.webp",
+    alt: "אבא ושני ילדים על גשר עץ מעל נחל צלול בין סלעים ועצים, מצביעים על דגים קטנים במים",
   },
   nature_dunes: {
-    src: "/images/generated/05-ashdod-dunes-768.webp",
-    alt: "דיונות חול רכות באשדוד הנושקות לים התיכון בשקיעה, ומשפחה קטנה עם שמיכת פיקניק על הרכס",
+    src: "/images/cards/dunes-800.webp",
+    alt: "משפחה בפיקניק על רכס דיונה מול הים בשקיעה, וילד מחליק במורד החול",
   },
   nature_hills: {
-    src: "/images/generated/08-accessible-orchard-path-768.webp",
-    alt: "שביל סלול ורחב בין פרדסי הדרים ליד רחובות, ואמא עם עגלת תינוק וילד קטן צועדים בו",
+    src: "/images/cards/orchard-800.webp",
+    alt: "שביל סלול ונגיש בין פרדסי תפוזים: אמא עם עגלת תינוק, ילד על קורקינט וסבא בכיסא גלגלים",
   },
 };
 
@@ -128,32 +128,32 @@ export const PLACES_IMAGES = {
  */
 export const COUPONS_IMAGES = {
   coupon_playpark: {
-    src: "/images/topics/coupon-playground.webp",
-    alt: "ילדים משחקים בגינת שעשועים חוצה עם מתקני עץ וחול",
+    src: "/images/cards/playpark-800.webp",
+    alt: "ילדים משחקים בפארק משחקים מקורה עם מגלשה ובריכת כדורים",
   },
   coupon_restaurant_a: {
-    src: "/images/topics/coupon-restaurant.webp",
-    alt: "שולחן עץ עם לחמים טריים וכוס קפה — בית קפה כשר חמים",
+    src: "/images/cards/cafe-800.webp",
+    alt: "ויטרינת מאפים טריים ובית קפה חמים בבוקר",
   },
   coupon_animal_farm: {
-    src: "/images/topics/farm-animals-goats.webp",
-    alt: "עיזות על שדה ירוק בשקיעה — חוות חיות בטבע",
+    src: "/images/cards/farm-800.webp",
+    alt: "ילדים מלטפים פוני, עזים וארנבים בחוות חיות",
   },
   coupon_spa_center: {
-    src: "/images/topics/coupon-spa-illustration.svg",
-    alt: "בריכת ספא שקטה עם אבנים ועלי זית",
+    src: "/images/cards/spa-800.webp",
+    alt: "טרקלין ספא שקט עם מיטות עץ, נרות ותה צמחים",
   },
   coupon_restaurant_b: {
-    src: "/images/topics/business-owner-welcoming-family.webp",
-    alt: "זוג בעל עסק מכין ארוחה במטבח",
+    src: "/images/cards/restaurant_b-800.webp",
+    alt: "ארוחת דגים וסלטים במרפסת מסעדה במרינה",
   },
   coupon_winery_tasting: {
-    src: "/images/generated/06-winery-768.webp",
+    src: "/images/cards/winery-800.webp",
     alt: "מרפסת יקב בוטיק עם כוסות יין אדום ומגש גבינות ולחם מול נוף הכרמים",
   },
   coupon_family_deal: {
-    src: "/images/generated/01-hero-olive-grove-768.webp",
-    alt: "משפחה דתית צועדת יחד בשביל בין עצי זית בשעת אור הזהב",
+    src: "/images/cards/hiking-800.webp",
+    alt: "משפחה צועדת יחד בשביל בין עצי זית בשעת אור הזהב",
   },
 };
 

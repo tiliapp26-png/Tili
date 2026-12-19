@@ -13,9 +13,11 @@ import SinglePostTemplatePage from "./templates/SinglePostTemplate/SinglePostTem
 import AccountPage from "./pages/AccountPage";
 import SavedItemsPage from "./pages/SavedItemsPage";
 import LoginPage from "./pages/LoginPage";
+import SearchPage from "./pages/SearchPage";
 import PaymentResultPage from "./pages/PaymentResultPage";
 import LegalPage from "./pages/LegalPage";
 import { FloatingTools } from "@/components/common/FloatingTools";
+import { MobileBottomNav } from "@/components/ui/MobileBottomNav";
 import { SeoHead } from "@/components/seo/SeoHead";
 import "@/animations";
 
@@ -33,6 +35,7 @@ function AppRoutes() {
         <Route path="/HomePage" element={<Navigate to="/" replace />} />
         <Route path="/בית" element={<Navigate to="/" replace />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/search/:query" element={<SearchTemplatePage />} />
         <Route path="/post/post/:post_id" element={<SinglePostTemplatePage />} />
         <Route path="/saved" element={<SavedItemsPage />} />
@@ -46,6 +49,7 @@ function AppRoutes() {
         <Route path="*" element={<NotFoundTemplatePage />} />
       </Routes>
       <FloatingTools />
+      <MobileBottomNav />
       <LoginDialog />
       <ProUpgradeModal />
       <ContactDialog />

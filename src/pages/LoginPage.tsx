@@ -36,7 +36,7 @@ export default function LoginPage() {
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-[#1d311f]/85 via-[#1d311f]/25 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-12 text-[#FDFAF4]">
-          <p className="mb-3 text-sm font-semibold text-[#EBC98A]">בית שמש · אשדוד · רחובות</p>
+          <p className="mb-3 text-sm font-semibold text-[#EBC98A]">מסעדות, טיולים ואטרקציות בכל הארץ</p>
           <h2 className="max-w-md font-serif text-4xl font-bold leading-tight">{slide.headline}</h2>
           <p className="mt-3 max-w-md text-lg text-[#FDFAF4]/85">{slide.caption}</p>
         </div>

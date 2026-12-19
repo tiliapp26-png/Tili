@@ -6,7 +6,7 @@ const PHOTOS: { file: string; place: string; city: string; alt: string; span: st
     file: "01-hero-olive-grove",
     place: "שביל הזיתים",
     city: "הרי יהודה",
-    alt: "משפחה דתית צועדת יד ביד בשביל עפר בין עצי זית וגדרות אבן",
+    alt: "משפחה צועדת יד ביד בשביל עפר בין עצי זית וגדרות אבן",
     span: "col-span-2 row-span-2",
     sizes: "(min-width: 768px) 600px, 100vw",
   },
@@ -81,7 +81,7 @@ export default function Gallery() {
             </h2>
           </div>
           <p className="max-w-sm text-base leading-relaxed text-[#4a5a4c]">
-            מקומות אמיתיים שמשפחות בקהילה אוהבות — בשלוש הערים, בכל עונה.
+            מקומות שמשפחות אוהבות, בכל עונה.
           </p>
         </div>
 

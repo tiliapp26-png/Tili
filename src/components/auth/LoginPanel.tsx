@@ -15,7 +15,7 @@ const HEADLINES: Record<LoginReason, { title: string; sub: string }> = {
   tuli: { title: "טולי כאן כדי לעזור", sub: "התחברו כדי לשאול את טולי על האתר ועל בילויים באזור." },
   pro: { title: "עוד רגע ב-Tili Pro", sub: "התחברו כדי להמשיך לשדרוג." },
   account: { title: "ברוכים הבאים ל-Tili", sub: "התחברו כדי לראות את החשבון והשמורים שלכם." },
-  general: { title: "ברוכים הבאים ל-Tili", sub: "בילוי כשר ואיכותי לכל המשפחה בבית שמש, אשדוד ורחובות." },
+  general: { title: "ברוכים הבאים ל-Tili", sub: "בילויים, מסעדות וקופונים לכל המשפחה, בכל הארץ." },
 };
 
 export function GoogleMark({ className = "size-5" }: { className?: string }) {
@@ -95,7 +95,7 @@ export function LoginPanel({ reason = "general", compact = false }: { reason?: L
     <div dir="rtl">
       {!compact && (
         <div className="mb-6 flex justify-center">
-          <TiliLogo iconClassName="size-12" textClassName="font-serif text-3xl font-bold text-foreground" />
+          <TiliLogo heightClassName="h-16" />
         </div>
       )}
       <h2 className="text-center font-serif text-2xl font-bold leading-tight sm:text-3xl">{head.title}</h2>
@@ -149,7 +149,7 @@ export function LoginPanel({ reason = "general", compact = false }: { reason?: L
       {!compact && (
         <ul className="mt-7 grid gap-2.5 text-sm text-muted-foreground" aria-label="מה מקבלים עם חשבון">
           <li className="flex items-center gap-2.5"><Bookmark className="size-4 shrink-0 text-primary" aria-hidden="true" />שמירת מקומות וקופונים בכל המכשירים</li>
-          <li className="flex items-center gap-2.5"><TicketPercent className="size-4 shrink-0 text-primary" aria-hidden="true" />קופונים והטבות לחברי הקהילה</li>
+          <li className="flex items-center gap-2.5"><TicketPercent className="size-4 shrink-0 text-primary" aria-hidden="true" />קופונים והטבות בלעדיים</li>
           <li className="flex items-center gap-2.5"><Sparkles className="size-4 shrink-0 text-primary" aria-hidden="true" />טולי, העוזרת החכמה שלנו</li>
         </ul>
       )}

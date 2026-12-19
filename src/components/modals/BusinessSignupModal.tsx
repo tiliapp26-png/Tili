@@ -7,6 +7,7 @@
 
 "use client";
 
+import { CityInput } from "@/components/common/CityInput";
 import React, { useEffect, useState, useId } from "react";
 import {
   Dialog,
@@ -65,13 +66,14 @@ const CATEGORY_LABELS: Record<BusinessSubmission["businessType"], string> = {
   other: "אחר",
 };
 
-const CITY_LABELS: Record<BusinessSubmission["city"], string> = {
+const CITY_LABELS: Record<string, string> = {
   bet_shemesh: "בית שמש",
   ashdod: "אשדוד",
   rehovot: "רחובות",
 };
 
 const KASHRUT_LABELS: Record<string, string> = {
+  none: "ללא תעודת כשרות",
   kosher: "כשר",
   mehadrin: "כשר למהדרין",
   "mehadrin-strict": "כשר למהדרין מהודרת",
@@ -131,7 +133,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "כתובת דוא״ל אינה חוקית";
     } else if (step === 1) {
       if (!category) errors.category = "בחרו קטגוריה";
-      if (!city) errors.city = "בחרו עיר";
+      if (!city.trim()) errors.city = "כתבו את העיר או היישוב";
     } else if (step === 2 && !kashrut) {
       errors.kashrut = "בחרו רמת כשרות";
     } else if (step === 3 && !couponOffer.trim()) {
@@ -156,7 +158,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
     if (!/^[\d\-\+\(\)\s]{9,}$/.test(phone)) errors.phone = "מספר טלפון אינו חוקי";
     if (!email.trim()) errors.email = "כתובת דוא״ל היא שדה חובה";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "כתובת דוא״ל אינה חוקית";
-    if (!city) errors.city = "בחרו עיר";
+    if (!city.trim()) errors.city = "כתבו את העיר או היישוב";
     if (!category) errors.category = "בחרו קטגוריה";
     if (!kashrut) errors.kashrut = "בחרו רמת כשרות";
     if (!couponOffer.trim()) errors.couponOffer = "ההטבה היא שדה חובה";
@@ -188,7 +190,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
         phone,
         email,
         businessType: (category as BusinessSubmission["businessType"]) || "other",
-        city: (city as BusinessSubmission["city"]) || "bet_shemesh",
+        city: city.trim(),
         dealOffer: couponOffer,
         kashrut,
         tier,
@@ -456,19 +458,16 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                   <Label htmlFor={cityId} className="text-xs font-medium">
                     עיר <span className="text-destructive">*</span>
                   </Label>
-                  <Select value={city} onValueChange={(value) => {
-                    setCity(value);
-                    if (fieldErrors.city) setFieldErrors((previous) => ({ ...previous, city: "" }));
-                  }}>
-                    <SelectTrigger id={cityId} className="text-sm">
-                      <SelectValue placeholder="בחרו עיר" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="bet_shemesh">בית שמש</SelectItem>
-                      <SelectItem value="ashdod">אשדוד</SelectItem>
-                      <SelectItem value="rehovot">רחובות</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <CityInput
+                    id={cityId}
+                    value={city}
+                    placeholder="התחילו להקליד עיר או יישוב"
+                    onChange={(text) => {
+                      setCity(text);
+                      if (fieldErrors.city) setFieldErrors((previous) => ({ ...previous, city: "" }));
+                    }}
+                    className="h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+                  />
                   {fieldErrors.city && (
                     <p className="text-xs text-destructive">{fieldErrors.city}</p>
                   )}
@@ -492,6 +491,7 @@ export function BusinessSignupModal({ open, onOpenChange }: BusinessSignupModalP
                       <SelectValue placeholder="בחרו רמה" />
                     </SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="none">ללא תעודת כשרות</SelectItem>
                       <SelectItem value="kosher">כשר</SelectItem>
                       <SelectItem value="mehadrin">כשר למהדרין</SelectItem>
                       <SelectItem value="mehadrin-strict">מהדרין מהודר (בד"ץ)</SelectItem>

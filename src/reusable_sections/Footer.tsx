@@ -117,13 +117,13 @@ export default function Footer() {
           <div className="lg:col-span-8 space-y-10">
             <div className="space-y-4">
               <Link to="/" className="inline-block" aria-label="Tili - דף הבית">
-                <TiliLogo onDark iconClassName="size-9" textClassName="font-serif text-2xl font-bold text-primary" />
+                <TiliLogo onDark heightClassName="h-12" />
               </Link>
               <h2 className="text-lg font-bold font-serif text-foreground">
                 Tili — מדריך הנופש, הקולינריה והפנאי
               </h2>
               <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                מחברים בין משפחות שומרות מסורת ומהדרין בבית שמש, אשדוד ורחובות לבין מיטב העסקים והאטרקציות הכשרות.
+                מחברים בין משפחות מכל הארץ לבין המסעדות, הטיולים והאטרקציות ששווה להכיר, עם קופונים שחוסכים.
               </p>
             </div>
 
@@ -131,7 +131,7 @@ export default function Footer() {
             <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-muted/40 px-3.5 py-1.5 text-xs font-medium text-primary">
               <span className="size-2 rounded-full bg-secondary shrink-0" aria-hidden="true" />
               <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              <span>האתר מותאם לקהל שומר מסורת: תמונות צנועות, מידע על כשרות והתאמה לשבת</span>
+              <span>בכל מקום: פרטי כשרות, שבת ונגישות, כדי שכל אחד ימצא מה שמתאים לו</span>
             </div>
 
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 pt-2 border-t border-border/40">
@@ -198,7 +198,7 @@ export default function Footer() {
             <Link to="/accessibility" className="hover:text-primary">הצהרת נגישות</Link>
           </nav>
           <p className="text-center sm:text-left">
-            מדריך פנאי, קולינריה ונופש כשר למהדרין בבית שמש, אשדוד ורחובות.
+            מדריך פנאי, קולינריה ונופש בכל הארץ.
           </p>
         </div>
       </div>

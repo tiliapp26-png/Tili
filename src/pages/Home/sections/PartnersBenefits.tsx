@@ -16,9 +16,9 @@ const benefitsData: BenefitItem[] = [
   {
     id: "benefit-1",
     numeral: "01",
-    title: "הגעה לקהל דתי איכותי וממוקד",
+    title: "הגעה למשפחות מכל הארץ",
     description:
-      "חשיפה ישירה לעשרות אלפי משפחות שומרות מצוות המחפשות בדיוק את רמת הכשרות והאווירה שלכם.",
+      "חשיפה למשפחות שמחפשות בדיוק מקום כמו שלכם, לפי אזור, סוג בילוי וכשרות.",
   },
   {
     id: "benefit-2",
@@ -77,8 +77,8 @@ export default function PartnersBenefits() {
               </h2>
 
               <p className="mt-4 max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">
-                הצטרפו למאות עסקים בבית שמש, אשדוד ורחובות שנהנים מחשיפה ממוקדת
-                ואמינה לציבור שומר המסורת.
+                הצטרפו לעסקים מכל הארץ שנהנים מחשיפה ממוקדת
+                ואמינה למשפחות שמחפשות לאן לצאת.
               </p>
             </div>
 

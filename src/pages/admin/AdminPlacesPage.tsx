@@ -21,6 +21,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { LOCALITIES } from "@/lib/data/places-search";
+import { CouponsManager } from "./AdminCoupons";
 import {
   blankPlace,
   checkIsAdmin,
@@ -46,7 +47,7 @@ const inputClass =
 export default function AdminPlacesPage() {
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "ניהול עסקים · Tili";
+    document.title = "ניהול · Tili";
     const robots = document.createElement("meta");
     robots.name = "robots";
     robots.content = "noindex, nofollow";
@@ -87,12 +88,48 @@ function AdminGate() {
       </Shell>
     );
   }
-  return <PlacesManager />;
+  return <AdminHome />;
+}
+
+type AdminTab = "places" | "coupons";
+
+/** Two areas: places and coupons. The tab is kept in the address (#coupons) so a reload stays put. */
+function AdminHome() {
+  const [tab, setTab] = useState<AdminTab>(() => (window.location.hash === "#coupons" ? "coupons" : "places"));
+  const choose = (t: AdminTab) => {
+    setTab(t);
+    window.history.replaceState(null, "", t === "coupons" ? "#coupons" : window.location.pathname);
+  };
+  const tabs = (
+    <div role="tablist" aria-label="אזורי ניהול" className="mb-6 grid grid-cols-2 rounded-full bg-muted p-1">
+      {([["places", "עסקים"], ["coupons", "קופונים"]] as const).map(([key, label]) => (
+        <button
+          key={key}
+          type="button"
+          role="tab"
+          aria-selected={tab === key}
+          onClick={() => choose(key)}
+          className={`min-h-11 rounded-full text-base font-semibold transition ${tab === key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+  if (tab === "coupons") {
+    return (
+      <Shell>
+        {tabs}
+        <CouponsManager />
+      </Shell>
+    );
+  }
+  return <PlacesManager tabs={tabs} />;
 }
 
 /* ------------------------------------------------------------------ list */
 
-function PlacesManager() {
+function PlacesManager({ tabs }: { tabs?: ReactNode }) {
   const [places, setPlaces] = useState<PlaceRecord[] | null>(null);
   const [loadError, setLoadError] = useState("");
   const [editing, setEditing] = useState<PlaceRecord | null>(null);
@@ -139,6 +176,7 @@ function PlacesManager() {
 
   return (
     <Shell>
+      {tabs}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-serif text-3xl font-bold">ניהול עסקים</h1>

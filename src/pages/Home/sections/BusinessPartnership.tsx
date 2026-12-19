@@ -1,5 +1,6 @@
 "use client";
 
+import { CityInput } from "@/components/common/CityInput";
 import React, { useEffect, useState, useId } from "react";
 import {
   Building2,
@@ -52,12 +53,6 @@ export default function BusinessPartnership() {
     { value: "other", label: "אחר" },
   ];
 
-  // City options
-  const cityOptions = [
-    { value: "bet_shemesh", label: "בית שמש" },
-    { value: "ashdod", label: "אשדוד" },
-    { value: "rehovot", label: "רחובות" },
-  ];
 
   const validateForm = (): boolean => {
     const errors: Record<string, string> = {};
@@ -71,7 +66,7 @@ export default function BusinessPartnership() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       errors.email = "כתובת דוא״ל אינה חוקית";
     if (!businessType) errors.businessType = "בחרו סוג עסק";
-    if (!city) errors.city = "בחרו עיר";
+    if (!city.trim()) errors.city = "כתבו את העיר או היישוב";
     if (!dealOffer.trim()) errors.dealOffer = "ההטבה היא שדה חובה";
 
     setFieldErrors(errors);
@@ -97,7 +92,7 @@ export default function BusinessPartnership() {
         phone,
         email,
         businessType: (businessType as BusinessSubmission["businessType"]) || "other",
-        city: (city as BusinessSubmission["city"]) || "bet_shemesh",
+        city: city.trim(),
         dealOffer,
       };
 
@@ -139,7 +134,7 @@ export default function BusinessPartnership() {
             {/* Signature Kit: Chotam Mehadrin badge */}
             <div className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-muted/60 px-3.5 py-1 text-xs font-semibold text-primary shadow-2xs">
               <span className="size-2 rounded-full bg-secondary" aria-hidden="true" />
-              <span>חותם מהדרין &bull; קהילה שומרת מצוות</span>
+              <span>עסקים מכל הארץ &bull; הצטרפות פשוטה</span>
             </div>
 
             <div className="space-y-3">
@@ -147,10 +142,10 @@ export default function BusinessPartnership() {
                 הצטרפות מהירה למדריך
               </span>
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-                הציעו הטבה לקהילה וצרפו את העסק שלכם ל-Tili
+                הציעו הטבה למשפחות וצרפו את העסק שלכם ל-Tili
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
-                בעלי מסעדה כשרה, מתחם אטרקציות, חווה או צימר באזור בית שמש, אשדוד או רחובות? מלאו את הפרטים הקצרים ונחזור אליכם תוך יום עסקים לחיבור מהיר.
+                בעלי מסעדה, מתחם אטרקציות, חווה או צימר, בכל מקום בארץ? מלאו את הפרטים הקצרים ונחזור אליכם תוך יום עסקים לחיבור מהיר.
               </p>
             </div>
 
@@ -165,7 +160,7 @@ export default function BusinessPartnership() {
                     קהל יעד ממוקד ואיכותי
                   </h3>
                   <p className="text-xs leading-normal text-muted-foreground">
-                    חשיפה ישירה למשפחות שומרי מסורת, דתיים וחרדים המחפשים כשרות מוכחת.
+                    חשיפה ישירה למשפחות מכל הארץ שמחפשות לאן לצאת.
                   </p>
                 </div>
               </div>
@@ -179,7 +174,7 @@ export default function BusinessPartnership() {
                     קופונים וחיזוק ימי חול
                   </h3>
                   <p className="text-xs leading-normal text-muted-foreground">
-                    הצגת הטבות בלעדיות המניעות תנועת לקוחות מתמדת בימי בין הזמנים ושגרה.
+                    הצגת הטבות בלעדיות המניעות תנועת לקוחות מתמדת בחופשות ובשגרה.
                   </p>
                 </div>
               </div>
@@ -193,7 +188,7 @@ export default function BusinessPartnership() {
                     אישור מהיר וליווי אישי
                   </h3>
                   <p className="text-xs leading-normal text-muted-foreground">
-                    העלאת בית העסק לאחר וידוא כשרות ופרטי שבת בתוך יום עסקים אחד.
+                    העלאת בית העסק לאחר בדיקת הפרטים, בתוך יום עסקים אחד.
                   </p>
                 </div>
               </div>
@@ -202,7 +197,7 @@ export default function BusinessPartnership() {
             {/* Trust badge */}
             <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
               <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-              <span>הצטרפות ללא התחייבות &bull; בדיקת כשרות מהודרת</span>
+              <span>הצטרפות ללא התחייבות &bull; בדיקת פרטים אישית</span>
             </div>
           </div>
 
@@ -453,12 +448,12 @@ export default function BusinessPartnership() {
                             *
                           </span>
                         </Label>
-                        <select
+                        <CityInput
                           id={cityId}
-                          required
                           value={city}
-                          onChange={(e) => {
-                            setCity(e.target.value);
+                          placeholder="התחילו להקליד עיר או יישוב"
+                          onChange={(text) => {
+                            setCity(text);
                             if (fieldErrors.city) {
                               setFieldErrors((prev) => {
                                 const next = { ...prev };
@@ -467,18 +462,8 @@ export default function BusinessPartnership() {
                               });
                             }
                           }}
-                          className="flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs transition-colors focus-visible:border-primary focus-visible:outline-none"
-                          aria-invalid={!!fieldErrors.city}
-                        >
-                          <option value="" disabled>
-                            בחרו עיר
-                          </option>
-                          {cityOptions.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                              {opt.label}
-                            </option>
-                          ))}
-                        </select>
+                          className="h-10 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs transition-colors focus-visible:border-primary"
+                        />
                         {fieldErrors.city && (
                           <p className="text-xs text-destructive">
                             {fieldErrors.city}

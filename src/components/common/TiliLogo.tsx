@@ -1,31 +1,27 @@
 interface TiliLogoProps {
   className?: string;
-  iconClassName?: string;
-  textClassName?: string;
-  /** Kept for callers; the panda mark works on both light and dark backgrounds. */
+  /** Height of the logo (Tailwind class); the width follows the image (about 2:1). */
+  heightClassName?: string;
+  /** On dark surfaces a soft light glow keeps the green bricks apart from the background. */
   onDark?: boolean;
 }
 
-/** Tili lockup: the 3D panda head (Tuli) beside the wordmark.
- *  The mark is public/brand/tili-panda-mark.webp (source: promo/logo/tuli/source/tili-panda-mark-512.png).
- *  It has a transparent background, so it reads on both light and dark surfaces. */
-export function TiliLogo({
-  className = "",
-  iconClassName = "size-8",
-  textClassName = "font-serif text-2xl font-bold text-primary",
-  onDark = false,
-}: TiliLogoProps) {
+/** Tili logo: the "tili" wordmark built from green and yellow bricks, without Tuli.
+ *  Files: public/brand/tili-wordmark-{240,480,759}.webp
+ *  (source: promo/logo/tili-wordmark-bricks.png, cut out from the owner's image, stud text removed). */
+export function TiliLogo({ className = "", heightClassName = "h-10", onDark = false }: TiliLogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`} dir="ltr">
-      <img
-        src="/brand/tili-panda-mark.webp"
-        data-on-dark={onDark || undefined}
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        className={`${iconClassName} shrink-0 object-contain`}
-      />
-      <span className={textClassName}>Tili</span>
-    </span>
+    <img
+      src="/brand/tili-wordmark-240.webp"
+      srcSet="/brand/tili-wordmark-240.webp 240w, /brand/tili-wordmark-480.webp 480w, /brand/tili-wordmark-759.webp 759w"
+      sizes="160px"
+      width={759}
+      height={372}
+      alt="Tili"
+      draggable={false}
+      className={`${heightClassName} w-auto shrink-0 select-none object-contain ${
+        onDark ? "drop-shadow-[0_0_10px_rgba(253,250,244,0.28)]" : ""
+      } ${className}`}
+    />
   );
 }

@@ -65,7 +65,7 @@ export default function Testimonials() {
       color: "from-primary/10 to-primary/5",
     },
     {
-      quote: "הקופונים חסכו לנו הרבה כסף, והקהילה מדהימה — משפחות שחוזרות שוב ושוב",
+      quote: "הקופונים חסכו לנו הרבה כסף, וגילינו מקומות שלא הכרנו",
       author: "דוד ישראלי",
       role: "אבא, אשדוד",
       avatar: "די",
@@ -73,7 +73,7 @@ export default function Testimonials() {
       color: "from-secondary/10 to-secondary/5",
     },
     {
-      quote: "כל מקום בדוק לנגישות וקדושה — בדיוק מה שציפינו לו. קהילה שמבינה את הצרכים שלנו",
+      quote: "בכל מקום יש פרטי נגישות מדויקים, בדיוק מה שהיינו צריכים עם העגלה",
       author: "רחל גולדברג",
       role: "אמא, רחובות",
       avatar: "רג",
@@ -111,7 +111,7 @@ export default function Testimonials() {
         {/* Header */}
         <div className="text-center mb-16 md:mb-24">
           <h2 className="text-4xl md:text-5xl font-bold font-serif text-primary mb-4">
-            מה אומרת הקהילה
+            מה אומרים המשתמשים
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             סיפורים אמיתיים מהמשפחות שחיות בערכים שלנו
@@ -179,7 +179,7 @@ export default function Testimonials() {
         {/* Bottom CTA */}
         <div className="mt-16 md:mt-24 text-center">
           <p className="text-muted-foreground mb-6">
-            גם אתם חלק מהקהילה? שתפו את הסיפור שלכם
+            ביקרתם במקום דרך טילי? שתפו את הסיפור שלכם
           </p>
           <a
             href="#"

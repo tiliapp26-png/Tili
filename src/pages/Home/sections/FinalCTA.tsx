@@ -31,7 +31,7 @@ export default function FinalCTA() {
           מוכנים לטייל יחד?
         </h2>
         <p className="reveal mx-auto mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/90">
-          הצטרפו ל-Tili היום והתחילו לגלות מקומות מדהימים, חסכו עם קופונים בלעדיים, והיו חלק מקהילה חמה של משפחות דומות
+          הצטרפו ל-Tili היום והתחילו לגלות מקומות מדהימים, חסכו עם קופונים בלעדיים, וגלו כל שבוע מקומות חדשים לבלות בהם
         </p>
 
         <div className="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -56,7 +56,7 @@ export default function FinalCTA() {
           <li aria-hidden="true" className="text-[#EBC98A]">·</li>
           <li>50+ מקומות מאומתים</li>
           <li aria-hidden="true" className="text-[#EBC98A]">·</li>
-          <li>בדיקת כשרות ושבת</li>
+          <li>פרטי כשרות, שבת ונגישות</li>
         </ul>
       </div>
     </section>

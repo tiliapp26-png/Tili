@@ -17,7 +17,8 @@ export interface BusinessSubmission {
     | "farm"
     | "shop"
     | "other";
-  city: "bet_shemesh" | "ashdod" | "rehovot";
+  /** Any locality name; older submissions used bet_shemesh / ashdod / rehovot. */
+  city: string;
   dealOffer: string;
   kashrut?: string;
   tier?: string;
@@ -31,7 +32,7 @@ export interface SubmissionResult {
   error?: string;
 }
 
-const CITY: Record<BusinessSubmission["city"], string> = { bet_shemesh: "בית שמש", ashdod: "אשדוד", rehovot: "רחובות" };
+const CITY: Record<string, string> = { bet_shemesh: "בית שמש", ashdod: "אשדוד", rehovot: "רחובות" };
 const TYPE: Record<BusinessSubmission["businessType"], string> = {
   restaurant: "מסעדה / קפה", attractions: "אטרקציה", accommodation: "אירוח", farm: "חווה", shop: "חנות", other: "אחר",
 };
@@ -51,7 +52,7 @@ export async function submitBusinessForm(data: BusinessSubmission): Promise<Subm
       "עיר": CITY[data.city] ?? data.city,
       "כשרות": data.kashrut ?? "",
       "חבילה": data.tier ?? "",
-      "הטבה לקהילה": data.dealOffer,
+      "הטבה למשתמשים": data.dealOffer,
     },
   });
   if (res.ok) {

@@ -18,6 +18,11 @@ import {
   Loader2,
   Search,
   X,
+  LayoutGrid,
+  UsersRound,
+  Heart,
+  Trees,
+  UtensilsCrossed,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +44,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { isSaved, toggleSaved } from "@/lib/storage/savedItems";
 import { useAuth } from "@/lib/auth/authContext";
 import { revealCoupon } from "@/lib/services/api";
+import { placeCouponId, useFreeCoupons } from "@/lib/billing/freeCoupons";
 import { PLACES_FILTER_EVENT, type PlacesFilterDetail } from "../placesFilter";
 import { CityInput } from "@/components/common/CityInput";
 import { openContact } from "@/components/modals/ContactDialog";
@@ -83,15 +89,17 @@ export default function PlacesDirectory() {
   const [placeCode, setPlaceCode] = useState<string | null>(null);
   const [placeCodeError, setPlaceCodeError] = useState("");
   const { user, isPro, isDemoMode, openLogin, openUpgrade } = useAuth();
-  // Codes live on the server: signed out → sign in, Free → upgrade, Pro → fetch the code.
+  const isFree = useFreeCoupons();
+  const canOpen = (place: PlaceItem) => isPro || isFree(placeCouponId(place.id));
+  // Codes live on the server: signed out → sign in, a Pro-only coupon without Pro → upgrade, otherwise fetch the code.
   const openPlaceCoupon = async (place: PlaceItem) => {
     if (!user) return openLogin("coupon");
-    if (!isPro) return openUpgrade("locked_coupon");
+    if (!canOpen(place)) return openUpgrade("locked_coupon");
     setActiveCouponPlace(place);
     setPlaceCode(null);
     setPlaceCodeError("");
     if (isDemoMode) { setPlaceCode("DEMO-1234"); return; }
-    const res = await revealCoupon(`place-${place.id.replace("card-", "")}`);
+    const res = await revealCoupon(placeCouponId(place.id));
     if (res.code) setPlaceCode(res.code);
     else if (res.error === "pro_required") { setActiveCouponPlace(null); openUpgrade("locked_coupon"); }
     else setPlaceCodeError("לא הצלחנו לטעון את הקוד. נסו שוב בעוד רגע.");
@@ -174,6 +182,24 @@ export default function PlacesDirectory() {
     return Number.isFinite(km) ? km : null;
   };
   if (me) filteredPlaces.sort((a, b) => kmTo(me, a) - kmTo(me, b));
+
+  // Show 6 places at a time; any filter change starts again from 6.
+  const PAGE_SIZE = 6;
+  const [shownCount, setShownCount] = useState(PAGE_SIZE);
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setShownCount(PAGE_SIZE);
+  }, [activeCategory, selectedCity, query, accessibleOnly, me, radius]);
+  const showMore = () => {
+    const firstNew = shownCount;
+    setShownCount((n) => n + PAGE_SIZE);
+    // Move keyboard focus to the first newly shown card.
+    requestAnimationFrame(() => {
+      const card = gridRef.current?.querySelector<HTMLElement>(`[data-index="${firstNew}"]`);
+      card?.setAttribute("tabindex", "-1");
+      card?.focus({ preventScroll: true });
+    });
+  };
   const resetFilters = () => {
     setActiveCategory("all");
     setSelectedCity("all");
@@ -194,14 +220,14 @@ export default function PlacesDirectory() {
         {/* Section Header */}
         <div className="text-center mb-10 md:mb-14">
           <p className="mb-3 text-sm font-bold text-[#8A6420]">
-            אינדקס המקומות המפוקחים · התאמה לשומרי מסורת
+            כל המקומות, עם הפרטים שחשוב לדעת
           </p>
 
           <h2 className="font-serif font-black text-primary text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-balance">
             ספריית המקומות והבילויים
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-sans">
-            בחרו קטגוריה ועיר, סננו לפי נגישות ומצאו את המקום המושלם לבילוי משפחתי כשר
+            בחרו קטגוריה ועיר, סננו לפי נגישות ומצאו את המקום המושלם לבילוי משפחתי
           </p>
         </div>
 
@@ -216,6 +242,7 @@ export default function PlacesDirectory() {
                 onClick={() => setActiveCategory("all")}
                 className="rounded-full text-xs sm:text-sm font-medium"
               >
+                <LayoutGrid className="size-4" strokeWidth={1.9} aria-hidden="true" />
                 כל הקטגוריות
               </Button>
               <Button
@@ -224,6 +251,7 @@ export default function PlacesDirectory() {
                 onClick={() => setActiveCategory("family")}
                 className="rounded-full text-xs sm:text-sm font-medium"
               >
+                <UsersRound className="size-4" strokeWidth={1.9} aria-hidden="true" />
                 ילדים ומשפחות
               </Button>
               <Button
@@ -232,6 +260,7 @@ export default function PlacesDirectory() {
                 onClick={() => setActiveCategory("adults")}
                 className="rounded-full text-xs sm:text-sm font-medium"
               >
+                <Heart className="size-4" strokeWidth={1.9} aria-hidden="true" />
                 מבוגרים וזוגות
               </Button>
               <Button
@@ -240,6 +269,7 @@ export default function PlacesDirectory() {
                 onClick={() => setActiveCategory("nature")}
                 className="rounded-full text-xs sm:text-sm font-medium"
               >
+                <Trees className="size-4" strokeWidth={1.9} aria-hidden="true" />
                 טיולי טבע
               </Button>
               <Button
@@ -248,7 +278,8 @@ export default function PlacesDirectory() {
                 onClick={() => setActiveCategory("restaurants")}
                 className="rounded-full text-xs sm:text-sm font-medium"
               >
-                מסעדות כשרות
+                <UtensilsCrossed className="size-4" strokeWidth={1.9} aria-hidden="true" />
+                מסעדות
               </Button>
             </div>
 
@@ -380,11 +411,13 @@ export default function PlacesDirectory() {
             </div>
           </div>
         ) : (
+          <>
           <div
+            ref={gridRef}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
             role="list"
           >
-            {filteredPlaces.map((place, i) => (
+            {filteredPlaces.slice(0, shownCount).map((place, i) => (
               <article
                 key={place.id}
                 data-index={i}
@@ -490,7 +523,7 @@ export default function PlacesDirectory() {
                               variant="ghost"
                               size="icon"
                               onClick={() => handleRating(place.id, starVal)}
-                              className="size-auto p-0.5 text-muted hover:text-secondary hover:bg-transparent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded-xs transition-colors"
+                              className="size-auto p-1 sm:p-0.5 text-muted hover:text-secondary hover:bg-transparent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded-xs transition-colors"
                               title={`דרג ${starVal} כוכבים`}
                               aria-label={`${starVal} כוכבים`}
                             >
@@ -508,15 +541,17 @@ export default function PlacesDirectory() {
                       </div>
                     </div>
 
+                    {/* Phones: the two actions sit side by side so the card stays short. */}
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-1">
                     {/* Action Button: Get Coupon */}
                     <Button
                       variant="default"
                       size="sm"
                       onClick={() => void openPlaceCoupon(place)}
-                      className="w-full text-xs font-medium rounded-full mt-1 bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5"
+                      className="min-h-11 w-full text-[13px] sm:text-xs font-medium rounded-full sm:mt-1 bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5"
                     >
-                      {isPro ? <Ticket className="size-3.5" aria-hidden="true" /> : <Lock className="size-3.5" aria-hidden="true" />}
-                      {isPro ? "קבלת קופון" : "קופון לחברי Pro"}
+                      {canOpen(place) ? <Ticket className="size-3.5" aria-hidden="true" /> : <Lock className="size-3.5" aria-hidden="true" />}
+                      {isPro ? "קבלת קופון" : canOpen(place) ? "קופון חינם" : "קופון לחברי Pro"}
                     </Button>
                     <Button
                       type="button"
@@ -525,16 +560,33 @@ export default function PlacesDirectory() {
                         setDetailPlace(place);
                         setDetailPlaceSaved(isSaved(place.id));
                       }}
-                      className="min-h-11 w-full rounded-full text-sm"
+                      className="min-h-11 w-full rounded-full text-[13px] sm:text-sm"
                     >
-                      <Info className="ml-1.5 size-4" aria-hidden="true" />
+                      <Info className="ml-1 size-4" aria-hidden="true" />
                       פרטים על העסק
                     </Button>
+                    </div>
                   </div>
                 </div>
               </article>
             ))}
           </div>
+          {filteredPlaces.length > shownCount && (
+            <div className="mt-8 flex flex-col items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={showMore}
+                className="min-h-12 rounded-full px-8 text-base font-bold"
+              >
+                הצגת עוד מקומות
+              </Button>
+              <p className="text-sm text-muted-foreground">
+                מוצגים {Math.min(shownCount, filteredPlaces.length)} מתוך {filteredPlaces.length}
+              </p>
+            </div>
+          )}
+          </>
         )}
       </div>
 

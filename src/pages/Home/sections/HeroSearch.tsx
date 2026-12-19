@@ -6,7 +6,7 @@ import { FOOD_SUGGESTIONS, resolveCity } from "@/lib/data/places-search";
 
 const CATEGORIES: { value: PlaceCategory; label: string }[] = [
   { value: "all", label: "כל סוגי הבילוי" },
-  { value: "restaurants", label: "מסעדות כשרות" },
+  { value: "restaurants", label: "מסעדות" },
   { value: "family", label: "ילדים ומשפחות" },
   { value: "adults", label: "מבוגרים וזוגות" },
   { value: "nature", label: "טיולי טבע" },
@@ -29,7 +29,7 @@ export default function HeroSearch() {
   };
 
   const field =
-    "group relative flex flex-1 min-w-0 items-center gap-3 px-5 py-3 md:py-2.5 rounded-2xl md:rounded-full transition-colors hover:bg-primary/[0.06] focus-within:bg-primary/[0.06]";
+    "group relative col-span-2 flex flex-1 min-w-0 items-center gap-3 px-4 md:px-5 py-2 md:py-2.5 rounded-2xl md:rounded-full transition-colors hover:bg-primary/[0.06] focus-within:bg-primary/[0.06]";
   const select =
     "w-full appearance-none bg-transparent pe-6 text-[15px] font-semibold text-foreground outline-none cursor-pointer focus-visible:underline decoration-secondary decoration-2 underline-offset-4";
 
@@ -40,7 +40,7 @@ export default function HeroSearch() {
       onSubmit={onSubmit}
       className="w-full max-w-4xl rounded-3xl md:rounded-full bg-[#FDFAF4]/95 backdrop-blur-md p-2 shadow-[0_20px_50px_rgba(10,20,12,0.35)] ring-1 ring-white/40"
     >
-      <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-0">
+      <div className="grid grid-cols-2 items-center gap-x-2 gap-y-0.5 md:flex md:flex-row md:gap-0">
         <div className={field}>
           <MapPin className="size-5 shrink-0 text-secondary" aria-hidden="true" />
           <div className="flex min-w-0 flex-1 flex-col">
@@ -112,7 +112,7 @@ export default function HeroSearch() {
 
         <label
           htmlFor={`${id}-acc`}
-          className="flex items-center gap-2.5 px-5 py-3 md:py-2.5 rounded-2xl md:rounded-full cursor-pointer hover:bg-primary/[0.06] transition-colors min-h-11"
+          className="flex items-center gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-2xl md:rounded-full cursor-pointer hover:bg-primary/[0.06] transition-colors min-h-11"
         >
           <input
             id={`${id}-acc`}
@@ -127,7 +127,7 @@ export default function HeroSearch() {
 
         <button
           type="submit"
-          className="mt-1 md:mt-0 md:ms-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl md:rounded-full bg-primary px-7 text-base font-bold text-primary-foreground shadow-md transition-[transform,background-color] duration-200 hover:bg-[#24402a] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+          className="md:ms-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl md:rounded-full bg-primary px-7 text-base font-bold text-primary-foreground shadow-md transition-[transform,background-color] duration-200 hover:bg-[#24402a] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         >
           <Search className="size-5" aria-hidden="true" />
           חיפוש
