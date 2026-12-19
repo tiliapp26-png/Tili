@@ -5,6 +5,7 @@ import { Link } from "@/components/common/Link";
 import { PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthMenuButton } from "@/components/auth/AuthMenuButton";
+import { InstallAppButton } from "@/components/install/InstallAppButton";
 import { BusinessSignupModal } from "@/components/modals/BusinessSignupModal";
 import { TiliLogo } from "@/components/common/TiliLogo";
 import {
@@ -230,6 +231,7 @@ export default function Header({ overlay = false }: { overlay?: boolean } = {}) 
 
         {/* Left Flank: Auth Menu, Merchant Button & Mobile Drawer Trigger */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <InstallAppButton onDark={!!(overlay && overHero)} />
           <AuthMenuButton />
 
           <Button

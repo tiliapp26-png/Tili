@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Mail, MapPin, ShieldCheck, AlertCircle } from "lucide-react";
 import { Link } from "@/components/common/Link";
 import { TiliLogo } from "@/components/common/TiliLogo";
+import { InstallAppButton } from "@/components/install/InstallAppButton";
 import { ContactForm, openContact } from "@/components/modals/ContactDialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MenuProvider, useMenu } from "@/integrations/wordpress/WordPressMenuProvider";
@@ -175,7 +176,8 @@ export default function Footer() {
           </div>
 
           {/* Columns 9 to 12: Feedback Card */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 space-y-4">
+            <InstallAppButton variant="footer" />
             <Card className="border-border/70 bg-card/60 backdrop-blur-sm shadow-sm">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold font-serif text-card-foreground">

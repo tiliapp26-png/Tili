@@ -14,6 +14,8 @@ import AccountPage from "./pages/AccountPage";
 import SavedItemsPage from "./pages/SavedItemsPage";
 import LoginPage from "./pages/LoginPage";
 import SearchPage from "./pages/SearchPage";
+import InstallPage from "./pages/InstallPage";
+import "@/lib/pwa/installPrompt";
 import PaymentResultPage from "./pages/PaymentResultPage";
 import LegalPage from "./pages/LegalPage";
 import { FloatingTools } from "@/components/common/FloatingTools";
@@ -36,6 +38,7 @@ function AppRoutes() {
         <Route path="/בית" element={<Navigate to="/" replace />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/app" element={<InstallPage />} />
         <Route path="/search/:query" element={<SearchTemplatePage />} />
         <Route path="/post/post/:post_id" element={<SinglePostTemplatePage />} />
         <Route path="/saved" element={<SavedItemsPage />} />
