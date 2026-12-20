@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 
 export const allowedOrigins = (Deno.env.get("TILI_ALLOWED_ORIGINS") ??
   Deno.env.get("TULI_AI_ALLOWED_ORIGINS") ??
-  "https://tiliapp.vercel.app,http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173")
+  "https://tiliapp.co.il,https://www.tiliapp.co.il,https://tiliapp.vercel.app,http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173")
   .split(",").map((o) => o.trim()).filter(Boolean);
 
 // Vercel preview deployments of this project, e.g. https://tiliapp-2yavh6t4y-tili-app.vercel.app
